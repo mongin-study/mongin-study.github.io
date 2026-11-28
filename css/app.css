@@ -430,9 +430,9 @@ body[data-child="gin"] .today h2 { background: rgba(255, 248, 236, 0.96); }
 .btn-accent { background: var(--gold); color: #3b2a05; }
 .btn-next { width: 100%; }
 
-.dots { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 4px auto 10px; max-width: 680px; }
-.dots i { width: 14px; height: 14px; border-radius: 50%; background: #d5deea; display: block; }
-.dots i.is-now { background: var(--accent); transform: scale(1.25); }
+.dots { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin: 4px auto 10px; max-width: 680px; }
+.dots i { width: 14px; height: 14px; border-radius: 50%; background: #d5deea; display: grid; place-items: center; font-style: normal; }
+.dots i.is-now { width: 26px; height: 26px; background: var(--accent); color: #fff; font-weight: 800; font-size: 13px; line-height: 1; }
 .dots i.is-done { background: var(--good); }
 .prompt-bubble {
   display: flex;

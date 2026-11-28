@@ -726,6 +726,18 @@
     };
   }
 
+  function paintProgress(dots, index, total) {
+    if (!dots) return;
+    dots.setAttribute("role", "img");
+    dots.setAttribute("aria-label", "Câu " + (index + 1) + " trên " + total);
+    Array.prototype.forEach.call(dots.children, function (dot, i) {
+      var now = i === index;
+      dot.className = i < index ? "is-done" : now ? "is-now" : "";
+      dot.textContent = now ? String(i + 1) : "";
+      dot.setAttribute("aria-hidden", "true");
+    });
+  }
+
   function viewPlay() {
     var session = state.session;
     var root = el("section", { class: "play" });
@@ -750,9 +762,10 @@
       child: child
     }));
     var dots = el("div", { class: "dots", id: "dots" });
-    session.questions.forEach(function (_, i) {
-      dots.appendChild(el("i", { class: i < session.index ? "is-done" : i === session.index ? "is-now" : "" }));
+    session.questions.forEach(function () {
+      dots.appendChild(el("i"));
     });
+    paintProgress(dots, session.index, session.questions.length);
     root.appendChild(dots);
     var bubble = el("div", { class: "prompt-bubble" }, [
       el("p", { id: "prompt-text", class: "prompt" }),
@@ -772,12 +785,7 @@
     if (prompt) prompt.textContent = q.prompt;
     var sub = document.querySelector(".top-title span");
     if (sub) sub.textContent = "Câu " + (session.index + 1) + " / " + session.questions.length;
-    var dots = document.getElementById("dots");
-    if (dots) {
-      Array.prototype.forEach.call(dots.children, function (dot, i) {
-        dot.className = i < session.index ? "is-done" : i === session.index ? "is-now" : "";
-      });
-    }
+    paintProgress(document.getElementById("dots"), session.index, session.questions.length);
     var stage = document.getElementById("stage");
     if (!stage) return;
     if (state.destroy) state.destroy();
