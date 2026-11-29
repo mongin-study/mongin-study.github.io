@@ -187,6 +187,80 @@
     { id: "dis-dumbo-fly", name: "Dumbo bay", emoji: "✨", cost: 40, tier: "legend", who: "mon", group: "Disney", src: "assets/stickers/dis-dumbo-fly.svg" },
     { id: "dis-ariel-sing", name: "Ariel hát", emoji: "🎤", cost: 48, tier: "legend", who: "mon", group: "Disney", src: "assets/stickers/dis-ariel-sing.svg" },
     { id: "dis-castle", name: "Lâu đài tim", emoji: "🏰", cost: 60, tier: "legend", who: "mon", group: "Disney", src: "assets/stickers/dis-castle.svg" },
+    { id: "olaf-chao", name: "Olaf vẫy tay", emoji: "👋", cost: 6, tier: "easy", who: "both", group: "Olaf", src: "assets/stickers/olaf-chao.svg" },
+    { id: "olaf-om", name: "Olaf ôm", emoji: "🤗", cost: 6, tier: "easy", who: "both", group: "Olaf", src: "assets/stickers/olaf-om.svg" },
+    { id: "olaf-nhay", name: "Olaf nhảy", emoji: "❄️", cost: 8, tier: "easy", who: "both", group: "Olaf", src: "assets/stickers/olaf-nhay.svg" },
+    { id: "olaf-mui", name: "Olaf mũi cà rốt", emoji: "🥕", cost: 8, tier: "easy", who: "both", group: "Olaf", src: "assets/stickers/olaf-mui.svg" },
+    { id: "olaf-khan", name: "Olaf khăn đỏ", emoji: "🧣", cost: 12, tier: "mid", who: "both", group: "Olaf", src: "assets/stickers/olaf-khan.svg" },
+    { id: "olaf-mua", name: "Olaf múa", emoji: "💃", cost: 14, tier: "mid", who: "both", group: "Olaf", src: "assets/stickers/olaf-mua.svg" },
+    { id: "olaf-hoa", name: "Olaf tặng hoa", emoji: "🌸", cost: 14, tier: "mid", who: "both", group: "Olaf", src: "assets/stickers/olaf-hoa.svg" },
+    { id: "olaf-ca-rot", name: "Olaf ăn cà rốt", emoji: "🥕", cost: 16, tier: "mid", who: "both", group: "Olaf", src: "assets/stickers/olaf-ca-rot.svg" },
+    { id: "olaf-nhaymat", name: "Olaf nháy mắt", emoji: "😉", cost: 16, tier: "mid", who: "both", group: "Olaf", src: "assets/stickers/olaf-nhaymat.svg" },
+    { id: "olaf-ngu", name: "Olaf ngủ", emoji: "😴", cost: 24, tier: "rare", who: "both", group: "Olaf", src: "assets/stickers/olaf-ngu.svg" },
+    { id: "olaf-tuyet", name: "Olaf giữa tuyết", emoji: "❄️", cost: 26, tier: "rare", who: "both", group: "Olaf", src: "assets/stickers/olaf-tuyet.svg" },
+    { id: "olaf-ban", name: "Olaf và bạn tuyết", emoji: "⛄", cost: 28, tier: "rare", who: "both", group: "Olaf", src: "assets/stickers/olaf-ban.svg" },
+    { id: "olaf-sao", name: "Olaf ôm sao", emoji: "⭐", cost: 40, tier: "legend", who: "both", group: "Olaf", src: "assets/stickers/olaf-sao.svg" },
+    { id: "olaf-vuong", name: "Olaf đội vương", emoji: "👑", cost: 48, tier: "legend", who: "both", group: "Olaf", src: "assets/stickers/olaf-vuong.svg" },
+    { id: "bach-cuoi", name: "Bạch Tuyết cười", emoji: "😊", cost: 6, tier: "easy", who: "both", group: "Bạch Tuyết", src: "assets/stickers/bach-cuoi.svg" },
+    { id: "bach-chao", name: "Bạch Tuyết vẫy tay", emoji: "👋", cost: 6, tier: "easy", who: "both", group: "Bạch Tuyết", src: "assets/stickers/bach-chao.svg" },
+    { id: "bach-tao", name: "Bạch Tuyết và táo", emoji: "🍎", cost: 8, tier: "easy", who: "both", group: "Bạch Tuyết", src: "assets/stickers/bach-tao.svg" },
+    { id: "bach-chim", name: "Bạch Tuyết và chim", emoji: "🐦", cost: 8, tier: "easy", who: "both", group: "Bạch Tuyết", src: "assets/stickers/bach-chim.svg" },
+    { id: "bach-hat", name: "Bạch Tuyết hát", emoji: "🎵", cost: 12, tier: "mid", who: "both", group: "Bạch Tuyết", src: "assets/stickers/bach-hat.svg" },
+    { id: "bach-hoa", name: "Bạch Tuyết ôm hoa", emoji: "💐", cost: 14, tier: "mid", who: "both", group: "Bạch Tuyết", src: "assets/stickers/bach-hoa.svg" },
+    { id: "bach-mua", name: "Bạch Tuyết múa", emoji: "💃", cost: 14, tier: "mid", who: "both", group: "Bạch Tuyết", src: "assets/stickers/bach-mua.svg" },
+    { id: "bach-rung", name: "Bạch Tuyết trong rừng", emoji: "🌲", cost: 16, tier: "mid", who: "both", group: "Bạch Tuyết", src: "assets/stickers/bach-rung.svg" },
+    { id: "bach-nhay", name: "Bạch Tuyết nháy mắt", emoji: "😉", cost: 24, tier: "rare", who: "both", group: "Bạch Tuyết", src: "assets/stickers/bach-nhay.svg" },
+    { id: "bach-guong", name: "Bạch Tuyết soi gương", emoji: "🪞", cost: 26, tier: "rare", who: "both", group: "Bạch Tuyết", src: "assets/stickers/bach-guong.svg" },
+    { id: "bach-vuong", name: "Bạch Tuyết vương miện", emoji: "👑", cost: 40, tier: "legend", who: "both", group: "Bạch Tuyết", src: "assets/stickers/bach-vuong.svg" },
+    { id: "bach-uoc", name: "Bạch Tuyết ước", emoji: "✨", cost: 48, tier: "legend", who: "both", group: "Bạch Tuyết", src: "assets/stickers/bach-uoc.svg" },
+    { id: "hoa-cuc", name: "Cúc trắng", emoji: "🌼", cost: 6, tier: "easy", who: "both", group: "Hoa", src: "assets/stickers/hoa-cuc.svg" },
+    { id: "hoa-tulip", name: "Tulip hồng", emoji: "🌷", cost: 6, tier: "easy", who: "both", group: "Hoa", src: "assets/stickers/hoa-tulip.svg" },
+    { id: "hoa-dao", name: "Cành hoa đào", emoji: "🌸", cost: 8, tier: "easy", who: "both", group: "Hoa", src: "assets/stickers/hoa-dao.svg" },
+    { id: "hoa-hong", name: "Hồng đỏ", emoji: "🌹", cost: 8, tier: "easy", who: "both", group: "Hoa", src: "assets/stickers/hoa-hong.svg" },
+    { id: "hoa-nang", name: "Hướng dương", emoji: "🌻", cost: 12, tier: "mid", who: "both", group: "Hoa", src: "assets/stickers/hoa-nang.svg" },
+    { id: "hoa-sen", name: "Sen hồng", emoji: "🪷", cost: 12, tier: "mid", who: "both", group: "Hoa", src: "assets/stickers/hoa-sen.svg" },
+    { id: "hoa-tim", name: "Hoa tím", emoji: "💜", cost: 14, tier: "mid", who: "both", group: "Hoa", src: "assets/stickers/hoa-tim.svg" },
+    { id: "hoa-bo", name: "Bó hoa", emoji: "💐", cost: 14, tier: "mid", who: "both", group: "Hoa", src: "assets/stickers/hoa-bo.svg" },
+    { id: "hoa-ly", name: "Hoa ly", emoji: "🌸", cost: 16, tier: "mid", who: "both", group: "Hoa", src: "assets/stickers/hoa-ly.svg" },
+    { id: "hoa-anh-thao", name: "Hoa anh thảo", emoji: "🌺", cost: 16, tier: "mid", who: "both", group: "Hoa", src: "assets/stickers/hoa-anh-thao.svg" },
+    { id: "hoa-vong", name: "Vòng hoa", emoji: "💐", cost: 24, tier: "rare", who: "both", group: "Hoa", src: "assets/stickers/hoa-vong.svg" },
+    { id: "hoa-rung", name: "Hoa rừng", emoji: "🍄", cost: 28, tier: "rare", who: "both", group: "Hoa", src: "assets/stickers/hoa-rung.svg" },
+    { id: "hoa-buom", name: "Hoa và bướm", emoji: "🦋", cost: 40, tier: "legend", who: "both", group: "Hoa", src: "assets/stickers/hoa-buom.svg" },
+    { id: "hoa-vuon", name: "Vườn hoa", emoji: "🌷", cost: 52, tier: "legend", who: "both", group: "Hoa", src: "assets/stickers/hoa-vuon.svg" },
+    { id: "tien-hong", name: "Tiên hồng", emoji: "🧚", cost: 6, tier: "easy", who: "both", group: "Tiên", src: "assets/stickers/tien-hong.svg" },
+    { id: "tien-vang", name: "Tiên tóc vàng", emoji: "🧚", cost: 8, tier: "easy", who: "both", group: "Tiên", src: "assets/stickers/tien-vang.svg" },
+    { id: "tien-la", name: "Tiên lá xanh", emoji: "🌿", cost: 8, tier: "easy", who: "both", group: "Tiên", src: "assets/stickers/tien-la.svg" },
+    { id: "tien-tim", name: "Tiên tím", emoji: "💜", cost: 12, tier: "mid", who: "both", group: "Tiên", src: "assets/stickers/tien-tim.svg" },
+    { id: "tien-bay", name: "Tiên bay", emoji: "✨", cost: 14, tier: "mid", who: "both", group: "Tiên", src: "assets/stickers/tien-bay.svg" },
+    { id: "tien-ngoi", name: "Tiên ngồi hoa", emoji: "🌸", cost: 14, tier: "mid", who: "both", group: "Tiên", src: "assets/stickers/tien-ngoi.svg" },
+    { id: "tien-dua", name: "Tiên đũa phép", emoji: "🪄", cost: 16, tier: "mid", who: "both", group: "Tiên", src: "assets/stickers/tien-dua.svg" },
+    { id: "tien-mua", name: "Tiên múa", emoji: "💃", cost: 16, tier: "mid", who: "both", group: "Tiên", src: "assets/stickers/tien-mua.svg" },
+    { id: "tien-ngu", name: "Tiên ngủ", emoji: "😴", cost: 24, tier: "rare", who: "both", group: "Tiên", src: "assets/stickers/tien-ngu.svg" },
+    { id: "tien-cauvong", name: "Tiên cầu vồng", emoji: "🌈", cost: 28, tier: "rare", who: "both", group: "Tiên", src: "assets/stickers/tien-cauvong.svg" },
+    { id: "tien-sao", name: "Tiên sao", emoji: "⭐", cost: 40, tier: "legend", who: "both", group: "Tiên", src: "assets/stickers/tien-sao.svg" },
+    { id: "tien-nuhoang", name: "Nữ hoàng tiên", emoji: "👑", cost: 52, tier: "legend", who: "both", group: "Tiên", src: "assets/stickers/tien-nuhoang.svg" },
+    { id: "ca-xanh", name: "Nàng tiên cá xanh", emoji: "🧜‍♀️", cost: 6, tier: "easy", who: "both", group: "Nàng tiên cá", src: "assets/stickers/ca-xanh.svg" },
+    { id: "ca-hong", name: "Nàng tiên cá hồng", emoji: "🧜‍♀️", cost: 8, tier: "easy", who: "both", group: "Nàng tiên cá", src: "assets/stickers/ca-hong.svg" },
+    { id: "ca-do", name: "Nàng tóc đỏ", emoji: "🐚", cost: 8, tier: "easy", who: "both", group: "Nàng tiên cá", src: "assets/stickers/ca-do.svg" },
+    { id: "ca-tim", name: "Nàng đuôi tím", emoji: "💜", cost: 12, tier: "mid", who: "both", group: "Nàng tiên cá", src: "assets/stickers/ca-tim.svg" },
+    { id: "ca-hat", name: "Nàng hát", emoji: "🎵", cost: 14, tier: "mid", who: "both", group: "Nàng tiên cá", src: "assets/stickers/ca-hat.svg" },
+    { id: "ca-sao", name: "Nàng và sao biển", emoji: "⭐", cost: 14, tier: "mid", who: "both", group: "Nàng tiên cá", src: "assets/stickers/ca-sao.svg" },
+    { id: "ca-voi", name: "Nàng ôm vỏ sò", emoji: "🐚", cost: 16, tier: "mid", who: "both", group: "Nàng tiên cá", src: "assets/stickers/ca-voi.svg" },
+    { id: "ca-lan", name: "Nàng lặn", emoji: "🌊", cost: 16, tier: "mid", who: "both", group: "Nàng tiên cá", src: "assets/stickers/ca-lan.svg" },
+    { id: "ca-ban", name: "Nàng và cá bạn", emoji: "🐠", cost: 24, tier: "rare", who: "both", group: "Nàng tiên cá", src: "assets/stickers/ca-ban.svg" },
+    { id: "ca-sanho", name: "Nàng san hô", emoji: "🪸", cost: 28, tier: "rare", who: "both", group: "Nàng tiên cá", src: "assets/stickers/ca-sanho.svg" },
+    { id: "ca-ngoc", name: "Nàng ngọc trai", emoji: "🫧", cost: 40, tier: "legend", who: "both", group: "Nàng tiên cá", src: "assets/stickers/ca-ngoc.svg" },
+    { id: "ca-cung", name: "Nàng cung điện", emoji: "🏰", cost: 52, tier: "legend", who: "both", group: "Nàng tiên cá", src: "assets/stickers/ca-cung.svg" },
+    { id: "photo-mon-cuoi", name: "Mon cười", emoji: "👧", cost: 8, tier: "easy", who: "both", group: "Ảnh Mon", src: "assets/stickers/photo-mon-cuoi.webp" },
+    { id: "photo-mon-hoa", name: "Mon áo hoa", emoji: "🌸", cost: 12, tier: "mid", who: "both", group: "Ảnh Mon", src: "assets/stickers/photo-mon-hoa.webp" },
+    { id: "photo-mon-bim", name: "Mon tóc bím", emoji: "👧", cost: 16, tier: "mid", who: "both", group: "Ảnh Mon", src: "assets/stickers/photo-mon-bim.webp" },
+    { id: "photo-mon-vong", name: "Mon vòng hoa", emoji: "👑", cost: 28, tier: "rare", who: "both", group: "Ảnh Mon", src: "assets/stickers/photo-mon-vong.webp" },
+    { id: "photo-gin-vang", name: "Gin áo vàng", emoji: "👦", cost: 8, tier: "easy", who: "both", group: "Ảnh Gin", src: "assets/stickers/photo-gin-vang.webp" },
+    { id: "photo-gin-cuoi", name: "Gin cười", emoji: "😊", cost: 12, tier: "mid", who: "both", group: "Ảnh Gin", src: "assets/stickers/photo-gin-cuoi.webp" },
+    { id: "photo-gin-mat", name: "Gin cận mặt", emoji: "👦", cost: 14, tier: "mid", who: "both", group: "Ảnh Gin", src: "assets/stickers/photo-gin-mat.webp" },
+    { id: "photo-gin-dau", name: "Gin tóc xoăn", emoji: "👦", cost: 16, tier: "mid", who: "both", group: "Ảnh Gin", src: "assets/stickers/photo-gin-dau.webp" },
+    { id: "photo-gin-ao-xanh", name: "Gin áo xanh", emoji: "👕", cost: 24, tier: "rare", who: "both", group: "Ảnh Gin", src: "assets/stickers/photo-gin-ao-xanh.webp" },
+    { id: "photo-gin-phung", name: "Gin má phúng", emoji: "😜", cost: 40, tier: "legend", who: "both", group: "Ảnh Gin", src: "assets/stickers/photo-gin-phung.webp" },
   ];
 
   function empty() {
@@ -304,12 +378,9 @@
     var ownedIds = read()[child].owned;
     var mine = visible(child);
     var owned = mine.filter(function (s) { return ownedIds.indexOf(s.id) >= 0; }).length;
-    var elsaLeft = mine.filter(function (s) {
-      return s.group === "Elsa" && ownedIds.indexOf(s.id) < 0;
-    }).length;
     var blurb = child === "mon"
-      ? "Mới: Rapunzel và kỳ lân · Elsa còn " + elsaLeft + " · đã có " + owned + "/" + mine.length
-      : "Đổi được " + spendable(child) + " sao · đã có " + owned + " sticker";
+      ? "Mới: Olaf, Bạch Tuyết, tiên và hoa · đã có " + owned + "/" + mine.length
+      : "Mới: Olaf, nàng tiên cá và ảnh nhà mình · đã có " + owned + " sticker";
     var played = ownedIds.length > 0;
     return el("button", {
       class: "week-card sticker-card" + (played ? " is-played" : " is-new"),
@@ -337,9 +408,9 @@
     var elsaAll = mine.filter(function (s) { return s.group === "Elsa"; });
     var elsaOwned = elsaAll.filter(function (s) { return data.owned.indexOf(s.id) >= 0; }).length;
     root.appendChild(el("p", { class: "lede", text: child === "mon"
-      ? "Elsa đã có " + elsaOwned + "/" + elsaAll.length + ". Rapunzel và kỳ lân mới đang chờ Mon."
-      : "Dùng sao em kiếm tuần này để đổi sticker." }));
-    ["Rapunzel", "Kỳ lân", "Elsa", "Disney", "Anh hùng", "Xe cộ", "Khủng long", "Phiêu lưu", "Thú vui", "Pom"].forEach(function (group) {
+      ? "Elsa đã có " + elsaOwned + "/" + elsaAll.length + ". Mới có Olaf, Bạch Tuyết, hoa, tiên, nàng tiên cá và ảnh nhà mình."
+      : "Mới: Olaf, Bạch Tuyết, hoa, tiên, nàng tiên cá và ảnh Mon, Gin. Dùng sao tuần này để đổi." }));
+    ["Olaf", "Bạch Tuyết", "Hoa", "Tiên", "Nàng tiên cá", "Ảnh Mon", "Ảnh Gin", "Rapunzel", "Kỳ lân", "Elsa", "Disney", "Anh hùng", "Xe cộ", "Khủng long", "Phiêu lưu", "Thú vui", "Pom"].forEach(function (group) {
       var items = mine.filter(function (s) { return s.group === group; }).slice().sort(function (a, b) {
         return a.cost - b.cost;
       });
