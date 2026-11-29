@@ -200,7 +200,7 @@
     { id: "olaf-tuyet", name: "Olaf giữa tuyết", emoji: "❄️", cost: 26, tier: "rare", who: "both", group: "Olaf", src: "assets/stickers/olaf-tuyet.svg" },
     { id: "olaf-ban", name: "Olaf và bạn tuyết", emoji: "⛄", cost: 28, tier: "rare", who: "both", group: "Olaf", src: "assets/stickers/olaf-ban.svg" },
     { id: "olaf-sao", name: "Olaf ôm sao", emoji: "⭐", cost: 40, tier: "legend", who: "both", group: "Olaf", src: "assets/stickers/olaf-sao.svg" },
-    { id: "olaf-vuong", name: "Olaf đội vương", emoji: "👑", cost: 48, tier: "legend", who: "both", group: "Olaf", src: "assets/stickers/olaf-vuong.svg" },
+    { id: "olaf-vuong", name: "Olaf đội vương miện", emoji: "👑", cost: 48, tier: "legend", who: "both", group: "Olaf", src: "assets/stickers/olaf-vuong.svg" },
     { id: "bach-cuoi", name: "Bạch Tuyết cười", emoji: "😊", cost: 6, tier: "easy", who: "both", group: "Bạch Tuyết", src: "assets/stickers/bach-cuoi.svg" },
     { id: "bach-chao", name: "Bạch Tuyết vẫy tay", emoji: "👋", cost: 6, tier: "easy", who: "both", group: "Bạch Tuyết", src: "assets/stickers/bach-chao.svg" },
     { id: "bach-tao", name: "Bạch Tuyết và táo", emoji: "🍎", cost: 8, tier: "easy", who: "both", group: "Bạch Tuyết", src: "assets/stickers/bach-tao.svg" },
