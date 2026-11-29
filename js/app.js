@@ -728,14 +728,19 @@
 
   function paintProgress(dots, index, total) {
     if (!dots) return;
-    dots.setAttribute("role", "img");
-    dots.setAttribute("aria-label", "Câu " + (index + 1) + " trên " + total);
+    var label = "Câu " + (index + 1) + " trên " + total;
+    dots.setAttribute("aria-hidden", "true");
     Array.prototype.forEach.call(dots.children, function (dot, i) {
       var now = i === index;
       dot.className = i < index ? "is-done" : now ? "is-now" : "";
       dot.textContent = now ? String(i + 1) : "";
       dot.setAttribute("aria-hidden", "true");
     });
+    var count = document.getElementById("progress-count");
+    if (count) {
+      count.textContent = (index + 1) + "/" + total;
+      count.setAttribute("aria-label", label);
+    }
   }
 
   function viewPlay() {
@@ -761,12 +766,21 @@
         : practiceHome(session.entry),
       child: child
     }));
+    var progress = el("div", { class: "progress-row" });
     var dots = el("div", { class: "dots", id: "dots" });
     session.questions.forEach(function () {
       dots.appendChild(el("i"));
     });
+    var count = el("p", {
+      class: "progress-count",
+      id: "progress-count",
+      "aria-live": "polite",
+      "aria-atomic": "true"
+    });
+    progress.appendChild(dots);
+    progress.appendChild(count);
     paintProgress(dots, session.index, session.questions.length);
-    root.appendChild(dots);
+    root.appendChild(progress);
     var bubble = el("div", { class: "prompt-bubble" }, [
       el("p", { id: "prompt-text", class: "prompt" }),
       el("button", { class: "icon-btn speak-btn", "data-act": "replay-speech", "aria-label": "Nghe lại", text: "🗣️" })
@@ -783,6 +797,8 @@
     var q = session.questions[session.index];
     var prompt = document.getElementById("prompt-text");
     if (prompt) prompt.textContent = q.prompt;
+    var again = document.querySelector("[data-act=replay-speech]");
+    if (again) again.setAttribute("aria-label", q.lang === "en" ? "Hear it again" : "Nghe lại");
     var sub = document.querySelector(".top-title span");
     if (sub) sub.textContent = "Câu " + (session.index + 1) + " / " + session.questions.length;
     paintProgress(document.getElementById("dots"), session.index, session.questions.length);
