@@ -219,7 +219,7 @@
         return nameA + " có " + a + " " + unit + ". " + nameA + " cho " + nameB + " " + b + " " + unit + ". Vậy " + nameA + " còn bao nhiêu " + unit + "?";
       },
       say: function (a, b) {
-        return nameA + " có " + read(a) + " " + unit + ". " + nameA + " cho " + nameB + " " + b + " " + unit + ". Vậy " + nameA + " còn bao nhiêu " + unit + "?";
+        return nameA + " có " + read(a) + " " + unit + ". " + nameA + " cho " + nameB + " " + read(b) + " " + unit + ". Vậy " + nameA + " còn bao nhiêu " + unit + "?";
       }
     };
   }
@@ -412,9 +412,12 @@
         var ans = total - known;
         var flipped = Math.random() < 0.5;
         var text = flipped ? "? + " + known + " = " + total : known + " + ? = " + total;
+        var speak = flipped
+          ? "Tìm số còn thiếu. Số còn thiếu cộng " + read(known) + " bằng " + read(total)
+          : "Tìm số còn thiếu. " + read(known) + " cộng số còn thiếu bằng " + read(total);
         return qKey({
           prompt: "Điền số vào ô trống",
-          speak: "Tìm số còn thiếu. " + read(known) + " cộng số còn thiếu bằng " + read(total),
+          speak: speak,
           scene: eq(text),
           answer: ans,
           maxDigits: 2,

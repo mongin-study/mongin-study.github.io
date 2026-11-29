@@ -66,7 +66,7 @@
     { text: "The bird is in the tree.", ok: ["🐦", "🌳"], bad: [["🐟", "🌳"], ["🐦", "🏠"]] },
     { text: "The duck is on the boat.", ok: ["🦆", "⛵"], bad: [["🐷", "⛵"], ["🦆", "🚌"]] },
     { text: "Mom has an apple.", ok: ["👩", "🍎"], bad: [["👩", "🍌"], ["👨", "🍎"]] },
-    { text: "The dog is under the table.", ok: ["🐶", "🪑"], bad: [["🐶", "🛏️"], ["🐱", "🪑"]] },
+    { text: "The dog is under the chair.", ok: ["🐶", "🪑"], bad: [["🐶", "🛏️"], ["🐱", "🪑"]] },
     { text: "Dad can read a book.", ok: ["👨", "📖"], bad: [["👩", "📖"], ["👨", "⚽"]] }
   ];
 

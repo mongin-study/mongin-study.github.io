@@ -101,7 +101,16 @@
     ]));
     if (!bag.session.praiseSaid) {
       bag.session.praiseSaid = true;
-      say(bag.session.praiseLine, praiseLang);
+      var explain = (award && award.note)
+        || ("Đúng lần đầu " + U.readNumber(bag.session.firsts) + " trên " + U.readNumber(bag.session.total) + " " + noun + ".");
+      var lines = [];
+      if (bag.session.praiseLine) lines.push({ text: bag.session.praiseLine, lang: praiseLang === "en" ? "en" : "vi" });
+      lines.push({ text: explain, lang: "vi" });
+      var job = HV.engine && HV.engine.speakLines ? HV.engine.speakLines(lines) : say(bag.session.praiseLine, praiseLang);
+      Promise.resolve(job).then(function () {
+        if (!bag.session || bag.session.phase !== "done") return;
+        if (HV.audio && HV.audio.fanfare) HV.audio.fanfare();
+      });
     }
     return root;
   }
@@ -457,7 +466,6 @@
       s.award = roundStars(s.child, s.firsts, s.total);
       s.praiseLine = HV.engine && HV.engine.praise ? HV.engine.praise(s.child, "vi") : "Mon ơi giỏi quá!";
       markPlayed(s.child, "ke-chuyen");
-      if (HV.audio && HV.audio.fanfare) HV.audio.fanfare();
       renderIf(storyBag);
       return;
     }
@@ -1154,7 +1162,6 @@
       s.praiseLine = HV.engine && HV.engine.praise ? HV.engine.praise(s.child, "en") : "Bingo!";
       s.gallery = colorGallery();
       markPlayed(s.child, "to-mau");
-      if (HV.audio && HV.audio.fanfare) HV.audio.fanfare();
       renderIf(colorBag);
       return;
     }
