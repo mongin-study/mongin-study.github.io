@@ -311,7 +311,8 @@
     "ăm": ["á mờ ăm", 0], "âm": ["ớ mờ âm", 0],
     "ơn": ["ơ nờ ơn", 0], ia: ["i a ia", 0], ua: ["u a ua", 0], "ôn": ["ô nờ ôn", 0], "ơm": ["ơ mờ ơm", 0], "ăn": ["á nờ ăn", 0], at: ["a tờ at", 0], ap: ["a pờ ap", 0],
     "ưa": ["ư a ưa", 0], it: ["i tờ it", 0], ut: ["u tờ ut", 0],
-    au: ["a u au", 0], oc: ["o cờ oc", 0], "ôc": ["ô cờ ôc", 0], ac: ["a cờ ac", 0]
+    au: ["a u au", 0], oc: ["o cờ oc", 0], "ôc": ["ô cờ ôc", 0], ac: ["a cờ ac", 0],
+    um: ["u mờ um", 0], ung: ["u ngờ ung", 0], "ưng": ["ư ngờ ưng", 0]
   };
   // Near-miss rhymes used as wrong answers in the "Tiếng … có vần gì?" question,
   // so a mistake shows which sound she mixed up.
@@ -326,7 +327,8 @@
     ia: ["ua", "ai", "iu", "ay"], ua: ["ia", "ai", "ao", "au"],
     "ơn": ["ôn", "on", "ơm", "ân"], "ôn": ["on", "ơn", "ôm", "ông"],
     "ưa": ["ua", "ia", "ưu", "ưn"], it: ["in", "im", "ut", "at"], ut: ["it", "ap", "at", "un"],
-    au: ["ao", "âu", "ai", "ay"], oc: ["ôc", "ac", "on", "ong"], "ôc": ["oc", "ôn", "ông", "ôm"], ac: ["oc", "at", "ang", "ap"]
+    au: ["ao", "âu", "ai", "ay"], oc: ["ôc", "ac", "on", "ong"], "ôc": ["oc", "ôn", "ông", "ôm"], ac: ["oc", "at", "ang", "ap"],
+    um: ["im", "ôm", "ơm", "am"], ung: ["ong", "ông", "ang", "ăng"], "ưng": ["ung", "ưa", "ong", "ăng"]
   };
   var TONE_MARK = { ngang: "", "huyền": "̀", "sắc": "́", "hỏi": "̉", "ngã": "̃", "nặng": "̣" };
   var TONE_LIST = ["ngang", "huyền", "sắc", "hỏi", "ngã", "nặng"];
