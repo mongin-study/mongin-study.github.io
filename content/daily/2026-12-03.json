@@ -7,7 +7,9 @@
     "Gin ơi, siêu anh hùng khen Gin chạm đúng số mười!",
     "Bố Hà khen Gin nhớ chữ x, ư, q, đ, y!",
     "Bingo, Mon! Elsa cheers for the train!",
-    "Hurrah, little hero! The snail cheers for you!"
+    "Hurrah, little hero! The snail cheers for you!",
+    "Siêu anh hùng khen Gin chạm đúng huy chương!",
+    "Bingo, little hero! You tapped the medal!"
   ],
   "memory": [
     {
@@ -2087,27 +2089,30 @@
           "kind": "choice",
           "lang": "vi",
           "prompt": "Nghe rồi chọn chữ viết đúng",
-          "speak": "Chọn chữ tắm",
-          "explain": "Tờ ăm tăm. Thêm dấu sắc thành tắm.",
-          "scene": null,
+          "speak": "Chọn chữ ồn",
+          "explain": "Ô nờ ôn. Thêm dấu huyền thành ồn.",
+          "scene": {
+            "layout": "digit",
+            "text": "ồn"
+          },
           "columns": 2,
           "variant": "",
           "choices": [
             {
-              "text": "tăm",
+              "text": "ôn",
               "correct": false
             },
             {
-              "text": "tám",
-              "correct": false
-            },
-            {
-              "text": "dắm",
-              "correct": false
-            },
-            {
-              "text": "tắm",
+              "text": "ồn",
               "correct": true
+            },
+            {
+              "text": "ốn",
+              "correct": false
+            },
+            {
+              "text": "ỗn",
+              "correct": false
             }
           ]
         }
@@ -2992,21 +2997,21 @@
         {
           "kind": "choice",
           "lang": "vi",
-          "prompt": "Gin có 5 quả táo. Mẹ Vy cho thêm 3 quả táo. Vậy Gin có tất cả bao nhiêu quả táo?",
-          "speak": "Gin có năm quả táo. Mẹ Vy cho thêm ba quả táo. Vậy Gin có tất cả bao nhiêu quả táo?",
-          "explain": "Năm cộng ba bằng tám.",
+          "prompt": "Pom có 3 cái bánh. Ông cho thêm 4 cái bánh. Vậy Pom có tất cả bao nhiêu cái bánh?",
+          "speak": "Pom có ba cái bánh. Ông cho thêm bốn cái bánh. Vậy Pom có tất cả bao nhiêu cái bánh?",
+          "explain": "Ba cộng bốn bằng bảy.",
           "columns": 3,
           "choices": [
             {
-              "text": "7",
+              "text": "6",
               "correct": false
             },
             {
-              "text": "8",
+              "text": "7",
               "correct": true
             },
             {
-              "text": "9",
+              "text": "8",
               "correct": false
             }
           ]
@@ -4778,6 +4783,208 @@
         "choices": 4,
         "gradual": false
       }
+    },
+    {
+      "id": "daily-2026-12-03-gin-en-hero",
+      "child": "gin",
+      "subject": "english",
+      "category": "listen",
+      "title": "Medal, parachute, and alien",
+      "icon": "🎧",
+      "questions": [
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the medal.",
+          "explain": "It is the medal.",
+          "scene": null,
+          "columns": 3,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🪂"
+            },
+            {
+              "correct": true,
+              "emoji": "🏅"
+            },
+            {
+              "correct": false,
+              "emoji": "👽"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the boots.",
+          "explain": "It is the boots.",
+          "scene": null,
+          "columns": 3,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": true,
+              "emoji": "🥾"
+            },
+            {
+              "correct": false,
+              "emoji": "⛺"
+            },
+            {
+              "correct": false,
+              "emoji": "🍩"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the glove.",
+          "explain": "It is the glove.",
+          "scene": null,
+          "columns": 3,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "👽"
+            },
+            {
+              "correct": false,
+              "emoji": "🍃"
+            },
+            {
+              "correct": true,
+              "emoji": "🧤"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the parachute.",
+          "explain": "It is the parachute.",
+          "scene": null,
+          "columns": 3,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🍩"
+            },
+            {
+              "correct": true,
+              "emoji": "🪂"
+            },
+            {
+              "correct": false,
+              "emoji": "🏅"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the tent.",
+          "explain": "It is the tent.",
+          "scene": null,
+          "columns": 3,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": true,
+              "emoji": "⛺"
+            },
+            {
+              "correct": false,
+              "emoji": "🍃"
+            },
+            {
+              "correct": false,
+              "emoji": "🥾"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the alien.",
+          "explain": "It is the alien.",
+          "scene": null,
+          "columns": 3,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🏅"
+            },
+            {
+              "correct": false,
+              "emoji": "🧤"
+            },
+            {
+              "correct": true,
+              "emoji": "👽"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the donut.",
+          "explain": "It is the donut.",
+          "scene": null,
+          "columns": 3,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🥾"
+            },
+            {
+              "correct": true,
+              "emoji": "🍩"
+            },
+            {
+              "correct": false,
+              "emoji": "🪂"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the leaf.",
+          "explain": "It is the leaf.",
+          "scene": null,
+          "columns": 3,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": true,
+              "emoji": "🍃"
+            },
+            {
+              "correct": false,
+              "emoji": "🧤"
+            },
+            {
+              "correct": false,
+              "emoji": "⛺"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "daily-2026-12-03-mon-en-listen",

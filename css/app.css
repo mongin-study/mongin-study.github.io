@@ -222,10 +222,10 @@ body[data-child="gin"] .topbar { background: rgba(255, 248, 236, 0.92); }
   .prompt { font-size: clamp(18px, 4.8vw, 24px); }
   .scene-equation { font-size: clamp(22px, 6.2vw, 36px); letter-spacing: 0; overflow-wrap: anywhere; }
   .scene-digit { font-size: clamp(64px, 18vw, 96px); }
-  .dots { gap: 6px; }
+  .dots { gap: 5px; }
   .dots i { width: 11px; height: 11px; }
-  .dots i.is-done { width: 14px; height: 14px; }
-  .dots i.is-now { width: 28px; height: 28px; font-size: 15px; }
+  .dots i.is-done { width: 12px; height: 12px; }
+  .dots i.is-now { width: 28px; height: 28px; font-size: 14px; }
   .progress-count { min-width: 64px; min-height: 44px; font-size: 17px; }
   .feedback { scroll-margin-bottom: 16px; }
 }
@@ -439,6 +439,7 @@ body[data-child="gin"] .today h2 { background: rgba(255, 248, 236, 0.96); }
 .dots { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin: 4px auto 10px; max-width: 680px; }
 .dots i { width: 14px; height: 14px; border-radius: 50%; background: #d5deea; display: grid; place-items: center; font-style: normal; }
 .dots i.is-now { width: 26px; height: 26px; background: var(--accent); color: #fff; font-weight: 800; font-size: 13px; line-height: 1; }
+.dots i.is-now.is-wide { width: auto; min-width: 36px; padding: 0 7px; border-radius: 999px; }
 .dots i.is-done { background: var(--good); }
 .prompt-bubble {
   display: flex;

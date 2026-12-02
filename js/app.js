@@ -732,7 +732,8 @@
     dots.setAttribute("aria-hidden", "true");
     Array.prototype.forEach.call(dots.children, function (dot, i) {
       var now = i === index;
-      dot.className = i < index ? "is-done" : now ? "is-now" : "";
+      var wide = now && i >= 9 ? " is-wide" : "";
+      dot.className = (i < index ? "is-done" : now ? "is-now" : "") + wide;
       dot.textContent = now ? String(i + 1) : "";
       dot.setAttribute("aria-hidden", "true");
     });
