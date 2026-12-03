@@ -2659,69 +2659,183 @@
       "child": "gin",
       "subject": "math",
       "category": "arithmetic",
-      "title": "Đếm đến mười, tìm nhóm, làm đủ và hai bài toán",
+      "title": "Đếm, tìm nhóm và nhiều ít",
       "icon": "🚙",
       "questions": [
         {
           "kind": "choice",
+          "lang": "vi",
           "prompt": "Có bao nhiêu ngôi sao?",
           "speak": "Đếm các ngôi sao. Có bao nhiêu?",
-          "explain": "Có bảy ngôi sao.",
+          "explain": "Có hai ngôi sao.",
+          "columns": 3,
+          "choices": [
+            {
+              "text": "1",
+              "correct": false
+            },
+            {
+              "text": "3",
+              "correct": false
+            },
+            {
+              "text": "2",
+              "correct": true
+            }
+          ],
           "scene": {
             "layout": "emojis",
             "items": [
               "⭐",
-              "⭐",
-              "⭐",
-              "⭐",
-              "⭐",
-              "⭐",
               "⭐"
             ]
-          },
-          "variant": "",
+          }
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Có bao nhiêu quả táo?",
+          "speak": "Đếm các quả táo. Có bao nhiêu?",
+          "explain": "Có ba quả táo.",
           "columns": 3,
           "choices": [
             {
-              "text": "7",
-              "emoji": "",
-              "emojis": null,
-              "shape": "",
-              "color": "",
-              "size": 0,
+              "text": "2",
+              "correct": false
+            },
+            {
+              "text": "4",
+              "correct": false
+            },
+            {
+              "text": "3",
               "correct": true
+            }
+          ],
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "🍎",
+              "🍎",
+              "🍎"
+            ]
+          }
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Có bao nhiêu chiếc xe?",
+          "speak": "Đếm các chiếc xe. Có bao nhiêu?",
+          "explain": "Có một chiếc xe.",
+          "columns": 3,
+          "choices": [
+            {
+              "text": "2",
+              "correct": false
+            },
+            {
+              "text": "3",
+              "correct": false
+            },
+            {
+              "text": "1",
+              "correct": true
+            }
+          ],
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "🚗"
+            ]
+          }
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Có bao nhiêu bông hoa?",
+          "speak": "Đếm các bông hoa. Có bao nhiêu?",
+          "explain": "Có bốn bông hoa.",
+          "columns": 3,
+          "choices": [
+            {
+              "text": "3",
+              "correct": false
+            },
+            {
+              "text": "5",
+              "correct": false
+            },
+            {
+              "text": "4",
+              "correct": true
+            }
+          ],
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "🌸",
+              "🌸",
+              "🌸",
+              "🌸"
+            ]
+          }
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Có bao nhiêu quả bóng bay?",
+          "speak": "Đếm các quả bóng bay. Có bao nhiêu?",
+          "explain": "Có năm quả bóng bay.",
+          "columns": 3,
+          "choices": [
+            {
+              "text": "4",
+              "correct": false
             },
             {
               "text": "6",
-              "emoji": "",
-              "emojis": null,
-              "shape": "",
-              "color": "",
-              "size": 0,
+              "correct": false
+            },
+            {
+              "text": "5",
+              "correct": true
+            }
+          ],
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "🎈",
+              "🎈",
+              "🎈",
+              "🎈",
+              "🎈"
+            ]
+          }
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Có bao nhiêu chiếc bánh?",
+          "speak": "Đếm các chiếc bánh. Có bao nhiêu?",
+          "explain": "Có bảy chiếc bánh.",
+          "columns": 3,
+          "choices": [
+            {
+              "text": "6",
               "correct": false
             },
             {
               "text": "8",
-              "emoji": "",
-              "emojis": null,
-              "shape": "",
-              "color": "",
-              "size": 0,
               "correct": false
+            },
+            {
+              "text": "7",
+              "correct": true
             }
-          ]
-        },
-        {
-          "kind": "choice",
-          "prompt": "Có bao nhiêu chiếc bánh?",
-          "speak": "Đếm các chiếc bánh. Có bao nhiêu?",
-          "explain": "Có mười chiếc bánh.",
+          ],
           "scene": {
             "layout": "emojis",
             "items": [
-              "🍪",
-              "🍪",
-              "🍪",
               "🍪",
               "🍪",
               "🍪",
@@ -2730,313 +2844,116 @@
               "🍪",
               "🍪"
             ]
-          },
-          "variant": "",
-          "columns": 3,
-          "choices": [
-            {
-              "text": "10",
-              "emoji": "",
-              "emojis": null,
-              "shape": "",
-              "color": "",
-              "size": 0,
-              "correct": true
-            },
-            {
-              "text": "9",
-              "emoji": "",
-              "emojis": null,
-              "shape": "",
-              "color": "",
-              "size": 0,
-              "correct": false
-            },
-            {
-              "text": "11",
-              "emoji": "",
-              "emojis": null,
-              "shape": "",
-              "color": "",
-              "size": 0,
-              "correct": false
-            }
-          ]
+          }
         },
         {
           "kind": "choice",
-          "prompt": "Có bao nhiêu bông hoa?",
-          "speak": "Đếm các bông hoa. Có bao nhiêu?",
-          "explain": "Có mười bông hoa.",
-          "scene": {
-            "layout": "emojis",
-            "items": [
-              "🌸",
-              "🌸",
-              "🌸",
-              "🌸",
-              "🌸",
-              "🌸",
-              "🌸",
-              "🌸",
-              "🌸",
-              "🌸"
-            ]
-          },
-          "variant": "",
+          "lang": "vi",
+          "prompt": "Nhóm nào có đúng 3 Pom?",
+          "speak": "Tìm nhóm có ba Pom",
+          "explain": "Nhóm đúng có ba Pom.",
           "columns": 3,
           "choices": [
             {
-              "text": "10",
-              "emoji": "",
-              "emojis": null,
-              "shape": "",
-              "color": "",
-              "size": 0,
+              "emojis": [
+                "🐶",
+                "🐶"
+              ],
+              "correct": false
+            },
+            {
+              "emojis": [
+                "🐶",
+                "🐶",
+                "🐶",
+                "🐶"
+              ],
+              "correct": false
+            },
+            {
+              "emojis": [
+                "🐶",
+                "🐶",
+                "🐶"
+              ],
               "correct": true
-            },
-            {
-              "text": "9",
-              "emoji": "",
-              "emojis": null,
-              "shape": "",
-              "color": "",
-              "size": 0,
-              "correct": false
-            },
-            {
-              "text": "11",
-              "emoji": "",
-              "emojis": null,
-              "shape": "",
-              "color": "",
-              "size": 0,
-              "correct": false
             }
-          ]
-        },
-        {
-          "kind": "choice",
-          "prompt": "Nhóm nào có đúng 7 Pom?",
-          "speak": "Tìm nhóm có bảy Pom",
-          "explain": "Nhóm đúng có bảy Pom.",
+          ],
           "scene": {
             "layout": "digit",
-            "text": "7"
-          },
-          "variant": "",
-          "columns": 3,
-          "choices": [
-            {
-              "text": "",
-              "emoji": "",
-              "emojis": [
-                "🐶",
-                "🐶",
-                "🐶",
-                "🐶",
-                "🐶",
-                "🐶"
-              ],
-              "shape": "",
-              "color": "",
-              "size": 0,
-              "correct": false
-            },
-            {
-              "text": "",
-              "emoji": "",
-              "emojis": [
-                "🐶",
-                "🐶",
-                "🐶",
-                "🐶",
-                "🐶",
-                "🐶",
-                "🐶"
-              ],
-              "shape": "",
-              "color": "",
-              "size": 0,
-              "correct": true
-            },
-            {
-              "text": "",
-              "emoji": "",
-              "emojis": [
-                "🐶",
-                "🐶",
-                "🐶",
-                "🐶",
-                "🐶"
-              ],
-              "shape": "",
-              "color": "",
-              "size": 0,
-              "correct": false
-            }
-          ]
+            "text": "3"
+          }
         },
         {
           "kind": "choice",
-          "prompt": "Nhóm nào có đúng 9 Pom?",
-          "speak": "Tìm nhóm có chín Pom",
-          "explain": "Nhóm đúng có chín Pom.",
+          "lang": "vi",
+          "prompt": "Nhóm nào có đúng 2 chiếc xe?",
+          "speak": "Tìm nhóm có hai chiếc xe",
+          "explain": "Nhóm đúng có hai chiếc xe.",
+          "columns": 3,
+          "choices": [
+            {
+              "emojis": [
+                "🚗"
+              ],
+              "correct": false
+            },
+            {
+              "emojis": [
+                "🚗",
+                "🚗",
+                "🚗",
+                "🚗"
+              ],
+              "correct": false
+            },
+            {
+              "emojis": [
+                "🚗",
+                "🚗"
+              ],
+              "correct": true
+            }
+          ],
           "scene": {
             "layout": "digit",
-            "text": "9"
-          },
-          "variant": "",
-          "columns": 3,
-          "choices": [
-            {
-              "text": "",
-              "emoji": "",
-              "emojis": [
-                "🐶",
-                "🐶",
-                "🐶",
-                "🐶",
-                "🐶",
-                "🐶",
-                "🐶",
-                "🐶",
-                "🐶"
-              ],
-              "shape": "",
-              "color": "",
-              "size": 0,
-              "correct": true
-            },
-            {
-              "text": "",
-              "emoji": "",
-              "emojis": [
-                "🐶",
-                "🐶",
-                "🐶",
-                "🐶",
-                "🐶",
-                "🐶"
-              ],
-              "shape": "",
-              "color": "",
-              "size": 0,
-              "correct": false
-            },
-            {
-              "text": "",
-              "emoji": "",
-              "emojis": [
-                "🐶",
-                "🐶",
-                "🐶",
-                "🐶",
-                "🐶"
-              ],
-              "shape": "",
-              "color": "",
-              "size": 0,
-              "correct": false
-            }
-          ]
+            "text": "2"
+          }
         },
         {
           "kind": "choice",
+          "lang": "vi",
           "prompt": "Bên nào nhiều hơn?",
           "speak": "Bên nào nhiều hơn?",
-          "explain": "Một bên có một, bên kia có năm.",
-          "scene": null,
-          "variant": "cards",
+          "explain": "Một bên có một, bên kia có bốn.",
           "columns": 2,
           "choices": [
             {
-              "text": "",
-              "emoji": "",
               "emojis": [
-                "🚗"
+                "⭐"
               ],
-              "shape": "",
-              "color": "",
-              "size": 0,
               "correct": false
             },
             {
-              "text": "",
-              "emoji": "",
               "emojis": [
-                "🚗",
-                "🚗",
-                "🚗",
-                "🚗",
-                "🚗"
+                "⭐",
+                "⭐",
+                "⭐",
+                "⭐"
               ],
-              "shape": "",
-              "color": "",
-              "size": 0,
               "correct": true
             }
-          ]
+          ],
+          "variant": "cards"
         },
         {
           "kind": "maker",
-          "prompt": "Làm đủ 5 ngôi sao",
-          "speak": "Hãy làm đủ năm ngôi sao",
-          "explain": "Đủ năm ngôi sao rồi.",
-          "emoji": "⭐",
-          "answer": 5
-        },
-        {
-          "kind": "maker",
-          "prompt": "Làm đủ 5 bông hoa",
-          "speak": "Hãy làm đủ năm bông hoa",
-          "explain": "Đủ năm bông hoa rồi.",
+          "lang": "vi",
+          "prompt": "Làm đủ 3 bông hoa",
+          "speak": "Hãy làm đủ ba bông hoa",
+          "explain": "Đủ ba bông hoa rồi.",
           "emoji": "🌸",
-          "answer": 5
-        },
-        {
-          "kind": "choice",
-          "lang": "vi",
-          "prompt": "Pom có 3 cái bánh. Ông cho thêm 4 cái bánh. Vậy Pom có tất cả bao nhiêu cái bánh?",
-          "speak": "Pom có ba cái bánh. Ông cho thêm bốn cái bánh. Vậy Pom có tất cả bao nhiêu cái bánh?",
-          "explain": "Ba cộng bốn bằng bảy.",
-          "columns": 3,
-          "choices": [
-            {
-              "text": "6",
-              "correct": false
-            },
-            {
-              "text": "7",
-              "correct": true
-            },
-            {
-              "text": "8",
-              "correct": false
-            }
-          ]
-        },
-        {
-          "kind": "choice",
-          "lang": "vi",
-          "prompt": "Mon có 9 cái kẹo. Mon cho Gin 4 cái kẹo. Vậy Mon còn bao nhiêu cái kẹo?",
-          "speak": "Mon có chín cái kẹo. Mon cho Gin bốn cái kẹo. Vậy Mon còn bao nhiêu cái kẹo?",
-          "explain": "Chín trừ bốn bằng năm.",
-          "columns": 3,
-          "choices": [
-            {
-              "text": "4",
-              "correct": false
-            },
-            {
-              "text": "5",
-              "correct": true
-            },
-            {
-              "text": "6",
-              "correct": false
-            }
-          ]
+          "answer": 3
         }
       ]
     },
@@ -3569,106 +3486,216 @@
       "child": "gin",
       "subject": "math",
       "category": "number",
-      "title": "Số đến mười: lớn, nhỏ, tiếp theo và xếp thứ tự",
+      "title": "Nhiều ít và số tiếp theo",
       "icon": "🔟",
       "questions": [
         {
           "kind": "choice",
-          "prompt": "Số nào lớn hơn?",
-          "speak": "Trong hai số này, số nào lớn hơn?",
-          "explain": "Bốn lớn hơn.",
-          "scene": null,
-          "variant": "cards",
+          "lang": "vi",
+          "prompt": "Bên nào nhiều hơn?",
+          "speak": "Bên nào nhiều hơn?",
+          "explain": "Một bên có hai, bên kia có bốn.",
           "columns": 2,
           "choices": [
             {
-              "text": "3",
-              "emoji": "",
-              "emojis": null,
-              "shape": "",
-              "color": "",
-              "size": 0,
+              "emojis": [
+                "🚗",
+                "🚗"
+              ],
               "correct": false
             },
             {
-              "text": "4",
-              "emoji": "",
-              "emojis": null,
-              "shape": "",
-              "color": "",
-              "size": 0,
+              "emojis": [
+                "🚗",
+                "🚗",
+                "🚗",
+                "🚗"
+              ],
               "correct": true
             }
-          ]
-        },
-        {
-          "kind": "choice",
-          "prompt": "Số nào lớn hơn?",
-          "speak": "Trong hai số này, số nào lớn hơn?",
-          "explain": "Mười lớn hơn.",
-          "scene": null,
-          "variant": "cards",
-          "columns": 2,
-          "choices": [
-            {
-              "text": "10",
-              "emoji": "",
-              "emojis": null,
-              "shape": "",
-              "color": "",
-              "size": 0,
-              "correct": true
-            },
-            {
-              "text": "2",
-              "emoji": "",
-              "emojis": null,
-              "shape": "",
-              "color": "",
-              "size": 0,
-              "correct": false
-            }
-          ]
-        },
-        {
-          "kind": "choice",
-          "prompt": "Số nào nhỏ hơn?",
-          "speak": "Trong hai số này, số nào nhỏ hơn?",
-          "explain": "Năm nhỏ hơn.",
-          "scene": null,
-          "variant": "cards",
-          "columns": 2,
-          "choices": [
-            {
-              "text": "5",
-              "emoji": "",
-              "emojis": null,
-              "shape": "",
-              "color": "",
-              "size": 0,
-              "correct": true
-            },
-            {
-              "text": "7",
-              "emoji": "",
-              "emojis": null,
-              "shape": "",
-              "color": "",
-              "size": 0,
-              "correct": false
-            }
-          ]
+          ],
+          "variant": "cards"
         },
         {
           "kind": "choice",
           "lang": "vi",
-          "prompt": "Chọn số tiếp theo",
-          "speak": "ba, bốn, năm. Số tiếp theo là số nào?",
-          "explain": "Sau năm là sáu.",
+          "prompt": "Bên nào nhiều hơn?",
+          "speak": "Bên nào nhiều hơn?",
+          "explain": "Một bên có một, bên kia có ba.",
+          "columns": 2,
+          "choices": [
+            {
+              "emojis": [
+                "⭐"
+              ],
+              "correct": false
+            },
+            {
+              "emojis": [
+                "⭐",
+                "⭐",
+                "⭐"
+              ],
+              "correct": true
+            }
+          ],
+          "variant": "cards"
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Bên nào ít hơn?",
+          "speak": "Bên nào ít hơn?",
+          "explain": "Một bên có hai, bên kia có năm.",
+          "columns": 2,
+          "choices": [
+            {
+              "emojis": [
+                "🍎",
+                "🍎"
+              ],
+              "correct": true
+            },
+            {
+              "emojis": [
+                "🍎",
+                "🍎",
+                "🍎",
+                "🍎",
+                "🍎"
+              ],
+              "correct": false
+            }
+          ],
+          "variant": "cards"
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Bên nào ít hơn?",
+          "speak": "Bên nào ít hơn?",
+          "explain": "Một bên có một, bên kia có bốn.",
+          "columns": 2,
+          "choices": [
+            {
+              "emojis": [
+                "🌸"
+              ],
+              "correct": true
+            },
+            {
+              "emojis": [
+                "🌸",
+                "🌸",
+                "🌸",
+                "🌸"
+              ],
+              "correct": false
+            }
+          ],
+          "variant": "cards"
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Số tiếp theo là số nào?",
+          "speak": "một, hai. Số tiếp theo là số nào?",
+          "explain": "Sau hai là ba.",
           "columns": 3,
           "choices": [
             {
-              "text": "7",
+              "text": "1",
+              "correct": false
+            },
+            {
+              "text": "4",
+              "correct": false
+            },
+            {
+              "text": "3",
+              "correct": true
+            }
+          ],
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "⭐",
+              "⭐"
+            ]
+          }
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Số tiếp theo là số nào?",
+          "speak": "hai, ba, bốn. Số tiếp theo là số nào?",
+          "explain": "Sau bốn là năm.",
+          "columns": 3,
+          "choices": [
+            {
+              "text": "3",
+              "correct": false
+            },
+            {
+              "text": "6",
+              "correct": false
+            },
+            {
+              "text": "5",
+              "correct": true
+            }
+          ],
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "🍎",
+              "🍎",
+              "🍎",
+              "🍎"
+            ]
+          }
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Số tiếp theo là số nào?",
+          "speak": "ba, bốn. Số tiếp theo là số nào?",
+          "explain": "Sau bốn là năm.",
+          "columns": 3,
+          "choices": [
+            {
+              "text": "3",
+              "correct": false
+            },
+            {
+              "text": "6",
+              "correct": false
+            },
+            {
+              "text": "5",
+              "correct": true
+            }
+          ],
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "🚗",
+              "🚗",
+              "🚗",
+              "🚗"
+            ]
+          }
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Số tiếp theo là số nào?",
+          "speak": "bốn, năm, sáu. Số tiếp theo là số nào?",
+          "explain": "Sau sáu là bảy.",
+          "columns": 3,
+          "choices": [
+            {
+              "text": "5",
               "correct": false
             },
             {
@@ -3676,81 +3703,36 @@
               "correct": false
             },
             {
-              "text": "6",
+              "text": "7",
               "correct": true
             }
           ],
           "scene": {
-            "layout": "equation",
-            "text": "3 , 4 , 5 , ?"
+            "layout": "emojis",
+            "items": [
+              "🌸",
+              "🌸",
+              "🌸",
+              "🌸",
+              "🌸",
+              "🌸"
+            ]
           }
         },
         {
           "kind": "choice",
           "lang": "vi",
-          "prompt": "Chọn số tiếp theo",
-          "speak": "sáu, bảy, tám. Số tiếp theo là số nào?",
-          "explain": "Sau tám là chín.",
-          "columns": 3,
-          "choices": [
-            {
-              "text": "5",
-              "correct": false
-            },
-            {
-              "text": "9",
-              "correct": true
-            },
-            {
-              "text": "10",
-              "correct": false
-            }
-          ],
-          "scene": {
-            "layout": "equation",
-            "text": "6 , 7 , 8 , ?"
-          }
-        },
-        {
-          "kind": "choice",
-          "lang": "vi",
-          "prompt": "Chọn số tiếp theo",
-          "speak": "bảy, tám, chín. Số tiếp theo là số nào?",
-          "explain": "Sau chín là mười.",
-          "columns": 3,
-          "choices": [
-            {
-              "text": "10",
-              "correct": true
-            },
-            {
-              "text": "5",
-              "correct": false
-            },
-            {
-              "text": "6",
-              "correct": false
-            }
-          ],
-          "scene": {
-            "layout": "equation",
-            "text": "7 , 8 , 9 , ?"
-          }
-        },
-        {
-          "kind": "choice",
-          "lang": "vi",
-          "prompt": "Chọn số tiếp theo",
+          "prompt": "Số tiếp theo là số nào?",
           "speak": "tám, chín. Số tiếp theo là số nào?",
           "explain": "Sau chín là mười.",
           "columns": 3,
           "choices": [
             {
-              "text": "6",
+              "text": "7",
               "correct": false
             },
             {
-              "text": "7",
+              "text": "9",
               "correct": false
             },
             {
@@ -3759,72 +3741,50 @@
             }
           ],
           "scene": {
-            "layout": "equation",
-            "text": "8 , 9 , ?"
+            "layout": "emojis",
+            "items": [
+              "⭐",
+              "⭐",
+              "⭐",
+              "⭐",
+              "⭐",
+              "⭐",
+              "⭐",
+              "⭐",
+              "⭐"
+            ]
           }
         },
         {
-          "kind": "order",
+          "kind": "choice",
           "lang": "vi",
-          "prompt": "Chạm từ số bé đến số lớn",
-          "speak": "Chạm số bé trước, rồi đến số lớn hơn",
-          "explain": "Thứ tự là ba, bảy, mười.",
-          "tokens": [
+          "prompt": "Có bao nhiêu Pom?",
+          "speak": "Đếm Pom. Có bao nhiêu?",
+          "explain": "Có bốn Pom.",
+          "columns": 3,
+          "choices": [
             {
               "text": "3",
-              "order": 0
+              "correct": false
             },
-            {
-              "text": "7",
-              "order": 1
-            },
-            {
-              "text": "10",
-              "order": 2
-            }
-          ]
-        },
-        {
-          "kind": "order",
-          "lang": "vi",
-          "prompt": "Chạm từ số bé đến số lớn",
-          "speak": "Chạm số bé trước, rồi đến số lớn hơn",
-          "explain": "Thứ tự là hai, sáu, chín.",
-          "tokens": [
-            {
-              "text": "2",
-              "order": 0
-            },
-            {
-              "text": "6",
-              "order": 1
-            },
-            {
-              "text": "9",
-              "order": 2
-            }
-          ]
-        },
-        {
-          "kind": "order",
-          "lang": "vi",
-          "prompt": "Chạm từ số bé đến số lớn",
-          "speak": "Chạm số bé trước, rồi đến số lớn hơn",
-          "explain": "Thứ tự là năm, tám, mười.",
-          "tokens": [
             {
               "text": "5",
-              "order": 0
+              "correct": false
             },
             {
-              "text": "8",
-              "order": 1
-            },
-            {
-              "text": "10",
-              "order": 2
+              "text": "4",
+              "correct": true
             }
-          ]
+          ],
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "🐶",
+              "🐶",
+              "🐶",
+              "🐶"
+            ]
+          }
         }
       ]
     },
@@ -3833,7 +3793,7 @@
       "child": "gin",
       "subject": "math",
       "category": "geometry",
-      "title": "Hình, màu, to nhỏ, trên dưới và số cạnh",
+      "title": "Hình, màu, to nhỏ và trên dưới",
       "icon": "🔺",
       "questions": [
         {
@@ -4182,39 +4142,29 @@
         },
         {
           "kind": "choice",
-          "prompt": "Hình này có mấy cạnh?",
-          "speak": "Đếm các cạnh. Hình này có mấy cạnh?",
-          "explain": "Hình tam giác có ba cạnh.",
-          "scene": {
-            "layout": "shapes",
-            "shapes": [
-              {
-                "shape": "triangle",
-                "color": "#3b82f6",
-                "size": 140
-              }
-            ]
-          },
-          "variant": "",
-          "columns": 2,
+          "lang": "vi",
+          "prompt": "Chạm vào hình tròn",
+          "speak": "Chạm vào hình tròn",
+          "explain": "Đó là hình tròn.",
+          "columns": 3,
           "choices": [
             {
-              "text": "2",
-              "emoji": "",
-              "emojis": null,
-              "shape": "",
-              "color": "",
-              "size": 0,
+              "shape": "circle",
+              "color": "#ef4444",
+              "size": 92,
+              "correct": true
+            },
+            {
+              "shape": "triangle",
+              "color": "#3b82f6",
+              "size": 92,
               "correct": false
             },
             {
-              "text": "3",
-              "emoji": "",
-              "emojis": null,
-              "shape": "",
-              "color": "",
-              "size": 0,
-              "correct": true
+              "shape": "square",
+              "color": "#eab308",
+              "size": 92,
+              "correct": false
             }
           ]
         }
@@ -4789,7 +4739,7 @@
       "child": "gin",
       "subject": "english",
       "category": "listen",
-      "title": "Medal, parachute, and alien",
+      "title": "Medal, shield, and rocket",
       "icon": "🎧",
       "questions": [
         {
@@ -4977,6 +4927,52 @@
             {
               "correct": false,
               "emoji": "🧤"
+            },
+            {
+              "correct": false,
+              "emoji": "⛺"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the shield.",
+          "explain": "It is the shield.",
+          "columns": 3,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🪂"
+            },
+            {
+              "correct": true,
+              "emoji": "🛡️"
+            },
+            {
+              "correct": false,
+              "emoji": "👽"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the rocket.",
+          "explain": "It is the rocket.",
+          "columns": 3,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🏅"
+            },
+            {
+              "correct": true,
+              "emoji": "🚀"
             },
             {
               "correct": false,

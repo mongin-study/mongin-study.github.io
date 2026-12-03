@@ -64,8 +64,8 @@
     ex({ id: "gin-count-10", child: "gin", category: "arithmetic", title: "Đếm đến 10", subtitle: "Đếm nhiều hơn một chút", icon: "🚗", generator: "countObjects", config: { count: 4, min: 5, max: 10, choiceCount: 3 } }),
     ex({ id: "gin-match-number", child: "gin", category: "arithmetic", title: "Nhìn số, chọn nhóm", subtitle: "Tìm nhóm đúng số lượng", icon: "🔟", generator: "matchNumberGroup", config: { count: 4, min: 1, max: 5 } }),
     ex({ id: "gin-maker", child: "gin", category: "arithmetic", title: "Làm đủ số", subtitle: "Chạm thêm cho đủ", icon: "⭐", generator: "maker", config: { count: 4, min: 1, max: 5 } }),
-    ex({ id: "gin-more", child: "gin", category: "arithmetic", title: "Bên nào nhiều hơn", subtitle: "Nhìn hai nhóm", icon: "➕", generator: "moreLess", config: { count: 4, mode: "more" } }),
-    ex({ id: "gin-less", child: "gin", category: "arithmetic", title: "Bên nào ít hơn", subtitle: "Nhóm nào ít đồ hơn", icon: "➖", generator: "moreLess", config: { count: 4, mode: "less" } }),
+    ex({ id: "gin-more", child: "gin", category: "arithmetic", title: "Bên nào nhiều hơn", subtitle: "Nhìn hai nhóm", icon: "🍎", generator: "moreLess", config: { count: 4, mode: "more" } }),
+    ex({ id: "gin-less", child: "gin", category: "arithmetic", title: "Bên nào ít hơn", subtitle: "Nhóm nào ít đồ hơn", icon: "🌱", generator: "moreLess", config: { count: 4, mode: "less" } }),
 
     ex({ id: "gin-match-shape", child: "gin", category: "logic", title: "Hình giống nhau", subtitle: "Tìm hình giống hình mẫu", icon: "🟢", generator: "matchShape", config: { count: 4 } }),
     ex({ id: "gin-pattern-color", child: "gin", category: "logic", title: "Quy luật màu", subtitle: "Màu nào đứng tiếp", icon: "🎨", generator: "patternNext", config: { count: 4, kind: "color" } }),
@@ -73,16 +73,16 @@
     ex({ id: "gin-odd-one", child: "gin", category: "logic", title: "Cái khác", subtitle: "Chạm vào cái không giống", icon: "👀", generator: "oddOneOut", config: { count: 4, mode: "visual" } }),
     ex({ id: "gin-same-color", child: "gin", category: "logic", title: "Cùng một màu", subtitle: "Chọn hết hình cùng màu", icon: "🎯", generator: "sameColor", config: { count: 4 } }),
 
-    ex({ id: "gin-bigger", child: "gin", category: "number", title: "Số nào lớn hơn", subtitle: "Hai số, chọn số lớn", icon: "🔼", generator: "compareNumbers", config: { count: 4, min: 1, max: 10, mode: "larger" } }),
-    ex({ id: "gin-smaller", child: "gin", category: "number", title: "Số nào nhỏ hơn", subtitle: "Hai số, chọn số bé", icon: "🔽", generator: "compareNumbers", config: { count: 4, min: 1, max: 10, mode: "smaller" } }),
-    ex({ id: "gin-order", child: "gin", category: "number", title: "Xếp từ bé đến lớn", subtitle: "Chạm đúng thứ tự", icon: "1️⃣", generator: "orderNumbers", config: { count: 4, n: 3, min: 1, max: 10 } }),
-    ex({ id: "gin-next", child: "gin", category: "number", title: "Số tiếp theo", subtitle: "Đếm thêm một", icon: "➡️", generator: "sequence", config: { count: 4, steps: [1], length: 3, digits: 1, min: 1, max: 10, allowTen: true, input: "choice", choiceCount: 3 } }),
+    ex({ id: "gin-bigger", child: "gin", category: "number", title: "Số nào lớn hơn", subtitle: "Nhìn nhóm sao, chọn số lớn", icon: "🔼", generator: "compareNumbers", config: { count: 4, min: 1, max: 5, mode: "larger", pictures: true } }),
+    ex({ id: "gin-smaller", child: "gin", category: "number", title: "Số nào nhỏ hơn", subtitle: "Nhìn nhóm sao, chọn số bé", icon: "🔽", generator: "compareNumbers", config: { count: 4, min: 1, max: 5, mode: "smaller", pictures: true } }),
+    ex({ id: "gin-order", child: "gin", category: "number", title: "Đếm đồ vật", subtitle: "Nhìn tranh rồi đếm", icon: "🎈", generator: "countObjects", config: { count: 4, min: 1, max: 5, choiceCount: 3 } }),
+    ex({ id: "gin-next", child: "gin", category: "number", title: "Số tiếp theo", subtitle: "Số đứng sau, nhìn tranh", icon: "➡️", generator: "sequence", config: { count: 4, steps: [1], length: 2, digits: 1, min: 1, max: 10, allowTen: true, input: "choice", choiceCount: 3, pictures: true } }),
 
     ex({ id: "gin-find-shape", child: "gin", category: "geometry", title: "Tìm hình", subtitle: "Tròn, vuông, tam giác", icon: "⭕", generator: "findShape", config: { count: 4, set: "basic" } }),
     ex({ id: "gin-color", child: "gin", category: "geometry", title: "Màu giống", subtitle: "Chạm đúng màu", icon: "🎨", generator: "colorMatch", config: { count: 4 } }),
     ex({ id: "gin-size", child: "gin", category: "geometry", title: "To hơn, nhỏ hơn", subtitle: "So kích thước", icon: "🔵", generator: "sizeCompare", config: { count: 4, mode: "both" } }),
     ex({ id: "gin-position", child: "gin", category: "geometry", title: "Ở trên hay ở dưới", subtitle: "Nhìn chỗ đứng", icon: "⬆️", generator: "position", config: { count: 4, axis: "vertical" } }),
-    ex({ id: "gin-sides", child: "gin", category: "geometry", title: "Đếm cạnh", subtitle: "Tam giác và hình vuông", icon: "🔺", generator: "countSides", config: { count: 4, set: "basic" } })
+    ex({ id: "gin-sides", child: "gin", category: "geometry", title: "Hình giống nhau", subtitle: "Chạm hình giống hình mẫu", icon: "⭐", generator: "matchShape", config: { count: 4 } })
   ];
 
   HV.rewards = {

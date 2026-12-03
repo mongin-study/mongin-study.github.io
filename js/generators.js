@@ -464,24 +464,33 @@
         var shown = terms.join(" , ") + " , ?";
         var speakBits = terms.map(read).join(", ");
         var speak = speakBits + ". Số tiếp theo là số nào?";
+        var lastShown = terms[terms.length - 1];
+        var pictured = !!cfg.pictures;
+        var nextExplain = pictured
+          ? "Sau " + read(lastShown) + " là " + read(ans) + "."
+          : "Cộng thêm " + step + ". Số tiếp theo là " + ans + ".";
         if (cfg.input === "keypad") {
           return qKey({
             prompt: "Số tiếp theo là số nào?",
             speak: speak,
-            scene: eq(shown),
+            scene: pictured
+              ? { layout: "emojis", items: Array(lastShown).fill("⭐") }
+              : eq(shown),
             answer: ans,
             maxDigits: String(max).length,
-            explain: "Cộng thêm " + step + ". Số tiếp theo là " + ans + "."
+            explain: nextExplain
           });
         }
-        var lo = Math.max(digits === 2 ? 10 : 0, ans - 8);
-        var hi = Math.min(digits === 1 ? 9 : max, ans + 8);
+        var lo = Math.max(pictured ? 1 : (digits === 2 ? 10 : 0), ans - 8);
+        var hi = Math.min(pictured ? max : (digits === 1 ? 9 : max), ans + 8);
         var nums = numberChoices(ans, cfg.choiceCount || 3, lo, hi);
         return qChoice({
-          prompt: "Chọn số tiếp theo",
+          prompt: pictured ? "Số tiếp theo là số nào?" : "Chọn số tiếp theo",
           speak: speak,
-          scene: eq(shown),
-          explain: "Cộng thêm " + step + ", được " + ans + ".",
+          scene: pictured
+            ? { layout: "emojis", items: Array(lastShown).fill("⭐") }
+            : eq(shown),
+          explain: pictured ? nextExplain : "Cộng thêm " + step + ", được " + ans + ".",
           columns: nums.length >= 3 ? 3 : 2,
           options: nums.map(function (n) { return { text: String(n), correct: n === ans }; })
         });
@@ -658,15 +667,23 @@
           ? "Trong hai số này, số nào nhỏ hơn?"
           : "Trong hai số này, số nào lớn hơn?";
         var correctA = mode === "smaller" ? a < b : a > b;
+        var winner = correctA ? a : b;
+        var explain = (cfg.pictures ? read(winner) : String(winner)) + (mode === "smaller" ? " nhỏ hơn." : " lớn hơn.");
+        var options = cfg.pictures
+          ? [
+            { text: String(a), emojis: Array(a).fill("⭐"), correct: correctA },
+            { text: String(b), emojis: Array(b).fill("⭐"), correct: !correctA }
+          ]
+          : [
+            { text: String(a), correct: correctA },
+            { text: String(b), correct: !correctA }
+          ];
         return qChoice({
           prompt: prompt,
           speak: speak,
           variant: "cards",
-          explain: (correctA ? a : b) + (mode === "smaller" ? " nhỏ hơn." : " lớn hơn."),
-          options: [
-            { text: String(a), correct: correctA },
-            { text: String(b), correct: !correctA }
-          ]
+          explain: explain,
+          options: options
         });
       });
     },
@@ -1161,4 +1178,41 @@
   };
 
   HV.generators = generators;
+
+  var GIN_ARITHMETIC = {
+    addition: true,
+    subtraction: true,
+    wordProblem: true,
+    numberBond: true,
+    missingPart: true,
+    compareExpr: true,
+    countSides: true,
+    moreSides: true,
+    countVertices: true
+  };
+
+  HV.ginMathOk = function (q) {
+    if (!q) return false;
+    var sceneText = q.scene && q.scene.text ? q.scene.text : "";
+    var blob = [q.prompt, q.speak, q.explain, sceneText].join("\n");
+    if (/[+＋➕−➖]/.test(blob)) return false;
+    if (/cộng|trừ|cho thêm|tổng cộng|còn bao nhiêu|mấy cạnh|mấy đỉnh/.test(blob)) return false;
+    return true;
+  };
+
+  HV.ginGenerator = function (child, name, cfg) {
+    if (child === "gin" && GIN_ARITHMETIC[name]) {
+      return {
+        name: "countObjects",
+        cfg: {
+          count: cfg && cfg.count,
+          min: 1,
+          max: 5,
+          choiceCount: 3,
+          seed: cfg && cfg.seed
+        }
+      };
+    }
+    return { name: name, cfg: cfg || {} };
+  };
 })(globalThis.HV = globalThis.HV || {});

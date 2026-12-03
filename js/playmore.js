@@ -94,7 +94,7 @@
     root.appendChild(el("p", { class: "result-stars", text: U.starText(award.stars) }));
     root.appendChild(el("p", { class: "lede", text: "Đúng lần đầu " + bag.session.firsts + "/" + bag.session.total + " " + noun + "." }));
     if (award.note) root.appendChild(el("p", { class: "lede", text: award.note }));
-    root.appendChild(el("p", { class: "fine", text: "Sao của bài chơi, không cộng vào sổ." }));
+    root.appendChild(el("p", { class: "fine", text: child === "gin" ? "Sao của bài chơi, không ghi vào sổ." : "Sao của bài chơi, không cộng vào sổ." }));
     root.appendChild(el("div", { class: "result-actions" }, [
       el("button", { class: "btn btn-primary", text: "Chơi lại", onClick: function () { bag.replay(); } }),
       el("button", { class: "btn", text: "Về nhà", onClick: function () { bag.leave("#/c/" + child); } })

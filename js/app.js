@@ -608,9 +608,12 @@
       else if (entry.generator && HV.generators[entry.generator]) {
         var cfg = Object.assign({}, entry.config || {});
         if (count) cfg.count = count;
-        list = HV.generators[entry.generator](cfg);
+        var routed = HV.ginGenerator ? HV.ginGenerator(entry.child, entry.generator, cfg) : { name: entry.generator, cfg: cfg };
+        if (HV.generators[routed.name]) list = HV.generators[routed.name](routed.cfg || {});
       }
-      return list.map(HV.engine.normalize).filter(Boolean);
+      list = list.map(HV.engine.normalize).filter(Boolean);
+      if (entry.child === "gin" && HV.ginMathOk) list = list.filter(HV.ginMathOk);
+      return list;
     } catch (e) {
       return [];
     }
@@ -641,6 +644,7 @@
     var seen = {};
     function takeList(list) {
       (list || []).forEach(function (q) {
+        if (entry.child === "gin" && HV.ginMathOk && !HV.ginMathOk(q)) return;
         var key = questionKey(q);
         if (!key || seen[key]) return;
         seen[key] = true;
@@ -648,10 +652,11 @@
       });
     }
     function take(gen, cfg) {
-      if (!gen || !HV.generators[gen]) return;
+      var routed = HV.ginGenerator ? HV.ginGenerator(entry.child, gen, cfg) : { name: gen, cfg: cfg };
+      if (!routed.name || !HV.generators[routed.name]) return;
       try {
-        var next = Object.assign({}, cfg || {}, { count: count });
-        takeList((HV.generators[gen](next) || []).map(HV.engine.normalize).filter(Boolean));
+        var next = Object.assign({}, routed.cfg || {}, { count: count });
+        takeList((HV.generators[routed.name](next) || []).map(HV.engine.normalize).filter(Boolean));
       } catch (e) {}
     }
     var subject = subjectOf(entry);

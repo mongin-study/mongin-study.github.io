@@ -116,6 +116,10 @@
       return res.json().then(function (json) {
         var list = json && (json[child] || json.questions);
         if (!list || !list.length) return fallback(child, week);
+        if (child === "gin" && HV.ginMathOk) {
+          list = list.filter(HV.ginMathOk);
+          if (!list.length) return fallback(child, week);
+        }
         return list;
       });
     }).catch(function () { return fallback(child, week); });

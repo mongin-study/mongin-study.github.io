@@ -1009,6 +1009,16 @@ label.btn { display: inline-grid; place-items: center; position: relative; }
 .ws-pad .choice { min-height: 68px; }
 .ws-play.is-gin .house-floor { min-height: 96px; }
 .ws-play.is-gin .house-pics i { font-size: 28px; }
+.ws-play.is-gin .house-count {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 8px auto 4px;
+  max-width: 280px;
+  font-size: 52px;
+}
+.ws-play.is-gin .house-count i { font-style: normal; }
 .ws-play.is-gin .ws-pad { grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); }
 .ws-play.is-gin .ws-pad .choice { min-height: 112px; }
 .ws-legend, .ws-pad { width: 100%; }

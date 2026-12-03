@@ -3,7 +3,7 @@
 Learning practice for two children on a shared pair of iPads. After a child is chosen, the app offers three subjects: **Toán**, **Tiếng Anh**, and **Tiếng Việt** (đánh vần). The whole site is static HTML, CSS, and JavaScript: open `index.html` with any static server, or host it on GitHub Pages. There is no build step. Regenerating spoken clips is optional (`scripts/build-audio.py`, `scripts/build-en-audio.py`).
 
 - **Mon** (6, tiền tiểu học) — ice, snow, and Pom. Balanced math, English, and Vietnamese grade-1 phonics (chữ cái, dấu thanh, vần, đánh vần).
-- **Gin** (3) — cars and animals. Counting and shapes, plus very simple letters, colors, and animals.
+- **Gin** (3) — cars and animals. Counting and shapes, plus very simple letters, colors, and animals. Gin gets no addition, no subtraction, and no arithmetic word problems. Counting uses pictures, mostly 1–5, and sometimes up to 10.
 
 Live site: [https://mongin-study.github.io](https://mongin-study.github.io)
 
@@ -133,15 +133,19 @@ For Mon’s English, add `"level": 1` to `4` so the daily card sits at her curre
 
 `child` is `mon` or `gin`. Use either a `questions` array or a `generator` name plus `config`. Stars from every subject add into the same weekly total. The leaderboard and the parent view also show Toán, Tiếng Anh, and Tiếng Việt separately. Reward targets use the total.
 
+### Gin, 3 tuổi
+
+Gin (3 tuổi) gets no addition, no subtraction, and no arithmetic word problems. That covers the daily file, the weekly paper, practice cards, the shop, Ngôi nhà số, and any generator fallback. If a card would only be `+` or `−`, it is hidden for Gin or switched to counting. Counting uses pictures, mostly 1–5, and sometimes up to 10. He can also match a number to a group, compare more and fewer with pictures, say the next number up to 10 with pictures beside it, and work on shapes, colors, big/small, and on/under. Do not ask him how many sides a shape has. Mon’s addition, subtraction, and story problems stay as they are. One Gin explanation is a single short sentence, with no “cộng” or “trừ”.
+
 ### Bài toán có lời
 
-Story problems use the family, not Elsa or a superhero. Elsa and the superhero stay on the pictures and in praise ("Elsa khen Mon giỏi quá!"). Names: **Mẹ Vy**, **Bố Hà**, **Mon**, **Gin**, and sometimes **ông**, **bà**, or **Pom**. Mon's story may include Gin, and Gin's may include Mon. Objects are everyday things, and the question repeats the same unit noun, then closes with **Vậy**:
+Story problems are for Mon only. They use the family, not Elsa or a superhero. Elsa and the superhero stay on the pictures and in praise ("Elsa khen Mon giỏi quá!"). Names: **Mẹ Vy**, **Bố Hà**, **Mon**, **Gin**, and sometimes **ông**, **bà**, or **Pom**. Mon's story may include Gin. Objects are everyday things, and the question repeats the same unit noun, then closes with **Vậy**:
 
 `Mẹ Vy có 2 cái kẹo, Gin có 2 cái kẹo. Vậy tổng cộng có bao nhiêu cái kẹo?`
 
 Units: `cái kẹo`, `cái bánh`, `quả táo`, `chiếc ô tô đồ chơi`, `cây bút màu`, `quả bóng bay`. `speak` is that sentence with the digits as words (`hai`, not `2`). A subtraction sounds like: `Mon có 8 quả táo. Mon cho Gin 3 quả táo. Vậy Mon còn bao nhiêu quả táo?` The practice bank is `wordProblem` in `js/generators.js`. `node scripts/daily-content.mjs YYYY-MM-DD` only wires the English listening exercise; write the math stories in the daily JSON by hand in this pattern.
 
-Each question should include `explain`: one or two short Vietnamese sentences, read aloud after a wrong answer and after a correct answer on a hard exercise. For adding and subtracting small numbers, count on: `Chín cộng tám. Đếm thêm tám từ chín: mười, mười một, ... mười bảy.` Gin’s explanation stays one short sentence. Then run `scripts/build-audio.py` so HoaiMy records the new lines.
+Each question should include `explain`: one or two short Vietnamese sentences, read aloud after a wrong answer and after a correct answer on a hard exercise. For Mon’s adding and subtracting, count on: `Chín cộng tám. Đếm thêm tám từ chín: mười, mười một, ... mười bảy.` Gin’s explanation stays one short sentence and does not teach addition or subtraction. Then run `scripts/build-audio.py` so HoaiMy records the new lines.
 
 ### Đánh vần nâng cao (Mon)
 
@@ -182,7 +186,7 @@ A correct placement or answer plays the ting. Spoken praise (HoaiMy, and only th
 
 ### Bài kiểm tra tuần
 
-`content/weekly/YYYY-MM-DD.json` is the Saturday (Asia/Bangkok) paper. `mon` is about 25 mixed questions; `gin` is 8 listening taps. Each question needs `explain`. If the file is missing, the app builds a fallback from the generators. One try on Saturday, or Sunday if it was missed. Results go to `families/nguyen/weeklyTests` and the parent screen.
+`content/weekly/YYYY-MM-DD.json` is the Saturday (Asia/Bangkok) paper. `mon` is about 25 mixed questions; `gin` is 8 listening taps, with no addition, subtraction, or arithmetic word problems. Each question needs `explain`. If the file is missing, the app builds a fallback from the generators. Gin’s fallback is English listening only. One try on Saturday, or Sunday if it was missed. Results go to `families/nguyen/weeklyTests` and the parent screen.
 
 Generator names: `addition`, `subtraction`, `nextPrev`, `wordProblem`, `numberBond`, `missingPart`, `sequence`, `oddOneOut`, `compareExpr`, `orderNumbers`, `oddEven`, `compareNumbers`, `skipCount`, `placeValue`, `shapeName`, `countSides`, `countVertices`, `symmetry`, `position`, `moreSides`, `countObjects`, `matchNumberGroup`, `maker`, `moreLess`, `sizeCompare`, `patternNext`, `findShape`, `matchShape`, `colorMatch`, `sameColor`.
 

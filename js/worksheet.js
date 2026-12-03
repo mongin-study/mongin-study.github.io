@@ -112,7 +112,7 @@
     root.appendChild(el("p", { class: "result-stars", text: U.starText(award.stars) }));
     root.appendChild(el("p", { class: "lede", text: "Đúng lần đầu " + bag.session.firsts + "/" + bag.session.total + " " + noun + "." }));
     if (award.note) root.appendChild(el("p", { class: "lede", text: award.note }));
-    root.appendChild(el("p", { class: "fine", text: "Sao của bài chơi, không cộng vào sổ." }));
+    root.appendChild(el("p", { class: "fine", text: child === "gin" ? "Sao của bài chơi, không ghi vào sổ." : "Sao của bài chơi, không cộng vào sổ." }));
     root.appendChild(el("div", { class: "result-actions" }, [
       el("button", { class: "btn btn-primary", text: "Chơi lại", onClick: onReplay }),
       el("button", { class: "btn", text: "Về nhà", onClick: function () { bag.leave("#/c/" + child); } })
@@ -206,6 +206,30 @@
     { id: "g4b", roof: 4, given: 3, answer: 1, side: "right", emoji: "⭐" }
   ];
 
+  function ginThing(emoji) {
+    if (emoji === "🍎") return "quả táo";
+    if (emoji === "🚗") return "chiếc xe";
+    if (emoji === "🌸") return "bông hoa";
+    return "ngôi sao";
+  }
+
+  function ginCountAsk(q) {
+    return "Có bao nhiêu " + ginThing(q.emoji) + "?";
+  }
+
+  function ginCountSpeak(q) {
+    return "Đếm các " + ginThing(q.emoji) + ". Có bao nhiêu?";
+  }
+
+  function ginCountExplain(q) {
+    return "Có " + U.readNumber(q.roof) + " " + ginThing(q.emoji) + ".";
+  }
+
+  function ginCountOptions(n) {
+    var opts = [n, n > 1 ? n - 1 : n + 2, n < 5 ? n + 1 : n - 2];
+    return U.shuffle(opts);
+  }
+
   function houseAsk(q) {
     return q.given + " cộng bao nhiêu bằng " + q.roof + "?";
   }
@@ -279,9 +303,10 @@
       busy: false
     };
     if (HV.engine && HV.engine.beginSessionPraise) HV.engine.beginSessionPraise();
-    say("Điền số thích hợp vào mỗi ngôi nhà.").then(function () {
+    var intro = child === "gin" ? "Đếm các hình trên mái." : "Điền số thích hợp vào mỗi ngôi nhà.";
+    say(intro).then(function () {
       if (!nha.session || nha.session.child !== child) return;
-      return say(houseAsk(nhaCurrent()), true);
+      return say(child === "gin" ? ginCountSpeak(nhaCurrent()) : houseAsk(nhaCurrent()), true);
     });
   }
 
@@ -303,14 +328,15 @@
       return;
     }
     renderIf(nha);
-    say(houseAsk(nhaCurrent()));
+    say(s.child === "gin" ? ginCountSpeak(nhaCurrent()) : houseAsk(nhaCurrent()));
   }
 
   function nhaGrade(value) {
     var s = nha.session;
     if (!s || s.busy || s.phase !== "play") return;
     var q = nhaCurrent();
-    if (Number(value) === q.answer) {
+    var expect = s.child === "gin" ? q.roof : q.answer;
+    if (Number(value) === expect) {
       s.busy = true;
       if (s.attempts === 0) s.firsts += 1;
       s.mark = { good: String(value) };
@@ -332,13 +358,74 @@
     }
     s.phase = "explain";
     s.busy = true;
-    s.mark = { good: String(q.answer), bad: String(value) };
+    s.mark = { good: String(expect), bad: String(value) };
     if (HV.audio && HV.audio.wrong) HV.audio.wrong();
-    say(houseExplain(q));
+    say(s.child === "gin" ? ginCountExplain(q) : houseExplain(q));
     renderIf(nha);
   }
 
+  function nhaPlayGin() {
+    var s = nha.session;
+    var q = nhaCurrent();
+    var locked = s.busy || s.phase === "explain";
+    var ask = ginCountAsk(q);
+    var root = el("section", {
+      class: "play stage ws-play is-gin",
+      "data-activity": "nha-so",
+      "data-q": q.id,
+      "data-roof": String(q.roof)
+    });
+    root.appendChild(topbar("gin", "Đếm trên mái", "Câu " + (s.index + 1) + "/" + s.total, function () {
+      nha.leave("#/c/gin");
+    }, function () {
+      say(s.phase === "explain" ? ginCountExplain(q) : ginCountSpeak(q));
+    }));
+    root.appendChild(el("p", { class: "prompt", text: ask }));
+    var pics = el("div", { class: "house-count", "aria-hidden": "true" });
+    var i;
+    for (i = 0; i < q.roof; i++) pics.appendChild(el("i", { text: q.emoji }));
+    root.appendChild(pics);
+    if (s.banner && s.phase !== "explain") {
+      root.appendChild(el("p", { class: "tan-banner", role: "status", text: s.banner }));
+    }
+    var pad = el("div", { class: "ws-pad", "aria-label": "Chọn số" });
+    var pickKey = q.id + ":" + s.index;
+    if (s.picksFor !== pickKey) {
+      s.picksFor = pickKey;
+      s.picks = ginCountOptions(q.roof);
+    }
+    s.picks.forEach(function (num) {
+      var mark = s.mark || {};
+      var cls = "choice";
+      if (mark.good != null && String(num) === String(mark.good)) cls += " is-correct";
+      if (mark.bad != null && String(num) === String(mark.bad)) cls += " is-wrong";
+      var mini = el("span", { class: "house-pics", "aria-hidden": "true" });
+      var k;
+      for (k = 0; k < num; k++) mini.appendChild(el("i", { text: q.emoji }));
+      pad.appendChild(el("button", {
+        class: cls,
+        "data-pick": String(num),
+        disabled: locked ? true : null,
+        "aria-label": String(num),
+        onClick: function () { nhaGrade(num); }
+      }, [
+        mini,
+        el("span", { class: "choice-text", text: String(num) })
+      ]));
+    });
+    root.appendChild(pad);
+    if (s.phase === "explain") {
+      root.appendChild(el("div", { class: "feedback is-bad", role: "status" }, [
+        el("strong", { text: "Chưa đúng" }),
+        el("p", { text: ginCountExplain(q) }),
+        el("button", { class: "btn btn-next", text: "Hiểu rồi", onClick: nhaAdvance })
+      ]));
+    }
+    return root;
+  }
+
   function nhaPlay() {
+    if (nha.session && nha.session.child === "gin") return nhaPlayGin();
     var s = nha.session;
     var q = nhaCurrent();
     var child = s.child;
@@ -436,10 +523,15 @@
   }
 
   function nhaLines() {
-    var lines = ["Điền số thích hợp vào mỗi ngôi nhà.", "Thử lại nhé"];
-    HOUSE_MON.concat(HOUSE_GIN).forEach(function (q) {
+    var lines = ["Điền số thích hợp vào mỗi ngôi nhà.", "Đếm các hình trên mái.", "Thử lại nhé"];
+    HOUSE_MON.forEach(function (q) {
       lines.push(houseAsk(q));
       lines.push(houseExplain(q));
+    });
+    HOUSE_GIN.forEach(function (q) {
+      lines.push(ginCountAsk(q));
+      lines.push(ginCountSpeak(q));
+      lines.push(ginCountExplain(q));
     });
     return lines;
   }
@@ -468,12 +560,12 @@
   HV.nhaSo = {
     card: function (child) {
       return entryCard(child, "nha-so", "house-entry", "🏠", "Ngôi nhà số", child === "gin"
-        ? "Nhà 2, 3, 4 · chạm hình to"
+        ? "Đếm hình trên mái, từ 2 đến 4"
         : "Điền số cho đủ mái · 10 câu");
     },
     lesson: function (child) {
       return entryLesson(child, "nha-so", "🏠", "Ngôi nhà số", child === "gin"
-        ? "Hai tầng, hình to"
+        ? "Đếm ngôi sao, táo và xe"
         : "Số trên mái, điền số còn thiếu");
     },
     view: nhaView,
