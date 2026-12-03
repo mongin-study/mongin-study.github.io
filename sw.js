@@ -1,4 +1,4 @@
-var CACHE = "hoc-vui-v79";
+var CACHE = "hoc-vui-v80";
 var ASSETS = [
   "./",
   "./index.html",
@@ -32,6 +32,10 @@ var ASSETS = [
   "./content/daily/2026-11-28.json",
   "./content/daily/2026-11-29.json",
   "./content/daily/2026-11-30.json",
+  "./content/daily/2026-12-01.json",
+  "./content/daily/2026-12-02.json",
+  "./content/daily/2026-12-03.json",
+  "./content/daily/2026-12-04.json",
   "./js/firebase-sync.js",
   "./content/daily/2026-11-02.json",
   "./content/daily/2026-11-05.json",

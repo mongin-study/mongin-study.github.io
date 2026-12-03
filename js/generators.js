@@ -1011,7 +1011,7 @@
           prompt: prompt,
           speak: prompt,
           variant: "cards",
-          explain: mode === "bigger" ? "Hai hình giống nhau. Cái to hơn là hình lớn hơn." : "Hai hình giống nhau. Cái nhỏ hơn là hình bé hơn.",
+          explain: mode === "bigger" ? "Cái to hơn là hình lớn hơn." : "Cái nhỏ hơn là hình bé hơn.",
           options: shuffle([
             { shape: shape.id, color: color, size: 120, correct: bigCorrect },
             { shape: shape.id, color: color, size: 62, correct: !bigCorrect }

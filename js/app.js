@@ -634,8 +634,14 @@
 
   function sessionTarget(child, baseLen, entry) {
     var authored = entry && Array.isArray(entry.questions) ? entry.questions.length : 0;
-    // A hand-written daily set of about ten stays that long. Every other bài is 10 câu.
+    // A hand-written daily set of about ten stays that long.
+    // A daily generator names its own length (Gin’s listening set can be longer than 10).
+    // Every other bài is 10 câu.
     if (authored >= 8 && authored <= 12 && !entry.generator) return authored;
+    if (entry && String(entry.id || "").indexOf("daily-") === 0 && entry.config && entry.config.count) {
+      var asked = Math.round(Number(entry.config.count));
+      if (asked >= 4 && asked <= 24) return asked;
+    }
     return 10;
   }
 
