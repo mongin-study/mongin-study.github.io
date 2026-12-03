@@ -226,7 +226,7 @@ body[data-child="gin"] .topbar { background: rgba(255, 248, 236, 0.92); }
   .dots i { width: 11px; height: 11px; }
   .dots i.is-done { width: 12px; height: 12px; }
   .dots i.is-now { width: 28px; height: 28px; font-size: 14px; }
-  .progress-count { min-width: 64px; min-height: 44px; font-size: 17px; }
+  .progress-count { min-width: 0; min-height: 44px; padding: 8px 10px; font-size: 15px; }
   .feedback { scroll-margin-bottom: 16px; }
 }
 .avatar-board { width: 148px; height: auto; border-radius: 50%; object-fit: cover; }
@@ -435,7 +435,7 @@ body[data-child="gin"] .today h2 { background: rgba(255, 248, 236, 0.96); }
 
 .progress-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 4px auto 10px; max-width: 720px; width: 100%; }
 .progress-row .dots { margin: 0; flex: 1 1 auto; }
-.progress-count { flex: none; margin: 0; min-width: 72px; min-height: 44px; padding: 8px 12px; border-radius: 999px; background: white; box-shadow: var(--shadow); font-weight: 800; font-size: 18px; line-height: 1.2; text-align: center; }
+.progress-count { flex: none; margin: 0; min-width: 72px; min-height: 44px; padding: 8px 12px; border-radius: 999px; background: white; box-shadow: var(--shadow); font-weight: 800; font-size: 18px; line-height: 1.2; text-align: center; white-space: nowrap; }
 .dots { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin: 4px auto 10px; max-width: 680px; }
 .dots i { width: 14px; height: 14px; border-radius: 50%; background: #d5deea; display: grid; place-items: center; font-style: normal; }
 .dots i.is-now { width: 26px; height: 26px; background: var(--accent); color: #fff; font-weight: 800; font-size: 13px; line-height: 1; }

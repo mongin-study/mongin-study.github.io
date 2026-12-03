@@ -38,10 +38,16 @@ function upsert(child) {
     if (child === "mon") ex.level = 1;
     doc.exercises.push(ex);
   }
+  // A finished bài is exactly 10 câu. Do not stretch listening back to 16.
+  if (Array.isArray(ex.questions) && ex.questions.length === 10) {
+    delete ex.generator;
+    delete ex.config;
+    return;
+  }
   ex.generator = "enListen";
   ex.config = {
     set: child === "mon" ? "mon" : "gin",
-    count: child === "gin" ? 16 : 10,
+    count: 10,
     seed: date,
     choices: child === "mon" ? 5 : 4,
     gradual: false
