@@ -706,7 +706,7 @@
       container.appendChild(bar);
       try {
         var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        bar.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+        bar.scrollIntoView({ block: "end", inline: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
       } catch (e) {}
       afterSound(good ? HV.audio.correct : HV.audio.wrong, function () {
         if (settled) return;
