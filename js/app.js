@@ -83,6 +83,8 @@
     if (parts[0] === "dem-tranh" && knownChild(parts[1])) return { name: "dem-tranh", child: parts[1] };
     if (parts[0] === "ke-chuyen" && knownChild(parts[1])) return { name: "ke-chuyen", child: parts[1] };
     if (parts[0] === "to-mau" && knownChild(parts[1])) return { name: "to-mau", child: parts[1] };
+    if (parts[0] === "guong-bang" && knownChild(parts[1])) return { name: "guong-bang", child: parts[1] };
+    if (parts[0] === "con-keu" && knownChild(parts[1])) return { name: "con-keu", child: parts[1] };
     if (parts[0] === "play" && parts[1]) return { name: "play", id: decodeURIComponent(parts[1]) };
     if (parts[0] === "board" && knownChild(parts[1])) return { name: "board", child: parts[1] };
     if (parts[0] === "parents") return { name: "parents" };
@@ -329,6 +331,8 @@
     }
     if (subject === "vietnamese" && child === "mon" && HV.story) ids.push("ke-chuyen");
     if (subject === "english" && HV.coloring) ids.push("to-mau");
+    if (subject === "math" && child === "mon" && HV.mirror) ids.push("guong-bang");
+    if (subject === "english" && child === "gin" && HV.calls) ids.push("con-keu");
     return ids;
   }
 
@@ -345,6 +349,8 @@
     if (subject === "math" && category === "arithmetic" && HV.demTranh) ids.push("dem-tranh");
     if (subject === "vietnamese" && category === "words" && child === "mon" && HV.story) ids.push("ke-chuyen");
     if (subject === "english" && category === "colors" && HV.coloring) ids.push("to-mau");
+    if (subject === "math" && category === "geometry" && child === "mon" && HV.mirror) ids.push("guong-bang");
+    if (subject === "english" && category === "animals" && child === "gin" && HV.calls) ids.push("con-keu");
     return ids;
   }
 
@@ -390,6 +396,14 @@
     if (HV.coloring) {
       var colorCard = HV.coloring.card(child);
       if (colorCard) root.appendChild(colorCard);
+    }
+    if (HV.mirror) {
+      var mirrorCard = HV.mirror.card(child);
+      if (mirrorCard) root.appendChild(mirrorCard);
+    }
+    if (HV.calls) {
+      var callCard = HV.calls.card(child);
+      if (callCard) root.appendChild(callCard);
     }
     var grid = el("div", { class: "subject-grid" });
     (HV.subjects || []).forEach(function (sub) {
@@ -586,6 +600,14 @@
     if (subject === "english" && category === "colors" && HV.coloring) {
       var colorLesson = HV.coloring.lesson(child);
       if (colorLesson) list.appendChild(colorLesson);
+    }
+    if (subject === "math" && category === "geometry" && HV.mirror) {
+      var mirrorLesson = HV.mirror.lesson(child);
+      if (mirrorLesson) list.appendChild(mirrorLesson);
+    }
+    if (subject === "english" && category === "animals" && HV.calls) {
+      var callLesson = HV.calls.lesson(child);
+      if (callLesson) list.appendChild(callLesson);
     }
     orderedExercises(child, here).forEach(function (ex) {
       var best = stats.byExercise[ex.id] ? stats.byExercise[ex.id].bestStars : 0;
@@ -1264,6 +1286,8 @@
     else if (route.name === "dem-tranh" && HV.demTranh) shell.appendChild(HV.demTranh.view(route.child));
     else if (route.name === "ke-chuyen" && HV.story) shell.appendChild(HV.story.view(route.child));
     else if (route.name === "to-mau" && HV.coloring) shell.appendChild(HV.coloring.view(route.child));
+    else if (route.name === "guong-bang" && HV.mirror) shell.appendChild(HV.mirror.view(route.child));
+    else if (route.name === "con-keu" && HV.calls) shell.appendChild(HV.calls.view(route.child));
     else if (route.name === "parents") shell.appendChild(viewParents());
     else shell.appendChild(viewHome());
     root.appendChild(shell);

@@ -493,6 +493,12 @@ PHRASES = [
     "dấu X",
     "hình ô van",
     "mặt trăng",
+    "Chạm ô bên phải cho giống gương.",
+    "Elsa rắc tuyết lấp lánh.",
+    "Nghe tiếng kêu rồi chạm con vật.",
+    "Con gì kêu thế?",
+    "Người tuyết.",
+    "Cây đũa phép.",
 ]
 
 
