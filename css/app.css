@@ -431,7 +431,7 @@ body[data-child="gin"] .today h2 { background: rgba(255, 248, 236, 0.96); }
 }
 .btn-primary { background: var(--accent); color: white; }
 .btn-accent { background: var(--gold); color: #3b2a05; }
-.btn-next { width: 100%; }
+.btn-next { width: 100%; scroll-margin-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); }
 
 .progress-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 4px auto 10px; max-width: 720px; width: 100%; }
 .progress-row .dots { margin: 0; flex: 1 1 auto; }
@@ -586,7 +586,7 @@ body[data-child="gin"] .today h2 { background: rgba(255, 248, 236, 0.96); }
 .token { min-width: 84px; font-size: 32px; }
 .tray-hint { color: var(--muted); font-weight: 800; align-self: center; }
 .select-count { text-align: center; font-weight: 800; font-size: 20px; }
-.feedback { border-radius: 20px; padding: 12px 14px; font-weight: 800; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; scroll-margin-bottom: 12px; }
+.feedback { border-radius: 20px; padding: 12px 14px; font-weight: 800; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; scroll-margin-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); }
 .feedback p, .feedback .hop-line, .feedback .btn-next { flex: 1 1 100%; }
 .feedback .explain-row { flex: 1 1 100%; display: flex; align-items: center; gap: 8px; }
 .feedback .explain-row p { flex: 1 1 auto; min-width: 0; }

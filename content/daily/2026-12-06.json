@@ -5,7 +5,10 @@
     "Rapunzel vỗ tay vì Mon đọc một, cột và bếp!",
     "Pom nhảy tưng tưng khi Mon tính đến sáu mươi!",
     "Siêu anh hùng khen Gin đếm đến mười!",
-    "Mẹ Vy ôm Gin vì Gin nhớ chữ e, i, ô, ơ, k!"
+    "Mẹ Vy ôm Gin vì Gin nhớ chữ e, i, ô, ơ, k!",
+    "Elsa khen Mon nghe câu về quả đào giỏi quá!",
+    "Pom vẫy đuôi vì Gin chạm đúng con gà!",
+    "Siêu anh hùng khen Gin nhớ xe máy!"
   ],
   "memory": [
     {
@@ -1068,7 +1071,7 @@
           "lang": "vi",
           "prompt": "Hai bên có giống nhau không?",
           "speak": "Nhìn hai bên vạch. Hai bên có giống nhau không?",
-          "explain": "Bên trái hồng, xanh dương, rồi cam. Bên phải cũng xanh dương rồi hồng. Hai bên giống nhau.",
+          "explain": "Vạch ở giữa là màu cam. Bên trái là hồng rồi xanh dương. Bên phải là xanh dương rồi hồng. Hai bên giống nhau.",
           "columns": 2,
           "choices": [
             {
@@ -4088,37 +4091,868 @@
       "child": "gin",
       "subject": "english",
       "category": "listen",
-      "title": "Tap what you hear",
-      "subtitle": "Colors, animals, heroes",
+      "title": "Motorcycle, shirt, and radio",
+      "subtitle": "New hero words",
       "icon": "🎧",
-      "questions": [],
-      "generator": "enListen",
-      "config": {
-        "set": "gin",
-        "count": 10,
-        "seed": "2026-12-06",
-        "choices": 4,
-        "gradual": false
-      }
+      "questions": [
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the motorcycle.",
+          "explain": "It is the motorcycle.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🚦",
+              "label": "traffic light"
+            },
+            {
+              "correct": true,
+              "emoji": "🏍️",
+              "label": "motorcycle"
+            },
+            {
+              "correct": false,
+              "emoji": "📻",
+              "label": "radio"
+            },
+            {
+              "correct": false,
+              "emoji": "👖",
+              "label": "pants"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the traffic light.",
+          "explain": "It is the traffic light.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": true,
+              "emoji": "🚦",
+              "label": "traffic light"
+            },
+            {
+              "correct": false,
+              "emoji": "🚪",
+              "label": "door"
+            },
+            {
+              "correct": false,
+              "emoji": "⌚",
+              "label": "watch"
+            },
+            {
+              "correct": false,
+              "emoji": "🏠",
+              "label": "house"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the door.",
+          "explain": "It is the door.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "📻",
+              "label": "radio"
+            },
+            {
+              "correct": false,
+              "emoji": "👕",
+              "label": "shirt"
+            },
+            {
+              "correct": false,
+              "emoji": "✂️",
+              "label": "scissors"
+            },
+            {
+              "correct": true,
+              "emoji": "🚪",
+              "label": "door"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the radio.",
+          "explain": "It is the radio.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "⌚",
+              "label": "watch"
+            },
+            {
+              "correct": false,
+              "emoji": "👖",
+              "label": "pants"
+            },
+            {
+              "correct": true,
+              "emoji": "📻",
+              "label": "radio"
+            },
+            {
+              "correct": false,
+              "emoji": "💻",
+              "label": "laptop"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the watch.",
+          "explain": "It is the watch.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "👕",
+              "label": "shirt"
+            },
+            {
+              "correct": true,
+              "emoji": "⌚",
+              "label": "watch"
+            },
+            {
+              "correct": false,
+              "emoji": "🏠",
+              "label": "house"
+            },
+            {
+              "correct": false,
+              "emoji": "🏍️",
+              "label": "motorcycle"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the shirt.",
+          "explain": "It is the shirt.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": true,
+              "emoji": "👕",
+              "label": "shirt"
+            },
+            {
+              "correct": false,
+              "emoji": "👖",
+              "label": "pants"
+            },
+            {
+              "correct": false,
+              "emoji": "✂️",
+              "label": "scissors"
+            },
+            {
+              "correct": false,
+              "emoji": "🚦",
+              "label": "traffic light"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the pants.",
+          "explain": "It is the pants.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🏠",
+              "label": "house"
+            },
+            {
+              "correct": false,
+              "emoji": "💻",
+              "label": "laptop"
+            },
+            {
+              "correct": false,
+              "emoji": "🚪",
+              "label": "door"
+            },
+            {
+              "correct": true,
+              "emoji": "👖",
+              "label": "pants"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the house.",
+          "explain": "It is the house.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "✂️",
+              "label": "scissors"
+            },
+            {
+              "correct": false,
+              "emoji": "🏍️",
+              "label": "motorcycle"
+            },
+            {
+              "correct": true,
+              "emoji": "🏠",
+              "label": "house"
+            },
+            {
+              "correct": false,
+              "emoji": "📻",
+              "label": "radio"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the scissors.",
+          "explain": "It is the scissors.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "💻",
+              "label": "laptop"
+            },
+            {
+              "correct": true,
+              "emoji": "✂️",
+              "label": "scissors"
+            },
+            {
+              "correct": false,
+              "emoji": "🚦",
+              "label": "traffic light"
+            },
+            {
+              "correct": false,
+              "emoji": "⌚",
+              "label": "watch"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the laptop.",
+          "explain": "It is the laptop.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": true,
+              "emoji": "💻",
+              "label": "laptop"
+            },
+            {
+              "correct": false,
+              "emoji": "🏍️",
+              "label": "motorcycle"
+            },
+            {
+              "correct": false,
+              "emoji": "🚪",
+              "label": "door"
+            },
+            {
+              "correct": false,
+              "emoji": "👕",
+              "label": "shirt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily-2026-12-06-gin-en-listen-2",
+      "child": "gin",
+      "subject": "english",
+      "category": "listen",
+      "title": "Llama, peach, and taco",
+      "subtitle": "New animals and snacks",
+      "icon": "🎧",
+      "questions": [
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the llama.",
+          "explain": "It is the llama.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🐔",
+              "label": "chicken"
+            },
+            {
+              "correct": true,
+              "emoji": "🦙",
+              "label": "llama"
+            },
+            {
+              "correct": false,
+              "emoji": "🐂",
+              "label": "ox"
+            },
+            {
+              "correct": false,
+              "emoji": "🌮",
+              "label": "taco"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the chicken.",
+          "explain": "It is the chicken.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": true,
+              "emoji": "🐔",
+              "label": "chicken"
+            },
+            {
+              "correct": false,
+              "emoji": "🐏",
+              "label": "ram"
+            },
+            {
+              "correct": false,
+              "emoji": "🦡",
+              "label": "badger"
+            },
+            {
+              "correct": false,
+              "emoji": "🌭",
+              "label": "hot dog"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the ram.",
+          "explain": "It is the ram.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🐂",
+              "label": "ox"
+            },
+            {
+              "correct": false,
+              "emoji": "🍑",
+              "label": "peach"
+            },
+            {
+              "correct": false,
+              "emoji": "🥜",
+              "label": "peanut"
+            },
+            {
+              "correct": true,
+              "emoji": "🐏",
+              "label": "ram"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the ox.",
+          "explain": "It is the ox.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🦡",
+              "label": "badger"
+            },
+            {
+              "correct": false,
+              "emoji": "🌮",
+              "label": "taco"
+            },
+            {
+              "correct": true,
+              "emoji": "🐂",
+              "label": "ox"
+            },
+            {
+              "correct": false,
+              "emoji": "⛰️",
+              "label": "mountain"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the badger.",
+          "explain": "It is the badger.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🍑",
+              "label": "peach"
+            },
+            {
+              "correct": true,
+              "emoji": "🦡",
+              "label": "badger"
+            },
+            {
+              "correct": false,
+              "emoji": "🌭",
+              "label": "hot dog"
+            },
+            {
+              "correct": false,
+              "emoji": "🦙",
+              "label": "llama"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the peach.",
+          "explain": "It is the peach.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": true,
+              "emoji": "🍑",
+              "label": "peach"
+            },
+            {
+              "correct": false,
+              "emoji": "🌮",
+              "label": "taco"
+            },
+            {
+              "correct": false,
+              "emoji": "🥜",
+              "label": "peanut"
+            },
+            {
+              "correct": false,
+              "emoji": "🐔",
+              "label": "chicken"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the taco.",
+          "explain": "It is the taco.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🌭",
+              "label": "hot dog"
+            },
+            {
+              "correct": false,
+              "emoji": "⛰️",
+              "label": "mountain"
+            },
+            {
+              "correct": false,
+              "emoji": "🐏",
+              "label": "ram"
+            },
+            {
+              "correct": true,
+              "emoji": "🌮",
+              "label": "taco"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the hot dog.",
+          "explain": "It is the hot dog.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🥜",
+              "label": "peanut"
+            },
+            {
+              "correct": false,
+              "emoji": "🦙",
+              "label": "llama"
+            },
+            {
+              "correct": true,
+              "emoji": "🌭",
+              "label": "hot dog"
+            },
+            {
+              "correct": false,
+              "emoji": "🐂",
+              "label": "ox"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the peanut.",
+          "explain": "It is the peanut.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "⛰️",
+              "label": "mountain"
+            },
+            {
+              "correct": true,
+              "emoji": "🥜",
+              "label": "peanut"
+            },
+            {
+              "correct": false,
+              "emoji": "🐔",
+              "label": "chicken"
+            },
+            {
+              "correct": false,
+              "emoji": "🦡",
+              "label": "badger"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the mountain.",
+          "explain": "It is the mountain.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": true,
+              "emoji": "⛰️",
+              "label": "mountain"
+            },
+            {
+              "correct": false,
+              "emoji": "🦙",
+              "label": "llama"
+            },
+            {
+              "correct": false,
+              "emoji": "🐏",
+              "label": "ram"
+            },
+            {
+              "correct": false,
+              "emoji": "🍑",
+              "label": "peach"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "daily-2026-12-06-mon-en-listen",
       "child": "mon",
       "subject": "english",
       "category": "listen",
-      "title": "Tap what you hear",
-      "subtitle": "a red apple",
+      "title": "Llama, peach, and the mountain",
+      "subtitle": "New sentences",
       "icon": "🎧",
-      "questions": [],
-      "level": 3,
-      "generator": "enListen",
-      "config": {
-        "set": "mon",
-        "count": 10,
-        "seed": "2026-12-06",
-        "choices": 5,
-        "gradual": false
-      }
+      "questions": [
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Read the word. Tap the picture.",
+          "speak": "Read this word.",
+          "explain": "It says llama. Tap the llama.",
+          "columns": 3,
+          "scene": {
+            "layout": "digit",
+            "text": "llama"
+          },
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🍑",
+              "label": "peach"
+            },
+            {
+              "correct": true,
+              "emoji": "🦙",
+              "label": "llama"
+            },
+            {
+              "correct": false,
+              "emoji": "🐔",
+              "label": "chicken"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Read the word. Tap the picture.",
+          "speak": "Read this word.",
+          "explain": "It says peach. Tap the peach.",
+          "columns": 3,
+          "scene": {
+            "layout": "digit",
+            "text": "peach"
+          },
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🌮",
+              "label": "taco"
+            },
+            {
+              "correct": false,
+              "emoji": "⛰️",
+              "label": "mountain"
+            },
+            {
+              "correct": true,
+              "emoji": "🍑",
+              "label": "peach"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Mom can see a llama.",
+          "speak": "Mom can see a llama.",
+          "explain": "Mom is next to the llama. Mom can see a llama.",
+          "columns": 3,
+          "choices": [
+            {
+              "correct": false,
+              "emojis": [
+                "👨",
+                "🦙"
+              ],
+              "label": "dad and a llama"
+            },
+            {
+              "correct": true,
+              "emojis": [
+                "👩",
+                "🦙"
+              ],
+              "label": "mom and a llama"
+            },
+            {
+              "correct": false,
+              "emojis": [
+                "👩",
+                "🐔"
+              ],
+              "label": "mom and a chicken"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "The peach is on the mountain. Where is the peach?",
+          "speak": "The peach is on the mountain. Where is the peach?",
+          "explain": "The sentence says the peach is on the mountain. So the peach is on the mountain.",
+          "columns": 3,
+          "choices": [
+            {
+              "correct": false,
+              "text": "under the radio"
+            },
+            {
+              "correct": true,
+              "text": "on the mountain"
+            },
+            {
+              "correct": false,
+              "text": "in the shirt"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "What is the opposite of left?",
+          "speak": "What is the opposite of left?",
+          "explain": "Left and right are opposites. The opposite of left is right.",
+          "columns": 3,
+          "choices": [
+            {
+              "correct": false,
+              "text": "down"
+            },
+            {
+              "correct": false,
+              "text": "sweet"
+            },
+            {
+              "correct": true,
+              "text": "right"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "What is the opposite of sweet?",
+          "speak": "What is the opposite of sweet?",
+          "explain": "Sweet and sour are opposites. The opposite of sweet is sour.",
+          "columns": 3,
+          "choices": [
+            {
+              "correct": true,
+              "text": "sour"
+            },
+            {
+              "correct": false,
+              "text": "left"
+            },
+            {
+              "correct": false,
+              "text": "tall"
+            }
+          ]
+        },
+        {
+          "kind": "spell",
+          "lang": "en",
+          "word": "peach",
+          "prompt": "Listen and spell",
+          "speak": "Spell peach.",
+          "explain": "P E A C H spells peach."
+        },
+        {
+          "kind": "spell",
+          "lang": "en",
+          "word": "watch",
+          "prompt": "Listen and spell",
+          "speak": "Spell watch.",
+          "explain": "W A T C H spells watch."
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "can or can't?",
+          "speak": "A chicken can't drive a motorcycle.",
+          "explain": "A chicken can't drive a motorcycle. The answer is can't.",
+          "columns": 2,
+          "choices": [
+            {
+              "correct": true,
+              "text": "can't"
+            },
+            {
+              "correct": false,
+              "text": "can"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Rapunzel has a peach. What does Rapunzel have?",
+          "speak": "Rapunzel has a peach. What does Rapunzel have?",
+          "explain": "Rapunzel has a peach. She has a peach.",
+          "columns": 3,
+          "choices": [
+            {
+              "correct": false,
+              "text": "a watch"
+            },
+            {
+              "correct": false,
+              "text": "a shirt"
+            },
+            {
+              "correct": true,
+              "text": "a peach"
+            }
+          ]
+        }
+      ],
+      "level": 4
     }
   ]
 }

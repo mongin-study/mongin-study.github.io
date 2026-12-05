@@ -354,7 +354,11 @@
     "🦺": "vest", "🔌": "plug", "🎭": "mask", "👸": "princess",
     "🧑‍🚀": "astronaut", "🥷": "ninja", "☄️": "comet", "🪐": "planet",
     "🧲": "magnet", "🌋": "volcano", "🎺": "trumpet", "🎒": "backpack",
-    "🥪": "sandwich", "🍄": "mushroom"
+    "🥪": "sandwich", "🍄": "mushroom",
+    "🏍️": "motorcycle", "🚦": "traffic light", "🚪": "door", "📻": "radio",
+    "⌚": "watch", "👕": "shirt", "👖": "pants", "🏠": "house", "💻": "laptop",
+    "🦙": "llama", "🐔": "chicken", "🐏": "ram", "🐂": "ox", "🦡": "badger",
+    "🌮": "taco", "🌭": "hot dog", "🥜": "peanut", "⛰️": "mountain"
   };
   var EMOJI_VI = {
     "🍎": "quả táo", "🍌": "quả chuối", "🐱": "con mèo", "🐶": "Pom", "🎈": "quả bóng bay",
@@ -373,6 +377,10 @@
     "🧑‍🚀": "phi hành gia", "🥷": "ninja", "☄️": "sao chổi", "🪐": "hành tinh",
     "🧲": "nam châm", "🌋": "núi lửa", "🎺": "kèn", "🎒": "ba lô",
     "🥪": "bánh mì", "🍄": "nấm",
+    "🏍️": "xe máy", "🚦": "đèn", "🚪": "cửa", "📻": "cái đài",
+    "⌚": "đồng hồ", "👕": "áo", "👖": "quần", "🏠": "ngôi nhà", "💻": "máy tính",
+    "🦙": "con llama", "🐔": "con gà", "🐏": "con cừu", "🐂": "con bò", "🦡": "con lửng",
+    "🌮": "bánh taco", "🌭": "xúc xích", "🥜": "hạt lạc", "⛰️": "núi",
     "🕷️": "con nhện", "🪷": "hoa sen", "💡": "cái đèn", "🕯️": "cây nến",
     "🪑": "cái ghế", "🧣": "cái khăn", "🧢": "cái mũ", "🧦": "chiếc tất",
     "🛏️": "cái giường", "🧶": "cuộn len", "🍪": "chiếc bánh", "🪵": "thanh gỗ",
@@ -706,7 +714,8 @@
       container.appendChild(bar);
       try {
         var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        bar.scrollIntoView({ block: "end", inline: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+        var nextBtn = bar.querySelector(".btn-next");
+        (nextBtn || bar).scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
       } catch (e) {}
       afterSound(good ? HV.audio.correct : HV.audio.wrong, function () {
         if (settled) return;
