@@ -1212,6 +1212,13 @@ label.btn { display: inline-grid; place-items: center; position: relative; }
 
 .shell:has(.ice-play),
 .shell:has(.call-play) { padding-bottom: 0; }
+@media (max-width: 430px) {
+  .shell:has(.ice-play) {
+    width: 100%;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+}
 .week-card.ice-entry { background: linear-gradient(160deg, #e0f2fe, #c4b5fd); }
 .week-card.call-entry { background: linear-gradient(160deg, #fff7ed, #fde68a); }
 .ice-play, .call-play {
@@ -1247,14 +1254,18 @@ label.btn { display: inline-grid; place-items: center; position: relative; }
 }
 .ice-grid {
   --gap: 4px;
+  --bar: 10px;
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 10px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) var(--bar) minmax(0, 1fr);
   gap: var(--gap);
   width: min(100%, 70vh);
   max-width: 100%;
   max-height: 100%;
   aspect-ratio: var(--cols) / var(--rows);
+}
+@media (max-width: 430px) {
+  .ice-grid { --gap: 2px; --bar: 6px; }
 }
 @supports (width: 1cqw) {
   .ice-grid {
@@ -1301,7 +1312,7 @@ label.btn { display: inline-grid; place-items: center; position: relative; }
   background: #fff1f5;
 }
 .ice-bar {
-  width: 10px;
+  width: var(--bar, 10px);
   border-radius: 99px;
   background: linear-gradient(180deg, #ffffff, #7ec8e3 42%, #e0f2fe);
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 0 12px rgba(126, 200, 227, 0.85);
@@ -1356,15 +1367,20 @@ label.btn { display: inline-grid; place-items: center; position: relative; }
   background: white;
   display: grid;
   place-items: center;
-  padding: 6px;
-  font-size: clamp(64px, 46cqh, 168px);
+  padding: 8px;
+  container-type: size;
+  font-size: 16px;
 }
 .call-choice.is-pom { background: #fff4d0; border-color: #f2c14e; }
 .call-choice.is-correct { border-color: var(--good); box-shadow: 0 0 0 4px rgba(23, 138, 74, 0.25); }
 .call-choice.is-wiggle { animation: ice-wiggle 0.32s ease; border-color: #f9a8d4; }
-.call-emoji { line-height: 1; }
-.call-choice .illu { width: 86%; height: 78%; }
-.call-choice .illu svg { width: 100%; height: 100%; display: block; }
+.call-emoji {
+  font-size: min(72cqmin, 156px);
+  line-height: 1;
+  display: block;
+}
+.call-choice .illu { width: min(88%, 84cqmin); height: auto; max-height: 88%; }
+.call-choice .illu svg { width: 100%; height: auto; display: block; }
 @keyframes ice-pop {
   0% { transform: scale(0.86); }
   70% { transform: scale(1.06); }

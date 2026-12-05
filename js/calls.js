@@ -209,7 +209,7 @@
     if (s.attempts < 2) {
       s.banner = "Thử lại nhé";
       renderIf();
-      afterSound(HV.audio && HV.audio.wrong, function () {
+      afterSound(function () { return 0; }, function () {
         if (!bag.session || bag.session.phase !== "play") return;
         sayLines([
           { text: "Thử lại nhé", lang: "vi" },
@@ -223,7 +223,7 @@
     s.banner = q.animal.name + "!";
     renderIf();
     var genMiss = s.gen;
-    afterSound(HV.audio && HV.audio.wrong, function () {
+    afterSound(function () { return 0; }, function () {
       sayLines([{ text: q.animal.name + "!", lang: "en" }]).then(function () { later(genMiss, 1100); });
     });
   }
