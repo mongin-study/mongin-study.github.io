@@ -85,6 +85,8 @@
     if (parts[0] === "to-mau" && knownChild(parts[1])) return { name: "to-mau", child: parts[1] };
     if (parts[0] === "guong-bang" && knownChild(parts[1])) return { name: "guong-bang", child: parts[1] };
     if (parts[0] === "con-keu" && knownChild(parts[1])) return { name: "con-keu", child: parts[1] };
+    if (parts[0] === "bieu-do" && knownChild(parts[1])) return { name: "bieu-do", child: parts[1] };
+    if (parts[0] === "bau-troi" && knownChild(parts[1])) return { name: "bau-troi", child: parts[1] };
     if (parts[0] === "play" && parts[1]) return { name: "play", id: decodeURIComponent(parts[1]) };
     if (parts[0] === "board" && knownChild(parts[1])) return { name: "board", child: parts[1] };
     if (parts[0] === "parents") return { name: "parents" };
@@ -333,6 +335,8 @@
     if (subject === "english" && HV.coloring) ids.push("to-mau");
     if (subject === "math" && child === "mon" && HV.mirror) ids.push("guong-bang");
     if (subject === "english" && child === "gin" && HV.calls) ids.push("con-keu");
+    if (subject === "math" && child === "mon" && HV.graph) ids.push("bieu-do");
+    if (subject === "english" && child === "gin" && HV.weather) ids.push("bau-troi");
     return ids;
   }
 
@@ -351,6 +355,8 @@
     if (subject === "english" && category === "colors" && HV.coloring) ids.push("to-mau");
     if (subject === "math" && category === "geometry" && child === "mon" && HV.mirror) ids.push("guong-bang");
     if (subject === "english" && category === "animals" && child === "gin" && HV.calls) ids.push("con-keu");
+    if (subject === "math" && category === "arithmetic" && child === "mon" && HV.graph) ids.push("bieu-do");
+    if (subject === "english" && category === "listen" && child === "gin" && HV.weather) ids.push("bau-troi");
     return ids;
   }
 
@@ -404,6 +410,14 @@
     if (HV.calls) {
       var callCard = HV.calls.card(child);
       if (callCard) root.appendChild(callCard);
+    }
+    if (HV.graph) {
+      var graphCard = HV.graph.card(child);
+      if (graphCard) root.appendChild(graphCard);
+    }
+    if (HV.weather) {
+      var weatherCard = HV.weather.card(child);
+      if (weatherCard) root.appendChild(weatherCard);
     }
     var grid = el("div", { class: "subject-grid" });
     (HV.subjects || []).forEach(function (sub) {
@@ -608,6 +622,14 @@
     if (subject === "english" && category === "animals" && HV.calls) {
       var callLesson = HV.calls.lesson(child);
       if (callLesson) list.appendChild(callLesson);
+    }
+    if (subject === "math" && category === "arithmetic" && HV.graph) {
+      var graphLesson = HV.graph.lesson(child);
+      if (graphLesson) list.appendChild(graphLesson);
+    }
+    if (subject === "english" && category === "listen" && HV.weather) {
+      var weatherLesson = HV.weather.lesson(child);
+      if (weatherLesson) list.appendChild(weatherLesson);
     }
     orderedExercises(child, here).forEach(function (ex) {
       var best = stats.byExercise[ex.id] ? stats.byExercise[ex.id].bestStars : 0;
@@ -1288,6 +1310,8 @@
     else if (route.name === "to-mau" && HV.coloring) shell.appendChild(HV.coloring.view(route.child));
     else if (route.name === "guong-bang" && HV.mirror) shell.appendChild(HV.mirror.view(route.child));
     else if (route.name === "con-keu" && HV.calls) shell.appendChild(HV.calls.view(route.child));
+    else if (route.name === "bieu-do" && HV.graph) shell.appendChild(HV.graph.view(route.child));
+    else if (route.name === "bau-troi" && HV.weather) shell.appendChild(HV.weather.view(route.child));
     else if (route.name === "parents") shell.appendChild(viewParents());
     else shell.appendChild(viewHome());
     root.appendChild(shell);

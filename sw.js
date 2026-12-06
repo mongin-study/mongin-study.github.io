@@ -1,4 +1,4 @@
-var CACHE = "hoc-vui-v90";
+var CACHE = "hoc-vui-v91";
 var ASSETS = [
   "./",
   "./index.html",
@@ -24,6 +24,8 @@ var ASSETS = [
   "./js/playmore.js",
   "./js/mirror.js",
   "./js/calls.js",
+  "./js/graph.js",
+  "./js/weather.js",
   "./js/app.js",
   "./content/memory/decks.json",
   "./content/weekly/2026-11-07.json",
