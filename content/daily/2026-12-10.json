@@ -6,7 +6,11 @@
     "Pom nhảy tưng tưng khi Mon tính đến chín mươi!",
     "Siêu anh hùng bắt tay Gin vì Gin biết số chín và số mười!",
     "Mẹ Vy ôm Gin vì Gin nhớ chữ b, c, d, v, l!",
-    "Bố Hà khen Mon đọc được rabbit, monkey và penguin!"
+    "Bố Hà khen Mon đọc được rabbit, monkey và penguin!",
+    "Bingo, Mon! Elsa cheers for the snow princess!",
+    "Hurrah, Mon! Pom loves today's reading!",
+    "Bingo, superhero! New words for you!",
+    "Yay, superhero! Cape power today!"
   ],
   "memory": [
     {
@@ -2614,22 +2618,22 @@
         {
           "kind": "choice",
           "lang": "en",
-          "prompt": "What is the opposite of wet?",
-          "speak": "What is the opposite of wet?",
-          "explain": "The opposite of wet is dry.",
+          "prompt": "What is the opposite of heavy?",
+          "speak": "What is the opposite of heavy?",
+          "explain": "The opposite of heavy is light.",
           "scene": null,
           "columns": 3,
           "choices": [
             {
-              "text": "quiet",
+              "text": "dark",
               "correct": false
             },
             {
-              "text": "dry",
+              "text": "light",
               "correct": true
             },
             {
-              "text": "cold",
+              "text": "wet",
               "correct": false
             }
           ]
@@ -2637,41 +2641,41 @@
         {
           "kind": "choice",
           "lang": "en",
-          "prompt": "What is the opposite of front?",
-          "speak": "What is the opposite of front?",
-          "explain": "The opposite of front is back.",
+          "prompt": "What is the opposite of thick?",
+          "speak": "What is the opposite of thick?",
+          "explain": "The opposite of thick is thin.",
           "scene": null,
           "columns": 3,
           "choices": [
             {
-              "text": "quiet",
-              "correct": false
-            },
-            {
-              "text": "sad",
-              "correct": false
-            },
-            {
-              "text": "back",
+              "text": "thin",
               "correct": true
+            },
+            {
+              "text": "tall",
+              "correct": false
+            },
+            {
+              "text": "fast",
+              "correct": false
             }
           ]
         },
         {
           "kind": "spell",
           "lang": "en",
-          "word": "fox",
+          "word": "belt",
           "prompt": "Listen and spell",
-          "speak": "Spell fox.",
-          "explain": "F O X spells fox."
+          "speak": "Spell belt.",
+          "explain": "B E L T spells belt."
         },
         {
           "kind": "spell",
           "lang": "en",
-          "word": "top",
+          "word": "jump",
           "prompt": "Listen and spell",
-          "speak": "Spell top.",
-          "explain": "T O P spells top."
+          "speak": "Spell jump.",
+          "explain": "J U M P spells jump."
         },
         {
           "kind": "choice",
@@ -4793,37 +4797,898 @@
       "child": "gin",
       "subject": "english",
       "category": "listen",
-      "title": "Tap what you hear",
-      "subtitle": "Colors, animals, heroes",
+      "title": "Canoe, jet, and skis",
+      "subtitle": "New rides to tap",
       "icon": "🎧",
-      "questions": [],
-      "generator": "enListen",
-      "config": {
-        "set": "gin",
-        "count": 10,
-        "seed": "2026-12-10",
-        "choices": 4,
-        "gradual": false
-      }
+      "questions": [
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the canoe.",
+          "explain": "It is the canoe.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": true,
+              "emoji": "🛶",
+              "label": "canoe"
+            },
+            {
+              "correct": false,
+              "emoji": "⛴️",
+              "label": "ferry"
+            },
+            {
+              "correct": false,
+              "emoji": "🛼",
+              "label": "roller skate"
+            },
+            {
+              "correct": false,
+              "emoji": "🛝",
+              "label": "slide"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the ferry.",
+          "explain": "It is the ferry.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🚊",
+              "label": "tram"
+            },
+            {
+              "correct": true,
+              "emoji": "⛴️",
+              "label": "ferry"
+            },
+            {
+              "correct": false,
+              "emoji": "🎿",
+              "label": "skis"
+            },
+            {
+              "correct": false,
+              "emoji": "🧥",
+              "label": "coat"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the tram.",
+          "explain": "It is the tram.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🛩️",
+              "label": "jet"
+            },
+            {
+              "correct": false,
+              "emoji": "🛥️",
+              "label": "yacht"
+            },
+            {
+              "correct": true,
+              "emoji": "🚊",
+              "label": "tram"
+            },
+            {
+              "correct": false,
+              "emoji": "🩳",
+              "label": "shorts"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the jet.",
+          "explain": "It is the jet.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🛼",
+              "label": "roller skate"
+            },
+            {
+              "correct": false,
+              "emoji": "🛝",
+              "label": "slide"
+            },
+            {
+              "correct": false,
+              "emoji": "🛶",
+              "label": "canoe"
+            },
+            {
+              "correct": true,
+              "emoji": "🛩️",
+              "label": "jet"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the roller skate.",
+          "explain": "It is the roller skate.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": true,
+              "emoji": "🛼",
+              "label": "roller skate"
+            },
+            {
+              "correct": false,
+              "emoji": "🎿",
+              "label": "skis"
+            },
+            {
+              "correct": false,
+              "emoji": "🧥",
+              "label": "coat"
+            },
+            {
+              "correct": false,
+              "emoji": "⛴️",
+              "label": "ferry"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the skis.",
+          "explain": "It is the skis.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🛥️",
+              "label": "yacht"
+            },
+            {
+              "correct": true,
+              "emoji": "🎿",
+              "label": "skis"
+            },
+            {
+              "correct": false,
+              "emoji": "🩳",
+              "label": "shorts"
+            },
+            {
+              "correct": false,
+              "emoji": "🚊",
+              "label": "tram"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the yacht.",
+          "explain": "It is the yacht.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🛝",
+              "label": "slide"
+            },
+            {
+              "correct": false,
+              "emoji": "🛶",
+              "label": "canoe"
+            },
+            {
+              "correct": true,
+              "emoji": "🛥️",
+              "label": "yacht"
+            },
+            {
+              "correct": false,
+              "emoji": "🛩️",
+              "label": "jet"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the slide.",
+          "explain": "It is the slide.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🧥",
+              "label": "coat"
+            },
+            {
+              "correct": false,
+              "emoji": "⛴️",
+              "label": "ferry"
+            },
+            {
+              "correct": false,
+              "emoji": "🛼",
+              "label": "roller skate"
+            },
+            {
+              "correct": true,
+              "emoji": "🛝",
+              "label": "slide"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the coat.",
+          "explain": "It is the coat.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": true,
+              "emoji": "🧥",
+              "label": "coat"
+            },
+            {
+              "correct": false,
+              "emoji": "🩳",
+              "label": "shorts"
+            },
+            {
+              "correct": false,
+              "emoji": "🚊",
+              "label": "tram"
+            },
+            {
+              "correct": false,
+              "emoji": "🎿",
+              "label": "skis"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the shorts.",
+          "explain": "It is the shorts.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🛶",
+              "label": "canoe"
+            },
+            {
+              "correct": true,
+              "emoji": "🩳",
+              "label": "shorts"
+            },
+            {
+              "correct": false,
+              "emoji": "🛩️",
+              "label": "jet"
+            },
+            {
+              "correct": false,
+              "emoji": "🛥️",
+              "label": "yacht"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily-2026-12-10-gin-en-listen-2",
+      "child": "gin",
+      "subject": "english",
+      "category": "listen",
+      "title": "Pie, bagel, and coin",
+      "subtitle": "New snacks and treasure",
+      "icon": "🎧",
+      "questions": [
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the pie.",
+          "explain": "It is the pie.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": true,
+              "emoji": "🥧",
+              "label": "pie"
+            },
+            {
+              "correct": false,
+              "emoji": "🥯",
+              "label": "bagel"
+            },
+            {
+              "correct": false,
+              "emoji": "🥔",
+              "label": "potato"
+            },
+            {
+              "correct": false,
+              "emoji": "🥣",
+              "label": "bowl"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the bagel.",
+          "explain": "It is the bagel.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🍫",
+              "label": "chocolate"
+            },
+            {
+              "correct": true,
+              "emoji": "🥯",
+              "label": "bagel"
+            },
+            {
+              "correct": false,
+              "emoji": "🧅",
+              "label": "onion"
+            },
+            {
+              "correct": false,
+              "emoji": "🍉",
+              "label": "watermelon"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the chocolate.",
+          "explain": "It is the chocolate.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🍚",
+              "label": "rice"
+            },
+            {
+              "correct": false,
+              "emoji": "🍵",
+              "label": "tea"
+            },
+            {
+              "correct": true,
+              "emoji": "🍫",
+              "label": "chocolate"
+            },
+            {
+              "correct": false,
+              "emoji": "🪙",
+              "label": "coin"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the rice.",
+          "explain": "It is the rice.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🥔",
+              "label": "potato"
+            },
+            {
+              "correct": false,
+              "emoji": "🥣",
+              "label": "bowl"
+            },
+            {
+              "correct": false,
+              "emoji": "🥧",
+              "label": "pie"
+            },
+            {
+              "correct": true,
+              "emoji": "🍚",
+              "label": "rice"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the potato.",
+          "explain": "It is the potato.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": true,
+              "emoji": "🥔",
+              "label": "potato"
+            },
+            {
+              "correct": false,
+              "emoji": "🧅",
+              "label": "onion"
+            },
+            {
+              "correct": false,
+              "emoji": "🍉",
+              "label": "watermelon"
+            },
+            {
+              "correct": false,
+              "emoji": "🥯",
+              "label": "bagel"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the onion.",
+          "explain": "It is the onion.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🍵",
+              "label": "tea"
+            },
+            {
+              "correct": true,
+              "emoji": "🧅",
+              "label": "onion"
+            },
+            {
+              "correct": false,
+              "emoji": "🪙",
+              "label": "coin"
+            },
+            {
+              "correct": false,
+              "emoji": "🍫",
+              "label": "chocolate"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the tea.",
+          "explain": "It is the tea.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🥣",
+              "label": "bowl"
+            },
+            {
+              "correct": false,
+              "emoji": "🥧",
+              "label": "pie"
+            },
+            {
+              "correct": true,
+              "emoji": "🍵",
+              "label": "tea"
+            },
+            {
+              "correct": false,
+              "emoji": "🍚",
+              "label": "rice"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the bowl.",
+          "explain": "It is the bowl.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🍉",
+              "label": "watermelon"
+            },
+            {
+              "correct": false,
+              "emoji": "🥯",
+              "label": "bagel"
+            },
+            {
+              "correct": false,
+              "emoji": "🥔",
+              "label": "potato"
+            },
+            {
+              "correct": true,
+              "emoji": "🥣",
+              "label": "bowl"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the watermelon.",
+          "explain": "It is the watermelon.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": true,
+              "emoji": "🍉",
+              "label": "watermelon"
+            },
+            {
+              "correct": false,
+              "emoji": "🪙",
+              "label": "coin"
+            },
+            {
+              "correct": false,
+              "emoji": "🍫",
+              "label": "chocolate"
+            },
+            {
+              "correct": false,
+              "emoji": "🧅",
+              "label": "onion"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Tap what you hear",
+          "speak": "Tap the coin.",
+          "explain": "It is the coin.",
+          "columns": 2,
+          "variant": "cards",
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🥧",
+              "label": "pie"
+            },
+            {
+              "correct": true,
+              "emoji": "🪙",
+              "label": "coin"
+            },
+            {
+              "correct": false,
+              "emoji": "🍚",
+              "label": "rice"
+            },
+            {
+              "correct": false,
+              "emoji": "🍵",
+              "label": "tea"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "daily-2026-12-10-mon-en-listen",
       "child": "mon",
       "subject": "english",
       "category": "listen",
-      "title": "Tap what you hear",
-      "subtitle": "A rabbit, a monkey, and a penguin",
+      "title": "Purse, globe, and jellyfish",
+      "subtitle": "New sentences",
       "icon": "🎧",
-      "questions": [],
       "level": 4,
-      "generator": "enListen",
-      "config": {
-        "set": "mon",
-        "count": 10,
-        "seed": "2026-12-10",
-        "choices": 5,
-        "gradual": false
-      }
+      "questions": [
+        {
+          "kind": "choice",
+          "lang": "en",
+          "columns": 3,
+          "prompt": "Read the word. Tap the picture.",
+          "speak": "Read this word.",
+          "explain": "It says purse.",
+          "scene": {
+            "layout": "digit",
+            "text": "purse"
+          },
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🌍",
+              "label": "globe"
+            },
+            {
+              "correct": true,
+              "emoji": "👛",
+              "label": "purse"
+            },
+            {
+              "correct": false,
+              "emoji": "✉️",
+              "label": "envelope"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "columns": 3,
+          "prompt": "Read the word. Tap the picture.",
+          "speak": "Read this word.",
+          "explain": "It says globe.",
+          "scene": {
+            "layout": "digit",
+            "text": "globe"
+          },
+          "choices": [
+            {
+              "correct": false,
+              "emoji": "🎫",
+              "label": "ticket"
+            },
+            {
+              "correct": false,
+              "emoji": "🐆",
+              "label": "leopard"
+            },
+            {
+              "correct": true,
+              "emoji": "🌍",
+              "label": "globe"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "columns": 1,
+          "prompt": "The ticket is on the envelope. Where is the ticket?",
+          "speak": "The ticket is on the envelope. Where is the ticket?",
+          "explain": "The ticket is on the envelope.",
+          "choices": [
+            {
+              "correct": false,
+              "text": "under the slide"
+            },
+            {
+              "correct": true,
+              "text": "on the envelope"
+            },
+            {
+              "correct": false,
+              "text": "in the sea"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "columns": 3,
+          "prompt": "This or these?",
+          "speak": "These are two tickets.",
+          "explain": "Two tickets. We say these.",
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "🎫",
+              "🎫"
+            ]
+          },
+          "choices": [
+            {
+              "correct": false,
+              "text": "this"
+            },
+            {
+              "correct": true,
+              "text": "these"
+            },
+            {
+              "correct": false,
+              "text": "a"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "columns": 2,
+          "prompt": "a or an?",
+          "speak": "An envelope, please.",
+          "explain": "Envelope starts with a vowel sound, so we say an.",
+          "choices": [
+            {
+              "correct": false,
+              "text": "a"
+            },
+            {
+              "correct": true,
+              "text": "an"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "columns": 2,
+          "prompt": "is or are?",
+          "speak": "The jellyfish are in the sea.",
+          "explain": "More than one jellyfish. We say are.",
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "🪼",
+              "🪼"
+            ]
+          },
+          "choices": [
+            {
+              "correct": false,
+              "text": "is"
+            },
+            {
+              "correct": true,
+              "text": "are"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "columns": 1,
+          "prompt": "The purse is under the calendar. Where is the purse?",
+          "speak": "The purse is under the calendar. Where is the purse?",
+          "explain": "The purse is under the calendar.",
+          "choices": [
+            {
+              "correct": false,
+              "text": "on the calendar"
+            },
+            {
+              "correct": true,
+              "text": "under the calendar"
+            },
+            {
+              "correct": false,
+              "text": "in the jet"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "columns": 2,
+          "prompt": "can or can't?",
+          "speak": "A leopard can run.",
+          "explain": "A leopard can run.",
+          "choices": [
+            {
+              "correct": true,
+              "text": "can"
+            },
+            {
+              "correct": false,
+              "text": "can't"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "columns": 2,
+          "prompt": "can or can't?",
+          "speak": "An alligator can't fly.",
+          "explain": "An alligator can't fly.",
+          "choices": [
+            {
+              "correct": false,
+              "text": "can"
+            },
+            {
+              "correct": true,
+              "text": "can't"
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "columns": 3,
+          "prompt": "Mom can see a gorilla.",
+          "speak": "Mom can see a gorilla.",
+          "explain": "Mom is next to the gorilla. Mom can see a gorilla.",
+          "choices": [
+            {
+              "correct": false,
+              "emojis": [
+                "👩",
+                "🐊"
+              ],
+              "label": "mom and alligator"
+            },
+            {
+              "correct": false,
+              "emojis": [
+                "👨",
+                "🦍"
+              ],
+              "label": "dad and gorilla"
+            },
+            {
+              "correct": true,
+              "emojis": [
+                "👩",
+                "🦍"
+              ],
+              "label": "mom and gorilla"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

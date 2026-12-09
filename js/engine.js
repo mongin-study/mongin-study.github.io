@@ -182,7 +182,9 @@
       return el("div", { class: "scene scene-equation", text: scene.text });
     }
     if (scene.layout === "digit") {
-      return el("div", { class: "scene scene-digit", text: scene.text });
+      var shown = String(scene.text || "");
+      var wordy = shown.trim().length > 2;
+      return el("div", { class: "scene scene-digit" + (wordy ? " is-word" : ""), text: shown });
     }
     if (scene.layout === "emojis") {
       var row = el("div", { class: "scene scene-emojis" });

@@ -457,6 +457,12 @@ body[data-child="gin"] .today h2 { background: rgba(255, 248, 236, 0.96); }
 .scene { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; }
 .scene-equation { font-size: clamp(40px, 6vw, 72px); font-weight: 800; letter-spacing: 1px; text-align: center; width: 100%; }
 .scene-digit { font-size: clamp(72px, 12vw, 120px); font-weight: 800; width: 100%; text-align: center; }
+.scene-digit.is-word {
+  font-size: clamp(40px, 8vw, 76px);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  padding-inline: 8px;
+}
 .emoji-bit { font-size: 52px; }
 .scene-zones, .scene-sides { width: 100%; min-height: 180px; border-radius: 24px; overflow: hidden; }
 .scene-zones { flex-direction: column; gap: 0; }
