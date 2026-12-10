@@ -464,6 +464,8 @@ body[data-child="gin"] .today h2 { background: rgba(255, 248, 236, 0.96); }
   padding-inline: 8px;
 }
 .emoji-bit { font-size: 52px; }
+.scene-emojis { width: 100%; }
+.scene-emojis.is-many .emoji-bit { font-size: clamp(28px, 7.2vw, 40px); }
 .scene-zones, .scene-sides { width: 100%; min-height: 180px; border-radius: 24px; overflow: hidden; }
 .scene-zones { flex-direction: column; gap: 0; }
 .zone { width: 100%; min-height: 90px; display: grid; place-items: center; font-size: 56px; }

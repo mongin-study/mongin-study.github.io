@@ -187,7 +187,8 @@
       return el("div", { class: "scene scene-digit" + (wordy ? " is-word" : ""), text: shown });
     }
     if (scene.layout === "emojis") {
-      var row = el("div", { class: "scene scene-emojis" });
+      var many = scene.items.length >= 8 ? " is-many" : "";
+      var row = el("div", { class: "scene scene-emojis" + many });
       scene.items.forEach(function (item) {
         row.appendChild(el("span", { class: "emoji-bit", text: item }));
       });
