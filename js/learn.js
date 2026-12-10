@@ -317,7 +317,8 @@
     "ôt": ["ô tờ ôt", 0], "êp": ["ê pờ êp", 0],
     "ăt": ["á tờ ăt", 0], "ăp": ["á pờ ăp", 0],
     uc: ["u cờ uc", 0],
-    ep: ["e pờ ep", 0], et: ["e tờ et", 0]
+    ep: ["e pờ ep", 0], et: ["e tờ et", 0],
+    un: ["u nờ un", 0]
   };
   // Near-miss rhymes used as wrong answers in the "Tiếng … có vần gì?" question,
   // so a mistake shows which sound she mixed up.
@@ -338,7 +339,8 @@
     "ôt": ["ôp", "ôc", "ôn", "ôm"], "êp": ["êt", "ên", "em", "ep"],
     "ăt": ["ăp", "at", "ăn", "ăng"], "ăp": ["ăt", "ap", "ăm", "ăn"],
     uc: ["ut", "um", "ung", "ôc"],
-    ep: ["êp", "et", "em", "ap"], et: ["êt", "ep", "en", "at"]
+    ep: ["êp", "et", "em", "ap"], et: ["êt", "ep", "en", "at"],
+    un: ["ung", "um", "ut", "on"]
   };
   var TONE_MARK = { ngang: "", "huyền": "̀", "sắc": "́", "hỏi": "̉", "ngã": "̃", "nặng": "̣" };
   var TONE_LIST = ["ngang", "huyền", "sắc", "hỏi", "ngã", "nặng"];
@@ -371,7 +373,9 @@
       ["c", "uc", "sắc", "🌼"], ["m", "uc", "sắc", ""], ["l", "uc", "sắc", ""], ["c", "uc", "nặng", ""],
       ["k", "ep", "nặng", "📎"], ["đ", "ep", "nặng", ""], ["h", "ep", "nặng", ""], ["x", "ep", "nặng", ""],
       ["v", "et", "nặng", "🦜"], ["k", "et", "sắc", ""], ["h", "et", "sắc", ""], ["t", "et", "sắc", ""],
-      ["k", "em", "ngang", "🍦"], ["x", "em", "ngang", "👀"], ["đ", "em", "ngang", ""], ["k", "im", "ngang", "🪡"], ["t", "im", "sắc", "🟣"]
+      ["k", "em", "ngang", "🍦"], ["x", "em", "ngang", "👀"], ["đ", "em", "ngang", ""], ["k", "im", "ngang", "🪡"], ["t", "im", "sắc", "🟣"],
+      ["c", "un", "sắc", "🐶"], ["b", "un", "sắc", "🍜"], ["l", "un", "huyền", ""], ["s", "un", "sắc", ""],
+      ["r", "ưng", "huyền", "🌲"], ["m", "ưng", "huyền", ""], ["d", "ưng", "huyền", "🛑"], ["g", "ưng", "huyền", ""], ["s", "ưng", "ngang", ""]
     ],
     ghep: [
       ["nh", "a", "huyền", "🏠"], ["ch", "o", "sắc", "🐶"], ["th", "o", "hỏi", "🐰"], ["nh", "o", "ngang", "🍇"],
@@ -392,7 +396,7 @@
       ["nh", "ăt", "nặng", ""], ["gi", "ăt", "nặng", ""], ["th", "ăt", "sắc", ""], ["ng", "ăm", "sắc", ""], ["th", "ăm", "ngang", ""],
       ["ch", "uc", "sắc", ""], ["tr", "uc", "sắc", ""], ["ng", "oc", "nặng", "💎"], ["th", "oc", "sắc", ""],
       ["ch", "ep", "sắc", ""], ["kh", "ep", "sắc", ""], ["kh", "et", "sắc", ""], ["nh", "et", "sắc", ""],
-      ["nh", "im", "sắc", "🦔"], ["ph", "im", "ngang", "🎬"]
+      ["nh", "im", "sắc", "🦔"], ["ph", "im", "ngang", "🎬"], ["tr", "ưng", "sắc", "🥚"]
     ]
   };
 
