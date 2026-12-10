@@ -2143,29 +2143,29 @@
           "kind": "choice",
           "lang": "vi",
           "prompt": "Đánh vần rồi chọn tiếng đúng",
-          "speak": "e pờ ep. ca ep kep nặng kẹp",
-          "explain": "Ca ep kep. Thêm dấu nặng thành kẹp.",
+          "speak": "ư ngờ ưng. sờ ưng sưng huyền sừng",
+          "explain": "Sờ ưng sưng. Thêm dấu huyền thành sừng.",
           "scene": {
             "layout": "equation",
-            "text": "k + ep + nặng"
+            "text": "s + ưng + huyền"
           },
           "columns": 2,
           "variant": "",
           "choices": [
             {
-              "text": "kệp",
+              "text": "sùng",
               "correct": false
             },
             {
-              "text": "kép",
-              "correct": false
-            },
-            {
-              "text": "kẹp",
+              "text": "sừng",
               "correct": true
             },
             {
-              "text": "hẹp",
+              "text": "lừng",
+              "correct": false
+            },
+            {
+              "text": "sưng",
               "correct": false
             }
           ]
@@ -2175,30 +2175,30 @@
           "lang": "vi",
           "prompt": "Tranh này là tiếng nào?",
           "speak": "Nhìn tranh. Chữ nào viết đúng?",
-          "explain": "Vờ et vet. Thêm dấu nặng thành vẹt.",
+          "explain": "Rờ ưng rưng. Thêm dấu huyền thành rừng.",
           "scene": {
             "layout": "emojis",
             "items": [
-              "🦜"
+              "🌲"
             ]
           },
           "columns": 2,
           "variant": "",
           "choices": [
             {
-              "text": "vẹt",
+              "text": "rùng",
+              "correct": false
+            },
+            {
+              "text": "lừng",
+              "correct": false
+            },
+            {
+              "text": "rừng",
               "correct": true
             },
             {
-              "text": "nẹt",
-              "correct": false
-            },
-            {
-              "text": "vẹ",
-              "correct": false
-            },
-            {
-              "text": "vẽt",
+              "text": "rưng",
               "correct": false
             }
           ]

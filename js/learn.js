@@ -723,12 +723,26 @@
       order = order.filter(function (name) { return name !== "colors"; });
       order.unshift("colors");
     }
-    var seq = [];
-    order.forEach(function (theme) {
-      seededShuffle(LISTEN_THEMES[theme], rand).forEach(function (item) {
-        seq.push({ item: item, pool: LISTEN_THEMES[theme] });
+    /* One theme can hold ten items. Take turns so a round of ten is not
+       only numbers, or only colors, when the card says colors, animals, heroes. */
+    var buckets = order.map(function (theme) {
+      return seededShuffle(LISTEN_THEMES[theme], rand).map(function (item) {
+        return { item: item, pool: LISTEN_THEMES[theme] };
       });
     });
+    var seq = [];
+    var cursors = buckets.map(function () { return 0; });
+    var mixing = true;
+    while (mixing) {
+      mixing = false;
+      for (var b = 0; b < buckets.length; b++) {
+        if (cursors[b] < buckets[b].length) {
+          seq.push(buckets[b][cursors[b]]);
+          cursors[b] += 1;
+          mixing = true;
+        }
+      }
+    }
     var out = [];
     var used = {};
     var guard = 0;

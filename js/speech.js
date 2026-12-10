@@ -361,7 +361,9 @@
 
   function guessSeconds(text) {
     var words = String(text || "").trim().split(/\s+/).filter(Boolean).length;
-    return Math.max(0.8, Math.min(4.2, 0.45 + words * 0.38));
+    /* No short cap: a long cheer was cut off when speech ended early and the
+       next line started after only 4.2s. */
+    return Math.max(0.8, Math.min(12, 0.5 + words * 0.42));
   }
 
   var chain = Promise.resolve();
