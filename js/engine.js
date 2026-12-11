@@ -361,7 +361,11 @@
     "🏍️": "motorcycle", "🚦": "traffic light", "🚪": "door", "📻": "radio",
     "⌚": "watch", "👕": "shirt", "👖": "pants", "🏠": "house", "💻": "laptop",
     "🦙": "llama", "🐔": "chicken", "🐏": "ram", "🐂": "ox", "🦡": "badger",
-    "🌮": "taco", "🌭": "hot dog", "🥜": "peanut", "⛰️": "mountain"
+    "🌮": "taco", "🌭": "hot dog", "🥜": "peanut", "⛰️": "mountain",
+    "🚓": "police car", "🦍": "gorilla", "🍔": "burger", "🍟": "fries",
+    "🎧": "headphones", "📖": "book", "🛁": "bathtub", "🐆": "leopard",
+    "🎤": "microphone", "⛲": "fountain", "📺": "TV", "🐛": "caterpillar",
+    "🥤": "soda", "🐻‍❄️": "polar bear"
   };
   var EMOJI_VI = {
     "🍎": "quả táo", "🍌": "quả chuối", "🐱": "con mèo", "🐶": "Pom", "🎈": "quả bóng bay",
@@ -384,6 +388,10 @@
     "⌚": "đồng hồ", "👕": "áo", "👖": "quần", "🏠": "ngôi nhà", "💻": "máy tính",
     "🦙": "con llama", "🐔": "con gà", "🐏": "con cừu", "🐂": "con bò", "🦡": "con lửng",
     "🌮": "bánh taco", "🌭": "xúc xích", "🥜": "hạt lạc", "⛰️": "núi",
+    "🚓": "xe cảnh sát", "🦍": "khỉ đột", "🍔": "bánh hamburger", "🍟": "khoai chiên",
+    "🎧": "tai nghe", "📖": "quyển sách", "🛁": "bồn tắm", "🐆": "con báo",
+    "🎤": "cái mic", "⛲": "đài phun nước", "📺": "cái ti vi", "🐛": "con sâu",
+    "🥤": "cốc nước", "🐻‍❄️": "gấu trắng", "🌹": "hoa hồng",
     "🕷️": "con nhện", "🪷": "hoa sen", "💡": "cái đèn", "🕯️": "cây nến",
     "🪑": "cái ghế", "🧣": "cái khăn", "🧢": "cái mũ", "🧦": "chiếc tất",
     "🛏️": "cái giường", "🧶": "cuộn len", "🍪": "chiếc bánh", "🪵": "thanh gỗ",
@@ -434,7 +442,7 @@
   function choiceFace(c) {
     var bits = [];
     if (c.emojis && c.emojis.length) {
-      var cluster = el("span", { class: "choice-emojis" });
+      var cluster = el("span", { class: "choice-emojis" + (c.emojis.length >= 8 ? " is-many" : "") });
       c.emojis.forEach(function (e) { cluster.appendChild(el("i", { text: e })); });
       bits.push(cluster);
     } else if (c.emoji) bits.push(el("span", { class: "choice-emoji", text: c.emoji }));
