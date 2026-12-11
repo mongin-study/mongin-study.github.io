@@ -217,6 +217,20 @@
       } catch (e) {
         return 0;
       }
+    },
+    pop: function () {
+      try {
+        var c = context();
+        if (!c || !enabled()) return 0;
+        var t = c.currentTime + 0.02;
+        noise(t, 0.09, 0.07, 1400, 0.7);
+        noise(t + 0.02, 0.07, 0.04, 700, 1.2);
+        tone(880, t, 0.05, "triangle", 0.03);
+        tone(520, t + 0.03, 0.08, "sine", 0.02);
+        return 0.14;
+      } catch (e) {
+        return 0;
+      }
     }
   };
 })(globalThis.HV = globalThis.HV || {});

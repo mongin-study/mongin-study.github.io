@@ -1,4 +1,4 @@
-var CACHE = "hoc-vui-v99";
+var CACHE = "hoc-vui-v100";
 var ASSETS = [
   "./",
   "./index.html",
@@ -26,6 +26,8 @@ var ASSETS = [
   "./js/calls.js",
   "./js/graph.js",
   "./js/weather.js",
+  "./js/noi-hinh.js",
+  "./js/ban-bong.js",
   "./js/app.js",
   "./content/memory/decks.json",
   "./content/weekly/2026-11-07.json",
@@ -287,6 +289,18 @@ var ASSETS = [
   "./assets/stickers/photo-gin-dau.webp",
   "./assets/stickers/photo-gin-ao-xanh.webp",
   "./assets/stickers/photo-gin-phung.webp",
+  "./assets/stickers/meo-ngu.svg",
+  "./assets/stickers/meo-no.svg",
+  "./assets/stickers/meo-calico.svg",
+  "./assets/stickers/meo-tach.svg",
+  "./assets/stickers/meo-len.svg",
+  "./assets/stickers/meo-congchua.svg",
+  "./assets/stickers/meo-sieu.svg",
+  "./assets/stickers/meo-hop.svg",
+  "./assets/stickers/meo-ca.svg",
+  "./assets/stickers/meo-ky.svg",
+  "./assets/stickers/meo-sao.svg",
+  "./assets/stickers/meo-vuong.svg",
 ];
 
 self.addEventListener("install", function (event) {
