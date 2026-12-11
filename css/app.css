@@ -432,6 +432,7 @@ body[data-child="gin"] .today h2 { background: rgba(255, 248, 236, 0.96); }
 .btn-primary { background: var(--accent); color: white; }
 .btn-accent { background: var(--gold); color: #3b2a05; }
 .btn-next { width: 100%; scroll-margin-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); }
+.btn-next:disabled { opacity: 0.55; }
 
 .progress-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 4px auto 10px; max-width: 720px; width: 100%; }
 .progress-row .dots { margin: 0; flex: 1 1 auto; }

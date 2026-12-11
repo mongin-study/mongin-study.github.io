@@ -703,26 +703,31 @@
           }
         })
       ]) : null;
+      var nextBtn = el("button", {
+        class: "btn btn-next",
+        text: nextLabel,
+        disabled: true,
+        onClick: function () { finish(firstSuccess, good ? null : { retry: true }); }
+      });
       var bar = el("div", { class: "feedback " + (good ? "is-good" : "is-bad"), role: "status" }, [
         face,
         el("strong", { text: line }),
         explainRow,
         showExplain ? hopAid(question.scene) : null,
-        el("button", {
-          class: "btn btn-next",
-          text: nextLabel,
-          onClick: function () { finish(firstSuccess, good ? null : { retry: true }); }
-        })
+        nextBtn
       ]);
       container.appendChild(bar);
+      function releaseNext() {
+        if (nextBtn) nextBtn.disabled = false;
+      }
       try {
         var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var nextBtn = bar.querySelector(".btn-next");
         (nextBtn || bar).scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
       } catch (e) {}
       afterSound(good ? HV.audio.correct : HV.audio.wrong, function () {
         if (settled) return;
         function later(sec) {
+          releaseNext();
           if (settled || !good || holdExplain) return;
           var wait = voicePraise || showExplain
             ? Math.max(600, Math.round((sec || 0.4) * 1000) + 400)
@@ -731,7 +736,8 @@
           if (opts.track) opts.track(pending);
         }
         if (!good) {
-          speakNow(text || (lang === "en" ? "Try again." : "Chưa đúng, mình xem đáp án nhé"), lang);
+          speakNow(text || (lang === "en" ? "Try again." : "Chưa đúng, mình xem đáp án nhé"), lang)
+            .then(releaseNext, releaseNext);
           return;
         }
         if (voicePraise) {
