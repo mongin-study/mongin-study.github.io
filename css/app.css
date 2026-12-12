@@ -508,6 +508,8 @@ body[data-child="gin"] .today h2 { background: rgba(255, 248, 236, 0.96); }
 .scene-pattern { gap: 8px; width: 100%; }
 
 .choices { display: grid; gap: 12px; width: 100%; }
+.choices.cols-1 { grid-template-columns: 1fr; }
+.choices.cols-1 .choice { min-height: 72px; }
 .choices.cols-2 { grid-template-columns: 1fr 1fr; }
 .choices.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
 .choice, .select-item, .token {

@@ -117,8 +117,11 @@
       });
       if (choices.length < 2 || !choices.some(function (c) { return c.correct; })) return null;
       q.choices = choices;
-      q.columns = Number(raw.columns) || (choices.length === 3 ? 3 : 2);
-      if (q.columns !== 3) q.columns = 2;
+      /* 1 = full-width sentences (nấm / nệm stay easy to tell apart on a phone).
+         3 = three pictures. Anything else is two columns. */
+      var asked = Number(raw.columns);
+      if (asked === 1 || asked === 3) q.columns = asked;
+      else q.columns = choices.length === 3 ? 3 : 2;
       return q;
     }
     if (kind === "keypad") {
