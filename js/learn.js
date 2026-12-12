@@ -836,7 +836,7 @@
         lang: "en",
         prompt: "How many stars?",
         speak: "How many stars?",
-        explain: "There are " + item.n + ".",
+        explain: item.n === "one" ? "There is one." : "There are " + item.n + ".",
         scene: { layout: "emojis", items: stars },
         columns: 3,
         options: textOpts(item.n, names, 3)
@@ -984,7 +984,7 @@
     });
     EN_NUMBERS.forEach(function (n) {
       pushSpeak(lines, "en", "How many stars?");
-      pushSpeak(lines, "en", "There are " + n.n + ".");
+      pushSpeak(lines, "en", n.n === "one" ? "There is one." : "There are " + n.n + ".");
     });
     ANIMALS.concat(FAMILY).concat(FRUITS).concat(BODY).forEach(function (item) {
       pushSpeak(lines, "en", "What animal is this?");
