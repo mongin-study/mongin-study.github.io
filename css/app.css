@@ -1179,6 +1179,9 @@ label.btn { display: inline-grid; place-items: center; position: relative; }
   .stage.is-split .feedback, .stage.is-split .maker-controls { grid-column: 1 / -1; }
   .key { min-height: 58px; font-size: 26px; }
   .choice { min-height: 76px; }
+  /* Picture taps stay big in landscape. A 76px card clips Gin's emoji. */
+  .choices.is-cards .choice { min-height: 128px; }
+  .choices.is-cards .choice-emoji { font-size: 64px; }
   .kid-card { min-height: 360px; }
 }
 .week-card.story-entry { background: linear-gradient(160deg, #f3e8ff, #c4b5fd); }
