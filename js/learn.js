@@ -323,7 +323,8 @@
     "êm": ["ê mờ êm", 0],
     "âp": ["ớ pờ âp", 0], "êu": ["ê u êu", 0],
     oa: ["o a oa", 0], anh: ["a nhờ anh", 0],
-    iu: ["i u iu", 0], ach: ["a chờ ach", 0]
+    iu: ["i u iu", 0], ach: ["a chờ ach", 0],
+    inh: ["i nhờ inh", 0]
   };
   // Near-miss rhymes used as wrong answers in the "Tiếng … có vần gì?" question,
   // so a mistake shows which sound she mixed up.
@@ -350,7 +351,8 @@
     "êm": ["em", "ên", "êt", "âm"],
     "âp": ["ap", "ăp", "âm", "ôp"], "êu": ["eo", "âu", "êm", "êt"],
     oa: ["ao", "oi", "ua", "ia"], anh: ["ang", "an", "ăng", "am"],
-    iu: ["êu", "au", "in", "im"], ach: ["anh", "ac", "at", "ang"]
+    iu: ["êu", "au", "in", "im"], ach: ["anh", "ac", "at", "ang"],
+    inh: ["in", "anh", "im", "ênh"]
   };
   var TONE_MARK = { ngang: "", "huyền": "̀", "sắc": "́", "hỏi": "̉", "ngã": "̃", "nặng": "̣" };
   var TONE_LIST = ["ngang", "huyền", "sắc", "hỏi", "ngã", "nặng"];
@@ -394,7 +396,9 @@
       ["h", "oa", "ngang", "🌸"], ["l", "oa", "ngang", "🔊"], ["t", "oa", "huyền", "🏢"],
       ["c", "anh", "ngang", "🍲"], ["b", "anh", "sắc", "🍰"], ["x", "anh", "ngang", ""], ["l", "anh", "huyền", ""], ["c", "anh", "sắc", ""],
       ["r", "iu", "huyền", "🪓"], ["x", "iu", "sắc", ""], ["l", "iu", "sắc", ""],
-      ["s", "ach", "sắc", "📚"], ["t", "ach", "sắc", "☕"], ["c", "ach", "sắc", ""]
+      ["s", "ach", "sắc", "📚"], ["t", "ach", "sắc", "☕"], ["c", "ach", "sắc", ""],
+      ["b", "ông", "ngang", "🌼"], ["s", "ông", "ngang", "🏞️"], ["h", "ông", "huyền", "🌹"], ["l", "ông", "ngang", "🪶"], ["c", "ông", "hỏi", ""],
+      ["b", "inh", "huyền", "🏺"], ["k", "inh", "sắc", "👓"], ["l", "inh", "sắc", "💂"], ["x", "inh", "ngang", ""], ["m", "inh", "huyền", ""]
     ],
     ghep: [
       ["nh", "a", "huyền", "🏠"], ["ch", "o", "sắc", "🐶"], ["th", "o", "hỏi", "🐰"], ["nh", "o", "ngang", "🍇"],
@@ -420,7 +424,8 @@
       ["ch", "âm", "nặng", ""], ["th", "êm", "ngang", ""],
       ["th", "âp", "sắc", ""], ["nh", "âp", "sắc", ""], ["tr", "êu", "ngang", ""], ["kh", "êu", "huyền", ""],
       ["ch", "anh", "ngang", "🍋"], ["tr", "anh", "ngang", "🖼️"], ["nh", "anh", "ngang", ""], ["th", "anh", "ngang", ""],
-      ["ph", "ô", "sắc", "🏙️"]
+      ["ph", "ô", "sắc", "🏙️"],
+      ["th", "ông", "ngang", "🌲"], ["tr", "ông", "sắc", "🥁"], ["th", "ang", "ngang", "🪜"], ["gi", "un", "ngang", "🪱"], ["gh", "im", "ngang", "📌"]
     ]
   };
 
