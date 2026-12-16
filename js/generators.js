@@ -387,6 +387,92 @@
       });
     },
 
+    // Dạng đề kiểu TIMO / Kangaroo cho Mon: thứ trong tuần, tuổi, xếp hàng,
+    // cộng nhiều số, so sánh cân, dãy nhóm tăng dần.
+    timoLogic: function (cfg) {
+      var DAYS = ["Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy"];
+      var NAMES = ["Mon", "Gin", "Pom", "An", "Bo", "Mia"];
+      var FOODS = [["🥤", "cốc nước"], ["🍟", "khoai tây"], ["🍔", "bánh mì kẹp"], ["🥛", "hộp sữa"], ["🍎", "quả táo"], ["🍌", "quả chuối"]];
+      var kinds = cfg.kinds || ["weekday", "age", "queue", "sum", "balance", "groups"];
+      var n = 0;
+      return makeQuestions(cfg, function () {
+        var kind = kinds[n % kinds.length];
+        n += 1;
+        var a, b, c, ans, opts;
+        if (kind === "weekday") {
+          var yest = rnd(0, 6);
+          var k = rnd(3, 9);
+          var today = (yest + 1) % 7;
+          ans = (today + k) % 7;
+          var names = [DAYS[ans]];
+          shuffle([0, 1, 2, 3, 4, 5, 6]).forEach(function (d) { if (names.length < 4 && d !== ans) names.push(DAYS[d]); });
+          return qChoice({
+            prompt: "Hôm qua là " + DAYS[yest] + ". Hỏi " + k + " ngày nữa (tính từ hôm nay) là thứ mấy?",
+            speak: "Hôm qua là " + DAYS[yest] + ". Hỏi " + read(k) + " ngày nữa, tính từ hôm nay, là thứ mấy?",
+            explain: "Hôm nay là " + DAYS[today] + ". Đếm thêm " + read(k) + " ngày thì được " + DAYS[ans] + ".",
+            options: shuffle(names).map(function (t) { return { text: t, correct: t === DAYS[ans] }; })
+          });
+        }
+        if (kind === "age") {
+          var who = shuffle(NAMES).slice(0, 2);
+          a = rnd(8, 16);
+          b = rnd(2, 6);
+          var younger = Math.random() < 0.6;
+          ans = younger ? a - b : a + b;
+          return qChoice({
+            prompt: "Hiện nay " + who[0] + " " + a + " tuổi. " + who[1] + (younger ? " ít hơn " : " nhiều hơn ") + who[0] + " " + b + " tuổi. Hỏi hiện tại " + who[1] + " bao nhiêu tuổi?",
+            speak: "Hiện nay " + who[0] + " " + read(a) + " tuổi. " + who[1] + (younger ? " ít hơn " : " nhiều hơn ") + who[0] + " " + read(b) + " tuổi. Hỏi hiện tại " + who[1] + " bao nhiêu tuổi?",
+            explain: read(a) + (younger ? " trừ " : " cộng ") + read(b) + " bằng " + read(ans) + ".",
+            options: numberChoices(ans, 4, 1, 30).map(function (v) { return { text: String(v), correct: v === ans }; })
+          });
+        }
+        if (kind === "queue") {
+          a = rnd(2, 7);
+          b = rnd(2, 7);
+          ans = a + b + 1;
+          var nm = pick(NAMES);
+          return qChoice({
+            prompt: "Một vài học sinh đang xếp hàng vào thư viện. " + nm + " đứng sau " + a + " bạn và thấy có " + b + " bạn đứng sau mình. Hỏi có bao nhiêu học sinh xếp hàng?",
+            speak: "Một vài học sinh đang xếp hàng vào thư viện. " + nm + " đứng sau " + read(a) + " bạn và thấy có " + read(b) + " bạn đứng sau mình. Hỏi có bao nhiêu học sinh xếp hàng?",
+            explain: read(a) + " bạn đứng trước, " + read(b) + " bạn đứng sau, và thêm chính " + nm + ". " + read(a) + " cộng " + read(b) + " cộng một bằng " + read(ans) + ".",
+            options: numberChoices(ans, 4, 3, 20).map(function (v) { return { text: String(v), correct: v === ans }; })
+          });
+        }
+        if (kind === "sum") {
+          var terms = [rnd(1, 9), rnd(1, 9), rnd(1, 9), rnd(1, 9), rnd(1, 9)];
+          ans = terms.reduce(function (x, y) { return x + y; }, 0);
+          return qChoice({
+            prompt: "Tính giá trị của: " + terms.join(" + "),
+            speak: "Tính giá trị của " + terms.map(read).join(" cộng "),
+            explain: "Cộng dần từng số: " + terms.map(read).join(" cộng ") + " bằng " + read(ans) + ".",
+            options: numberChoices(ans, 4, 5, 45).map(function (v) { return { text: String(v), correct: v === ans }; })
+          });
+        }
+        if (kind === "balance") {
+          var f = shuffle(FOODS).slice(0, 3);
+          return qChoice({
+            prompt: "Cân thứ nhất: " + f[0][0] + " nhẹ hơn " + f[1][0] + ". Cân thứ hai: " + f[1][0] + " nhẹ hơn " + f[2][0] + ". Món nào nhẹ nhất?",
+            speak: "Cân thứ nhất: " + f[0][1] + " nhẹ hơn " + f[1][1] + ". Cân thứ hai: " + f[1][1] + " nhẹ hơn " + f[2][1] + ". Món nào nhẹ nhất?",
+            explain: f[0][1].charAt(0).toUpperCase() + f[0][1].slice(1) + " nhẹ hơn " + f[1][1] + ", mà " + f[1][1] + " nhẹ hơn " + f[2][1] + ". Vậy " + f[0][1] + " nhẹ nhất.",
+            columns: 3,
+            options: shuffle(f).map(function (x) { return { emoji: x[0], correct: x === f[0] }; })
+          });
+        }
+        // groups: 1, 3, 6, 10, ? (mỗi nhóm thêm 1, 2, 3 ...)
+        var start = rnd(0, 2);
+        var seq = [start + 1];
+        for (var i = 1; i < 5; i++) seq.push(seq[i - 1] + i);
+        ans = seq[4];
+        return qChoice({
+          prompt: "Dựa vào quy luật, tìm số con ong trong nhóm thứ 5. Nhóm 1 có " + seq[0] + ", nhóm 2 có " + seq[1] + ", nhóm 3 có " + seq[2] + ", nhóm 4 có " + seq[3] + ".",
+          speak: "Dựa vào quy luật, tìm số con ong trong nhóm thứ năm. Nhóm một có " + read(seq[0]) + ", nhóm hai có " + read(seq[1]) + ", nhóm ba có " + read(seq[2]) + ", nhóm bốn có " + read(seq[3]) + ".",
+          explain: "Mỗi nhóm thêm một số nhiều hơn: thêm " + read(seq[1] - seq[0]) + ", thêm " + read(seq[2] - seq[1]) + ", thêm " + read(seq[3] - seq[2]) + ". Nhóm năm thêm " + read(seq[4] - seq[3]) + " nên có " + read(ans) + " con ong.",
+          scene: { layout: "equation", text: seq.slice(0, 4).join(" , ") + " , ?" },
+          options: numberChoices(ans, 4, 3, 25).map(function (v) { return { text: String(v), correct: v === ans }; })
+        });
+      });
+    },
+
     numberBond: function (cfg) {
       return makeQuestions(cfg, function () {
         var total = cfg.total || 10;
@@ -1183,6 +1269,7 @@
     addition: true,
     subtraction: true,
     wordProblem: true,
+    timoLogic: true,
     numberBond: true,
     missingPart: true,
     compareExpr: true,

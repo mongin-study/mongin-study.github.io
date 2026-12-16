@@ -45,6 +45,7 @@
     ex({ id: "mon-missing", child: "mon", category: "logic", title: "Điền số còn thiếu", subtitle: "Tìm số trong phép cộng", icon: "⬜", generator: "missingPart", config: { count: 5, max: 20 } }),
     ex({ id: "mon-sequence", child: "mon", category: "logic", title: "Dãy số", subtitle: "Một chữ số: 1, 3, 5, 7", icon: "➡️", generator: "sequence", config: { count: 5, steps: [1, 2], length: 4, digits: 1, max: 9, input: "choice" } }),
     ex({ id: "mon-odd-one", child: "mon", category: "logic", title: "Tìm số khác nhóm", subtitle: "Số nào không cùng quy luật", icon: "🔎", generator: "oddOneOut", config: { count: 5, mode: "number" } }),
+    ex({ id: "mon-timo", child: "mon", category: "logic", title: "Đố vui kiểu TIMO", subtitle: "Thứ trong tuần, tuổi, xếp hàng, cân", icon: "🏅", generator: "timoLogic", config: { count: 6 } }),
     ex({ id: "mon-compare-expr", child: "mon", category: "logic", title: "Phép nào lớn hơn", subtitle: "So sánh hai phép tính", icon: "⚖️", generator: "compareExpr", config: { count: 5 } }),
 
     ex({ id: "mon-odd-even", child: "mon", category: "number", title: "Chẵn hay lẻ", subtitle: "Nhìn cặp chấm rồi chọn", icon: "🔵", generator: "oddEven", config: { count: 5, min: 1, max: 30 } }),

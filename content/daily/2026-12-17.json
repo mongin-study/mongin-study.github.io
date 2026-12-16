@@ -701,6 +701,481 @@
       ]
     },
     {
+      "id": "daily-2026-12-17-mon-timo",
+      "child": "mon",
+      "subject": "math",
+      "category": "logic",
+      "title": "Đố vui kiểu TIMO",
+      "icon": "🏅",
+      "subtitle": "Thứ trong tuần, tuổi, xếp hàng, cân và quy luật",
+      "questions": [
+        {
+          "kind": "choice",
+          "prompt": "Hôm qua là Thứ sáu. Hỏi 4 ngày nữa (tính từ hôm nay) là thứ mấy?",
+          "speak": "Hôm qua là Thứ sáu. Hỏi bốn ngày nữa, tính từ hôm nay, là thứ mấy?",
+          "explain": "Hôm nay là Thứ bảy. Đếm thêm bốn ngày thì được Thứ tư.",
+          "scene": null,
+          "variant": "",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "Thứ ba",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            },
+            {
+              "text": "Thứ hai",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            },
+            {
+              "text": "Thứ tư",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": true
+            },
+            {
+              "text": "Thứ bảy",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "prompt": "Hiện nay An 13 tuổi. Mon ít hơn An 4 tuổi. Hỏi hiện tại Mon bao nhiêu tuổi?",
+          "speak": "Hiện nay An mười ba tuổi. Mon ít hơn An bốn tuổi. Hỏi hiện tại Mon bao nhiêu tuổi?",
+          "explain": "Mười ba trừ bốn bằng chín.",
+          "scene": null,
+          "variant": "",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "10",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            },
+            {
+              "text": "9",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": true
+            },
+            {
+              "text": "11",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            },
+            {
+              "text": "8",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "prompt": "Một vài học sinh đang xếp hàng vào thư viện. An đứng sau 3 bạn và thấy có 7 bạn đứng sau mình. Hỏi có bao nhiêu học sinh xếp hàng?",
+          "speak": "Một vài học sinh đang xếp hàng vào thư viện. An đứng sau ba bạn và thấy có bảy bạn đứng sau mình. Hỏi có bao nhiêu học sinh xếp hàng?",
+          "explain": "Ba bạn đứng trước, bảy bạn đứng sau, và thêm chính An. Ba cộng bảy cộng một bằng mười một.",
+          "scene": null,
+          "variant": "",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "12",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            },
+            {
+              "text": "9",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            },
+            {
+              "text": "11",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": true
+            },
+            {
+              "text": "10",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "prompt": "Tính giá trị của: 8 + 2 + 6 + 9 + 1",
+          "speak": "Tính giá trị của tám cộng hai cộng sáu cộng chín cộng một",
+          "explain": "Cộng dần từng số: tám cộng hai cộng sáu cộng chín cộng một bằng hai mươi sáu.",
+          "scene": null,
+          "variant": "",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "26",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": true
+            },
+            {
+              "text": "25",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            },
+            {
+              "text": "24",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            },
+            {
+              "text": "28",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "prompt": "Cân thứ nhất: 🍌 nhẹ hơn 🍔. Cân thứ hai: 🍔 nhẹ hơn 🥤. Món nào nhẹ nhất?",
+          "speak": "Cân thứ nhất: quả chuối nhẹ hơn bánh mì kẹp. Cân thứ hai: bánh mì kẹp nhẹ hơn cốc nước. Món nào nhẹ nhất?",
+          "explain": "Quả chuối nhẹ hơn bánh mì kẹp, mà bánh mì kẹp nhẹ hơn cốc nước. Vậy quả chuối nhẹ nhất.",
+          "scene": null,
+          "variant": "",
+          "columns": 3,
+          "choices": [
+            {
+              "text": "",
+              "emoji": "🥤",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            },
+            {
+              "text": "",
+              "emoji": "🍌",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": true
+            },
+            {
+              "text": "",
+              "emoji": "🍔",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "prompt": "Dựa vào quy luật, tìm số con ong trong nhóm thứ 5. Nhóm 1 có 2, nhóm 2 có 3, nhóm 3 có 5, nhóm 4 có 8.",
+          "speak": "Dựa vào quy luật, tìm số con ong trong nhóm thứ năm. Nhóm một có hai, nhóm hai có ba, nhóm ba có năm, nhóm bốn có tám.",
+          "explain": "Mỗi nhóm thêm một số nhiều hơn: thêm một, thêm hai, thêm ba. Nhóm năm thêm bốn nên có mười hai con ong.",
+          "scene": {
+            "layout": "equation",
+            "text": "2 , 3 , 5 , 8 , ?"
+          },
+          "variant": "",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "12",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": true
+            },
+            {
+              "text": "13",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            },
+            {
+              "text": "14",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            },
+            {
+              "text": "10",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "prompt": "Hôm qua là Thứ ba. Hỏi 7 ngày nữa (tính từ hôm nay) là thứ mấy?",
+          "speak": "Hôm qua là Thứ ba. Hỏi bảy ngày nữa, tính từ hôm nay, là thứ mấy?",
+          "explain": "Hôm nay là Thứ tư. Đếm thêm bảy ngày thì được Thứ tư.",
+          "scene": null,
+          "variant": "",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "Thứ ba",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            },
+            {
+              "text": "Thứ tư",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": true
+            },
+            {
+              "text": "Thứ bảy",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            },
+            {
+              "text": "Thứ hai",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "prompt": "Hiện nay Gin 11 tuổi. Bo nhiều hơn Gin 6 tuổi. Hỏi hiện tại Bo bao nhiêu tuổi?",
+          "speak": "Hiện nay Gin mười một tuổi. Bo nhiều hơn Gin sáu tuổi. Hỏi hiện tại Bo bao nhiêu tuổi?",
+          "explain": "Mười một cộng sáu bằng mười bảy.",
+          "scene": null,
+          "variant": "",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "16",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            },
+            {
+              "text": "19",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            },
+            {
+              "text": "15",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            },
+            {
+              "text": "17",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "prompt": "Một vài học sinh đang xếp hàng vào thư viện. Bo đứng sau 2 bạn và thấy có 5 bạn đứng sau mình. Hỏi có bao nhiêu học sinh xếp hàng?",
+          "speak": "Một vài học sinh đang xếp hàng vào thư viện. Bo đứng sau hai bạn và thấy có năm bạn đứng sau mình. Hỏi có bao nhiêu học sinh xếp hàng?",
+          "explain": "Hai bạn đứng trước, năm bạn đứng sau, và thêm chính Bo. Hai cộng năm cộng một bằng tám.",
+          "scene": null,
+          "variant": "",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "10",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            },
+            {
+              "text": "6",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            },
+            {
+              "text": "9",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            },
+            {
+              "text": "8",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "prompt": "Tính giá trị của: 6 + 6 + 9 + 6 + 8",
+          "speak": "Tính giá trị của sáu cộng sáu cộng chín cộng sáu cộng tám",
+          "explain": "Cộng dần từng số: sáu cộng sáu cộng chín cộng sáu cộng tám bằng ba mươi lăm.",
+          "scene": null,
+          "variant": "",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "33",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            },
+            {
+              "text": "36",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            },
+            {
+              "text": "34",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": false
+            },
+            {
+              "text": "35",
+              "emoji": "",
+              "emojis": null,
+              "shape": "",
+              "color": "",
+              "size": 0,
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "daily-2026-12-17-mon-number",
       "child": "mon",
       "subject": "math",
