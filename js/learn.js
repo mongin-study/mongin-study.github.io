@@ -324,7 +324,8 @@
     "âp": ["ớ pờ âp", 0], "êu": ["ê u êu", 0],
     oa: ["o a oa", 0], anh: ["a nhờ anh", 0],
     iu: ["i u iu", 0], ach: ["a chờ ach", 0],
-    inh: ["i nhờ inh", 0]
+    inh: ["i nhờ inh", 0],
+    ich: ["i chờ ich", 0], oe: ["o e oe", 0]
   };
   // Near-miss rhymes used as wrong answers in the "Tiếng … có vần gì?" question,
   // so a mistake shows which sound she mixed up.
@@ -351,13 +352,20 @@
     "êm": ["em", "ên", "êt", "âm"],
     "âp": ["ap", "ăp", "âm", "ôp"], "êu": ["eo", "âu", "êm", "êt"],
     oa: ["ao", "oi", "ua", "ia"], anh: ["ang", "an", "ăng", "am"],
-    iu: ["êu", "au", "in", "im"], ach: ["anh", "ac", "at", "ang"],
-    inh: ["in", "anh", "im", "ênh"]
+    iu: ["êu", "au", "in", "im"], ach: ["anh", "ich", "ac", "at"],
+    inh: ["in", "anh", "im", "ênh"],
+    ich: ["inh", "ach", "it", "in"], oe: ["oa", "oi", "eo", "em"]
   };
+  // Rhymes ending in c, ch, p, t only take dấu sắc or nặng, so wrong answers
+  // built from other tones would not be real words.
+  function toneOk(rhyme, tone) {
+    return !/(c|ch|p|t)$/.test(rhyme) || tone === "sắc" || tone === "nặng";
+  }
   var TONE_MARK = { ngang: "", "huyền": "̀", "sắc": "́", "hỏi": "̉", "ngã": "̃", "nặng": "̣" };
   var TONE_LIST = ["ngang", "huyền", "sắc", "hỏi", "ngã", "nặng"];
   var SPELL_STAGES = {
     van: [
+      ["l", "ich", "nặng", "📅"], ["x", "ich", "sắc", "🔗"], ["x", "oe", "huyền", ""],
       ["c", "am", "ngang", "🍊"], ["t", "ai", "ngang", "👂"], ["t", "ao", "sắc", "🍎"], ["m", "eo", "huyền", "🐱"],
       ["k", "eo", "nặng", "🍬"], ["b", "ơi", "ngang", "🏊"], ["t", "ôm", "ngang", "🦐"], ["n", "ui", "sắc", "⛰️"],
       ["s", "ao", "ngang", "⭐"], ["b", "an", "huyền", ""], ["n", "ôi", "huyền", "🍲"], ["c", "on", "ngang", ""],
@@ -407,6 +415,7 @@
       ["th", "ư", "ngang", "✉️"], ["kh", "ê", "sắc", ""], ["tr", "e", "ngang", ""], ["ch", "ơ", "nặng", ""], ["k", "e", "hỏi", ""], ["k", "ê", "sắc", ""], ["k", "i", "huyền", ""]
     ],
     mix: [
+      ["kh", "oe", "ngang", ""], ["th", "ich", "sắc", ""],
       ["ch", "im", "ngang", "🐦"], ["ch", "ân", "ngang", "🦶"], ["ch", "ai", "ngang", "🍾"], ["ch", "ao", "sắc", "🥣"],
       ["nh", "ên", "nặng", "🕷️"], ["tr", "âu", "ngang", "🐃"], ["tr", "ăng", "ngang", "🌙"], ["th", "ia", "huyền", "🥄"], ["ch", "ua", "ngang", "🍋"], ["ch", "ua", "huyền", ""], ["ch", "ia", "ngang", ""], ["th", "ơm", "ngang", ""],
       ["kh", "oi", "sắc", ""], ["ng", "ôi", "ngang", ""], ["nh", "an", "ngã", ""], ["th", "am", "hỏi", ""],
@@ -463,11 +472,11 @@
     // One wrong tone, one look-alike onset, one near rhyme, so each wrong
     // answer tests a different part of the spelling.
     var full = makeWord(w[0], w[1], w[2]);
-    var byTone = shuffle(TONE_LIST.filter(function (t) { return t !== w[2]; }).map(function (t) { return makeWord(w[0], w[1], t); }));
+    var byTone = shuffle(TONE_LIST.filter(function (t) { return t !== w[2] && toneOk(w[1], t); }).map(function (t) { return makeWord(w[0], w[1], t); }));
     var byOnset = shuffle((ONSET_LOOKALIKE[w[0]] || ["b", "m", "t", "l", "n"]).filter(function (o) { return o !== w[0]; })
       .map(function (o) { return makeWord(o, w[1], w[2]); }));
     var byRhyme = shuffle(Object.keys(RHYME_INFO).filter(function (r) {
-      return r !== w[1] && (r.charAt(0) === w[1].charAt(0) || r.slice(-1) === w[1].slice(-1));
+      return r !== w[1] && toneOk(r, w[2]) && (r.charAt(0) === w[1].charAt(0) || r.slice(-1) === w[1].slice(-1));
     }).map(function (r) { return makeWord(w[0], r, w[2]); }));
     var picked = uniq([byTone[0], byOnset[0], byRhyme[0]].concat(byTone.slice(1), byRhyme.slice(1)))
       .filter(function (x) { return x !== full; });
