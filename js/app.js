@@ -111,7 +111,7 @@
     if (child) document.body.setAttribute("data-child", child);
     else document.body.removeAttribute("data-child");
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", child === "gin" ? "#ffb703" : child === "mon" ? "#8ec9f5" : "#f6f1e6");
+    if (meta) meta.setAttribute("content", child === "gin" ? "#ffb703" : child === "mon" ? "#8ec9f5" : "#eef3f8");
   }
 
   function weekStars(child) {
@@ -219,11 +219,109 @@
     return el("p", { class: "sync-line", "data-sync": "1", text: syncText() });
   }
 
+  function xmasMarkup(className, html) {
+    var node = document.createElement("div");
+    node.className = className;
+    node.setAttribute("aria-hidden", "true");
+    node.innerHTML = html;
+    return node;
+  }
+
+  function xmasSnow() {
+    var layer = xmasMarkup("xmas-snow", "");
+    for (var i = 0; i < 16; i++) {
+      var dot = document.createElement("i");
+      dot.style.left = ((i * 6.4) + (i % 4) * 2.5) % 100 + "%";
+      dot.style.animationDuration = (9 + (i % 6)) + "s";
+      dot.style.animationDelay = (-i * 0.85) + "s";
+      dot.style.opacity = String(0.55 + (i % 4) * 0.1);
+      dot.style.width = dot.style.height = (4 + (i % 3) * 2) + "px";
+      layer.appendChild(dot);
+    }
+    return layer;
+  }
+
+  function xmasLights() {
+    var colors = ["#e11d48", "#facc15", "#16a34a", "#0ea5e9", "#f472b6", "#fb923c"];
+    var spots = [6, 16, 26, 36, 46, 56, 66, 76, 86, 94];
+    var bulbs = spots.map(function (left, i) {
+      var top = i % 2 === 0 ? 18 : 62;
+      return '<i class="bulb" style="left:' + left + '%;top:' + top + '%;background:' + colors[i % colors.length] + ';animation-delay:' + (i * 0.18) + 's"></i>';
+    }).join("");
+    return xmasMarkup(
+      "xmas-lights",
+      '<svg viewBox="0 0 360 48" preserveAspectRatio="none">' +
+        '<path d="M0 16 C 36 40, 72 4, 108 20 S 168 42, 204 16 S 276 2, 312 22 360 34 360 14" fill="none" stroke="#166534" stroke-width="2.5" stroke-linecap="round"/>' +
+      "</svg>" + bulbs
+    );
+  }
+
+  function xmasHolly() {
+    return xmasMarkup(
+      "xmas-holly",
+      '<svg viewBox="0 0 36 28">' +
+        '<path d="M8 20c-6-2-8-10-2-14 4 2 6 6 6 10-2 2-3 3-4 4z" fill="#15803d"/>' +
+        '<path d="M28 20c6-2 8-10 2-14-4 2-6 6-6 10 2 2 3 3 4 4z" fill="#16a34a"/>' +
+        '<path d="M18 24c-2-6-1-12 0-16 1 4 2 10 0 16z" fill="#166534"/>' +
+        '<circle cx="14" cy="18" r="3.1" fill="#e11d48"/>' +
+        '<circle cx="22" cy="17" r="3.1" fill="#dc2626"/>' +
+        '<circle cx="18" cy="22" r="2.6" fill="#be123c"/>' +
+      "</svg>"
+    );
+  }
+
+  function xmasHill() {
+    return xmasMarkup(
+      "xmas-hill",
+      '<svg viewBox="0 0 80 56">' +
+        '<path d="M40 6 L58 40 H22 Z" fill="#166534"/>' +
+        '<path d="M40 16 L52 40 H28 Z" fill="#15803d"/>' +
+        '<rect x="36" y="40" width="8" height="8" rx="1" fill="#7c2d12"/>' +
+        '<circle cx="34" cy="28" r="2.2" fill="#fde68a"/>' +
+        '<circle cx="46" cy="24" r="2" fill="#ef4444"/>' +
+        '<circle cx="40" cy="10" r="2.4" fill="#fde68a"/>' +
+      "</svg>" +
+      '<svg viewBox="0 0 80 56">' +
+        '<path d="M40 12 L54 42 H26 Z" fill="#14532d"/>' +
+        '<path d="M40 22 L50 42 H30 Z" fill="#166534"/>' +
+        '<rect x="36.5" y="42" width="7" height="7" fill="#7c2d12"/>' +
+        '<circle cx="40" cy="16" r="2.2" fill="#fff"/>' +
+      "</svg>" +
+      '<svg viewBox="0 0 80 56">' +
+        '<path d="M40 4 L60 40 H20 Z" fill="#166534"/>' +
+        '<path d="M40 16 L54 40 H26 Z" fill="#16a34a"/>' +
+        '<rect x="36" y="40" width="8" height="9" rx="1" fill="#7c2d12"/>' +
+        '<circle cx="32" cy="30" r="2.2" fill="#facc15"/>' +
+        '<circle cx="48" cy="26" r="2.2" fill="#e11d48"/>' +
+        '<circle cx="40" cy="8" r="2.6" fill="#fff"/>' +
+      "</svg>" +
+      '<svg viewBox="0 0 80 56">' +
+        '<path d="M40 12 L54 42 H26 Z" fill="#14532d"/>' +
+        '<path d="M40 22 L50 42 H30 Z" fill="#166534"/>' +
+        '<rect x="36.5" y="42" width="7" height="7" fill="#7c2d12"/>' +
+        '<circle cx="44" cy="28" r="2" fill="#fde68a"/>' +
+      "</svg>" +
+      '<svg viewBox="0 0 80 56">' +
+        '<path d="M40 6 L58 40 H22 Z" fill="#166534"/>' +
+        '<path d="M40 16 L52 40 H28 Z" fill="#15803d"/>' +
+        '<rect x="36" y="40" width="8" height="8" rx="1" fill="#7c2d12"/>' +
+        '<circle cx="36" cy="26" r="2.1" fill="#fff"/>' +
+        '<circle cx="40" cy="10" r="2.3" fill="#fde68a"/>' +
+      "</svg>"
+    );
+  }
+
   function viewHome() {
     var mon = S.allTime("mon");
     var gin = S.allTime("gin");
     var root = el("section", { class: "home" });
+    var pill = el("div", { class: "xmas-pill" });
+    pill.appendChild(xmasHolly());
+    pill.appendChild(document.createTextNode("Mùa Giáng sinh vui vẻ"));
+    root.appendChild(xmasSnow());
+    root.appendChild(xmasLights());
     root.appendChild(el("div", { class: "home-hero" }, [
+      pill,
       el("p", { class: "kicker", text: "Học cùng Mon và Gin" }),
       el("h1", { text: "Học vui" }),
       el("p", { class: "lede", text: "Chạm vào bạn nào học hôm nay." })
@@ -237,6 +335,7 @@
       el("button", { class: "text-link", "data-go": "#/parents", text: "Phụ huynh xem sao" }),
       el("p", { class: "fine", text: "Không cần mật khẩu. Sao được lưu trên máy và đồng bộ khi có mạng." })
     ]));
+    root.appendChild(xmasHill());
     return root;
   }
 
@@ -464,6 +563,61 @@
     return rail;
   }
 
+  var FRESH_PLAY = { "tach-so": true, "noi-hinh": true, "cho-pom": true };
+
+  function tidyPlayCard(card) {
+    if (!card) return null;
+    var go = card.getAttribute("data-go") || "";
+    var id = go.replace(/^#\//, "").split("/")[0];
+    var badges = card.querySelectorAll(".pay-badge");
+    for (var i = 0; i < badges.length; i++) {
+      if (badges[i].textContent !== "Mới") continue;
+      if (FRESH_PLAY[id]) card.classList.add("is-fresh");
+      else badges[i].remove();
+    }
+    return card;
+  }
+
+  function playCard(mod, child) {
+    if (!mod || !mod.card) return null;
+    return tidyPlayCard(mod.card(child));
+  }
+
+  function appendPlayGroups(root, child) {
+    var groups = child === "gin"
+      ? [
+        { title: "Đếm & chơi", big: true, mods: [HV.nhaSo, HV.noiSo, HV.demTranh, HV.maHinh, HV.tangram, HV.shop, HV.choPom] },
+        { title: "Nghe & hình", big: true, mods: [HV.coloring, HV.calls, HV.weather, HV.balloons, HV.memory, HV.stickers] }
+      ]
+      : [
+        { title: "Toán & Tư duy", mods: [HV.nhaSo, HV.tachSo, HV.noiSo, HV.demTranh, HV.maHinh, HV.tangram, HV.shop, HV.mirror] },
+        { title: "Kể chuyện & Sáng tạo", mods: [HV.story, HV.stickers, HV.memory] },
+        { title: "Luyện nghe & Hình ảnh", mods: [HV.coloring, HV.graph, HV.noiHinh] }
+      ];
+    var wrap = el("div", { class: "play-groups" });
+    var any = false;
+    groups.forEach(function (group) {
+      var tiles = el("div", { class: "play-tiles" + (group.big ? " is-big" : "") });
+      var count = 0;
+      group.mods.forEach(function (mod) {
+        var card = playCard(mod, child);
+        if (!card) return;
+        tiles.appendChild(card);
+        count += 1;
+      });
+      if (!count) return;
+      any = true;
+      wrap.appendChild(el("section", { class: "play-group" }, [
+        el("div", { class: "play-head" }, [
+          el("h2", { text: group.title }),
+          el("span", { class: "play-count", text: String(count) })
+        ]),
+        tiles
+      ]));
+    });
+    if (any) root.appendChild(wrap);
+  }
+
   function viewMenu(child) {
     var meta = HV.kids[child];
     var root = el("section", { class: "menu" });
@@ -474,54 +628,7 @@
     root.appendChild(todayBlock(child));
     var rail = levelRail(child);
     if (rail) root.appendChild(rail);
-    if (HV.memory) root.appendChild(HV.memory.card(child));
-    if (HV.stickers) root.appendChild(HV.stickers.card(child));
-    if (HV.tangram) root.appendChild(HV.tangram.card(child));
-    if (HV.shop) root.appendChild(HV.shop.card(child));
-    if (HV.nhaSo) root.appendChild(HV.nhaSo.card(child));
-    if (HV.maHinh) root.appendChild(HV.maHinh.card(child));
-    if (HV.noiSo) root.appendChild(HV.noiSo.card(child));
-    if (HV.demTranh) root.appendChild(HV.demTranh.card(child));
-    if (HV.story) {
-      var storyCard = HV.story.card(child);
-      if (storyCard) root.appendChild(storyCard);
-    }
-    if (HV.coloring) {
-      var colorCard = HV.coloring.card(child);
-      if (colorCard) root.appendChild(colorCard);
-    }
-    if (HV.mirror) {
-      var mirrorCard = HV.mirror.card(child);
-      if (mirrorCard) root.appendChild(mirrorCard);
-    }
-    if (HV.calls) {
-      var callCard = HV.calls.card(child);
-      if (callCard) root.appendChild(callCard);
-    }
-    if (HV.graph) {
-      var graphCard = HV.graph.card(child);
-      if (graphCard) root.appendChild(graphCard);
-    }
-    if (HV.weather) {
-      var weatherCard = HV.weather.card(child);
-      if (weatherCard) root.appendChild(weatherCard);
-    }
-    if (HV.noiHinh) {
-      var noiHinhCard = HV.noiHinh.card(child);
-      if (noiHinhCard) root.appendChild(noiHinhCard);
-    }
-    if (HV.balloons) {
-      var balloonCard = HV.balloons.card(child);
-      if (balloonCard) root.appendChild(balloonCard);
-    }
-    if (HV.tachSo) {
-      var tachCard = HV.tachSo.card(child);
-      if (tachCard) root.appendChild(tachCard);
-    }
-    if (HV.choPom) {
-      var pomCard = HV.choPom.card(child);
-      if (pomCard) root.appendChild(pomCard);
-    }
+    appendPlayGroups(root, child);
     var grid = el("div", { class: "subject-grid" });
     (HV.subjects || []).forEach(function (sub) {
       var mine = HV.catalog.filter(function (ex) { return ex.child === child && subjectOf(ex) === sub.id; });

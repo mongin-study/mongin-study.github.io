@@ -64,6 +64,18 @@
           '<circle cx="45.4" cy="68.4" r="1.4" fill="#fff"/>' +
           '<circle cx="63.4" cy="66.4" r="1.4" fill="#fff"/>' +
           '<path d="M30 98q6 12 12 0" fill="#ff8fa3"/>' +
+          '<g class="pup-hat">' +
+            '<path d="M32 56 L50 14 L78 52 Z" fill="#dc2626"/>' +
+            '<path d="M44 26 L50 16 L57 28" fill="#fff" opacity=".4"/>' +
+            '<ellipse cx="54" cy="56" rx="24" ry="8" fill="#fff"/>' +
+            '<circle cx="50" cy="15" r="7" fill="#fff"/>' +
+          "</g>" +
+        "</g>" +
+        '<g class="pup-spark">' +
+          '<circle cx="156" cy="36" r="3" fill="#fff"/>' +
+          '<circle cx="132" cy="22" r="2.1" fill="#fde68a"/>' +
+          '<circle cx="118" cy="46" r="2" fill="#fff"/>' +
+          '<path d="M172 64l2.2 5.4 5.4 2.2-5.4 2.2-2.2 5.4-2.2-5.4-5.4-2.2 5.4-2.2z" fill="#fff"/>' +
         "</g>" +
       "</svg>",
       "illu-puppy"
@@ -113,6 +125,24 @@
           '<path d="M94 84q8 6 16 0" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/>' +
           '<circle cx="40" cy="74" r="4" fill="#fde68a"/>' +
           '<circle cx="162" cy="74" r="4" fill="#fde68a"/>' +
+          '<g class="car-tree">' +
+            '<polygon points="86,14 100,32 72,32" fill="#15803d"/>' +
+            '<polygon points="86,22 106,40 66,40" fill="#16a34a"/>' +
+            '<rect x="82" y="38" width="8" height="7" rx="1.5" fill="#7c2d12"/>' +
+            '<circle cx="78" cy="28" r="2.2" fill="#fde68a"/>' +
+            '<circle cx="96" cy="24" r="2.2" fill="#ef4444"/>' +
+            '<circle cx="86" cy="18" r="1.8" fill="#fff"/>' +
+          "</g>" +
+          '<g class="car-gift">' +
+            '<rect x="112" y="16" width="16" height="16" rx="2" fill="#dc2626"/>' +
+            '<path d="M120 16v16M112 24h16" stroke="#fde68a" stroke-width="2.2"/>' +
+            '<path d="M120 16c-3.5-5.5-8-3.5-6 0 3.5-5.5 9.5-3.5 6 0" fill="none" stroke="#fde68a" stroke-width="1.6" stroke-linecap="round"/>' +
+          "</g>" +
+        "</g>" +
+        '<g class="car-spark">' +
+          '<circle cx="24" cy="30" r="2.4" fill="#fff"/>' +
+          '<circle cx="178" cy="26" r="2" fill="#fde68a"/>' +
+          '<path d="M186 50l1.8 4.4 4.4 1.8-4.4 1.8-1.8 4.4-1.8-4.4-4.4-1.8 4.4-1.8z" fill="#fff"/>' +
         "</g>" +
       "</svg>",
       "illu-car"
