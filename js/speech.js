@@ -370,6 +370,7 @@
 
   function speak(text, opts) {
     opts = opts || {};
+    if (text && HV.audio && HV.audio.stopCarol) HV.audio.stopCarol();
     if (!opts.chain) {
       cancel();
       chain = Promise.resolve();

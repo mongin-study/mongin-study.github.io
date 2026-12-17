@@ -386,15 +386,11 @@ body[data-child="gin"] .topbar { background: rgba(255, 248, 236, 0.92); }
 .ex-copy small { color: var(--muted); font-weight: 700; }
 .today { margin: 6px 0 16px; }
 .today h2 {
-  position: sticky;
-  top: 80px;
-  z-index: 16;
-  margin: 0 0 10px;
-  padding: 8px 2px;
-  background: rgba(238, 246, 255, 0.96);
-  backdrop-filter: blur(8px);
+  position: static;
+  margin: 0;
+  padding: 0;
+  background: transparent;
 }
-body[data-child="gin"] .today h2 { background: rgba(255, 248, 236, 0.96); }
 .today-card { position: relative; }
 @media (min-width: 721px) {
   .today-card:last-child:nth-child(odd) {
@@ -2546,7 +2542,158 @@ body:has(.shell[data-screen="home"]) {
   .xmas-lights .bulb,
   .kid-mon .avatar-lg,
   .pup-spark > *,
-  .car-spark > * {
+  .car-spark > *,
+  .carol-btn.is-on {
     animation: none;
   }
+}
+
+.carol-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.94);
+  color: #9f1239;
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1;
+  box-shadow: 0 8px 18px rgba(159, 18, 57, 0.08);
+}
+.carol-btn.is-on { animation: carol-pulse 1.6s ease-in-out infinite; }
+.carol-btn.is-muted { color: #5d6b84; }
+@keyframes carol-pulse {
+  0%, 100% { box-shadow: 0 6px 14px rgba(159, 18, 57, 0.08); }
+  50% { box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.45), 0 8px 16px rgba(159, 18, 57, 0.1); }
+}
+
+.today-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  margin: 0 0 6px;
+}
+.today-head h2 {
+  position: static;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  font-size: 18px;
+  line-height: 1.2;
+}
+.today-toggle {
+  flex: none;
+  border: 0;
+  background: #fff;
+  color: var(--accent-deep);
+  font-weight: 800;
+  font-size: 14px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+.today-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 2px;
+  padding: 2px 2px 6px;
+  margin: 0;
+  -webkit-overflow-scrolling: touch;
+}
+.today-card,
+.today-card:last-child:nth-child(odd) {
+  flex: 0 0 220px;
+  width: 220px;
+  max-width: 230px;
+  scroll-snap-align: start;
+  min-height: 124px;
+  height: 136px;
+  padding: 10px 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  grid-column: auto;
+}
+.today-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.today-card .today-icon {
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
+  border-radius: 10px;
+}
+.today-card .today-mult { margin: 0; padding: 1px 7px; font-size: 12px; }
+.today-card .ribbon {
+  position: static;
+  margin-left: auto;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+.today-card .today-title {
+  font-size: 16px;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.today-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.today-foot .fine,
+.today-foot .stars { font-size: 12px; line-height: 1.25; letter-spacing: 0; }
+.today-foot .fine {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.today.is-open .today-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: visible;
+  scroll-snap-type: none;
+}
+.today.is-open .today-card,
+.today.is-open .today-card:last-child:nth-child(odd) {
+  width: auto;
+  max-width: none;
+  flex: none;
+  height: auto;
+  min-height: 132px;
+}
+@media (min-width: 700px) {
+  .today-card,
+  .today-card:last-child:nth-child(odd) { flex-basis: 240px; width: 240px; max-width: 240px; }
+  .today.is-open .today-card,
+  .today.is-open .today-card:last-child:nth-child(odd) { width: auto; max-width: none; }
+}
+@media (min-width: 1000px) {
+  .today.is-open .today-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .today-head h2 { font-size: 16px; }
+  .today-toggle { font-size: 13px; padding: 0 10px; }
+  .today-card,
+  .today-card:last-child:nth-child(odd) { flex-basis: 214px; width: 214px; }
 }

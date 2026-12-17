@@ -1,4 +1,4 @@
-var CACHE = "hoc-vui-v116";
+var CACHE = "hoc-vui-v117";
 var ASSETS = [
   "./",
   "./index.html",

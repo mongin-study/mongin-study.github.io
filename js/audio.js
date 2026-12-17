@@ -112,11 +112,170 @@
     }
   }
 
+  var CAROL_KEY = "hoc-vui-carol-mute";
+  var carol = { master: null, nodes: [], timer: 0, playing: false, finished: false };
+  var carolGen = 0;
+  var carolListen = null;
+  var NOTE = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392, A4: 440, Bb4: 466.16, C5: 523.25 };
+  /* We Wish You a Merry Christmas, one gentle verse, about 13 seconds. */
+  var CAROL = [
+    ["C4", 0.5], ["C4", 0.5], ["D4", 1], ["C4", 1], ["F4", 1], ["E4", 2],
+    ["C4", 0.5], ["C4", 0.5], ["D4", 1], ["C4", 1], ["G4", 1], ["F4", 2],
+    ["C4", 0.5], ["C4", 0.5], ["C5", 1], ["A4", 1], ["F4", 1], ["E4", 1], ["D4", 2],
+    ["Bb4", 0.5], ["Bb4", 0.5], ["A4", 1], ["F4", 1], ["G4", 1], ["C5", 2]
+  ];
+
+  function carolMuted() {
+    try { return localStorage.getItem(CAROL_KEY) === "1"; } catch (e) { return false; }
+  }
+
+  function setCarolMuted(on) {
+    try { localStorage.setItem(CAROL_KEY, on ? "1" : "0"); } catch (e) {}
+  }
+
+  function carolState() {
+    if (carolMuted()) return "muted";
+    return carol.playing ? "playing" : "idle";
+  }
+
+  function emitCarol() {
+    if (carolListen) {
+      try { carolListen(carolState()); } catch (e) {}
+    }
+  }
+
+  function bell(c, master, freq, when, dur, gain) {
+    [
+      { mul: 1, g: gain, d: dur },
+      { mul: 2.01, g: gain * 0.22, d: Math.min(dur * 0.55, 0.42) },
+      { mul: 3.98, g: gain * 0.05, d: Math.min(dur * 0.28, 0.18) },
+      { mul: 0.5, g: gain * 0.16, d: Math.min(dur * 0.7, 0.55) }
+    ].forEach(function (p) {
+      var o = c.createOscillator();
+      var g = c.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(freq * p.mul, when);
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.exponentialRampToValueAtTime(Math.max(p.g, 0.0002), when + 0.018);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + Math.max(p.d, 0.08));
+      o.connect(g);
+      g.connect(master);
+      o.start(when);
+      o.stop(when + Math.max(p.d, 0.08) + 0.04);
+      carol.nodes.push(o);
+    });
+  }
+
+  function stopCarol() {
+    carolGen += 1;
+    if (!carol.playing && !carol.master && !carol.nodes.length && !carol.timer) return;
+    carol.playing = false;
+    if (carol.timer) {
+      clearTimeout(carol.timer);
+      carol.timer = 0;
+    }
+    var master = carol.master;
+    carol.master = null;
+    var ringing = carol.nodes;
+    carol.nodes = [];
+    if (ctx && master) {
+      try {
+        var now = ctx.currentTime;
+        master.gain.cancelScheduledValues(now);
+        master.gain.setValueAtTime(Math.max(master.gain.value, 0.0001), now);
+        master.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
+      } catch (e) {}
+    }
+    setTimeout(function () {
+      ringing.forEach(function (node) { try { node.stop(); } catch (e) {} });
+      if (master) try { master.disconnect(); } catch (e) {}
+    }, 360);
+    emitCarol();
+  }
+
+  function startCarol() {
+    var c = context();
+    if (!c || c.state === "suspended" || carolMuted() || carol.playing) return false;
+    if (carol.timer) {
+      clearTimeout(carol.timer);
+      carol.timer = 0;
+    }
+    carol.nodes.forEach(function (node) { try { node.stop(); } catch (e) {} });
+    carol.nodes = [];
+    var master = c.createGain();
+    var t0 = c.currentTime + 0.06;
+    master.gain.setValueAtTime(0.0001, t0);
+    master.gain.exponentialRampToValueAtTime(0.72, t0 + 0.45);
+    master.connect(c.destination);
+    carol.master = master;
+    var q = 0.48;
+    var at = 0;
+    CAROL.forEach(function (step) {
+      var beats = step[1];
+      var dur = Math.min(1.15, 0.32 + beats * q * 0.8);
+      bell(c, master, NOTE[step[0]], t0 + at, dur, beats >= 2 ? 0.05 : 0.042);
+      at += beats * q;
+    });
+    carol.playing = true;
+    carol.finished = false;
+    carol.timer = setTimeout(function () {
+      carol.playing = false;
+      carol.finished = true;
+      carol.timer = 0;
+      carol.master = null;
+      carol.nodes = [];
+      emitCarol();
+    }, Math.round((at + 1.3) * 1000));
+    emitCarol();
+    return true;
+  }
+
+  function playCarol(force) {
+    if (carolMuted()) {
+      emitCarol();
+      return false;
+    }
+    if (carol.playing) return true;
+    if (carol.finished && !force) return false;
+    var c = context();
+    if (!c) return false;
+    var gen = carolGen;
+    if (c.state === "suspended") {
+      c.resume().then(function () {
+        if (gen !== carolGen || carolMuted() || carol.playing) return;
+        if (!force && carol.finished) return;
+        startCarol();
+      }).catch(function () {});
+      return false;
+    }
+    return startCarol();
+  }
+
+  function toggleCarol() {
+    if (!carolMuted() && carol.playing) {
+      setCarolMuted(true);
+      stopCarol();
+      return;
+    }
+    setCarolMuted(false);
+    carol.finished = false;
+    playCarol(true);
+  }
+
   HV.audio = {
     unlock: function () {
       try { context(); } catch (e) {}
     },
     cut: cut,
+    playCarol: playCarol,
+    stopCarol: stopCarol,
+    armCarol: function () { carol.finished = false; },
+    toggleCarol: toggleCarol,
+    carolState: carolState,
+    watchCarol: function (fn) {
+      carolListen = fn;
+      emitCarol();
+    },
     tap: function () {
       return play([{ f: 880, t: 0, d: 0.045, g: 0.028, type: "sine" }]);
     },

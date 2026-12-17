@@ -320,8 +320,35 @@
     pill.appendChild(document.createTextNode("Mùa Giáng sinh vui vẻ"));
     root.appendChild(xmasSnow());
     root.appendChild(xmasLights());
+    var music = el("button", { class: "carol-btn", type: "button" });
+    function paintCarol(st) {
+      music.classList.toggle("is-on", st === "playing");
+      music.classList.toggle("is-muted", st === "muted");
+      if (st === "muted") {
+        music.textContent = "🔇 Tắt nhạc";
+        music.setAttribute("aria-label", "Bật nhạc Noel");
+        music.setAttribute("aria-pressed", "false");
+      } else if (st === "playing") {
+        music.textContent = "🔊 Đang phát";
+        music.setAttribute("aria-label", "Tắt nhạc Noel");
+        music.setAttribute("aria-pressed", "true");
+      } else {
+        music.textContent = "🎵 Nhạc Noel";
+        music.setAttribute("aria-label", "Phát nhạc Noel");
+        music.setAttribute("aria-pressed", "false");
+      }
+    }
+    if (HV.audio && HV.audio.watchCarol) HV.audio.watchCarol(paintCarol);
+    else paintCarol("idle");
+    music.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (!HV.audio) return;
+      HV.audio.unlock();
+      HV.audio.toggleCarol();
+    });
     root.appendChild(el("div", { class: "home-hero" }, [
       pill,
+      music,
       el("p", { class: "kicker", text: "Học cùng Mon và Gin" }),
       el("h1", { text: "Học vui" }),
       el("p", { class: "lede", text: "Chạm vào bạn nào học hôm nay." })
@@ -766,20 +793,42 @@
     return root;
   }
 
+  var todayExpanded = false;
+
   function todayBlock(child, subject) {
-    var wrap = el("section", { class: "today" });
-    wrap.appendChild(el("h2", { text: subject ? "Bài mới · " + subjectMeta(subject).title : "Bài mới hôm nay" }));
+    var title = subject ? "Bài mới · " + subjectMeta(subject).title : "Bài mới hôm nay";
+    var wrap = el("section", { class: "today" + (todayExpanded ? " is-open" : "") });
     if (state.daily.pending) {
+      wrap.appendChild(el("h2", { text: title }));
       wrap.appendChild(el("p", { class: "muted", text: "Đang mở bài mới..." }));
       return wrap;
     }
     if (state.daily.error) {
+      wrap.appendChild(el("h2", { text: title }));
       wrap.appendChild(el("p", { class: "muted", text: "Chưa tải được bài mới. Các bài sẵn có vẫn chơi được." }));
       return wrap;
     }
     var list = state.daily.exercises.filter(function (ex) {
       return ex.child === child && (!subject || subjectOf(ex) === subject);
     });
+    var head = el("div", { class: "today-head" });
+    head.appendChild(el("h2", { text: list.length ? title + " · " + list.length + " bài" : title }));
+    if (list.length > 1) {
+      var toggle = el("button", {
+        class: "today-toggle",
+        "aria-expanded": todayExpanded ? "true" : "false",
+        text: todayExpanded ? "Thu gọn" : "Xem tất cả"
+      });
+      toggle.addEventListener("click", function (e) {
+        e.stopPropagation();
+        todayExpanded = !wrap.classList.contains("is-open");
+        wrap.classList.toggle("is-open", todayExpanded);
+        toggle.textContent = todayExpanded ? "Thu gọn" : "Xem tất cả";
+        toggle.setAttribute("aria-expanded", todayExpanded ? "true" : "false");
+      });
+      head.appendChild(toggle);
+    }
+    wrap.appendChild(head);
     if (!list.length) {
       wrap.appendChild(el("p", { class: "muted", text: "Hôm nay chưa có bài mới." }));
       return wrap;
@@ -789,14 +838,22 @@
       var best = S.todayBest(child, ex.id);
       var offer = child === "mon" ? S.cardOffer(child, ex) : null;
       var played = freshDone(child, ex.id, { daily: true });
-      row.appendChild(el("button", { class: "today-card" + (offer && offer.tier >= 2 ? " is-rich" : "") + freshClass(played), "data-go": "#/play/" + encodeURIComponent(ex.id), "data-state": played ? "played" : "new" }, [
-        el("span", { class: "ribbon", text: best == null ? "Mới" : "Đã chơi" }),
-        el("span", { class: "today-icon", text: ex.icon || "✨" }),
-        el("span", { class: "today-subject", text: subjectMeta(subjectOf(ex)).short }),
+      row.appendChild(el("button", {
+        class: "today-card" + (offer && offer.tier >= 2 ? " is-rich" : "") + freshClass(played),
+        "data-go": "#/play/" + encodeURIComponent(ex.id),
+        "data-state": played ? "played" : "new"
+      }, [
+        el("span", { class: "today-top" }, [
+          el("span", { class: "today-icon", text: ex.icon || "✨" }),
+          el("span", { class: "today-subject", text: subjectMeta(subjectOf(ex)).short }),
+          offer && offer.tier >= 2 ? el("span", { class: "pay-badge today-mult", text: "×" + offer.tier }) : null,
+          el("span", { class: "ribbon", text: best == null ? "Mới" : "Đã chơi" })
+        ]),
         el("span", { class: "today-title", text: ex.title }),
-        offer && offer.badge ? el("span", { class: "pay-badge", text: offer.badge }) : null,
-        offer ? el("span", { class: "fine", text: offer.value }) : null,
-        el("span", { class: "stars", text: best == null ? "Chưa có sao" : U.starText(best) })
+        el("span", { class: "today-foot" }, [
+          offer ? el("span", { class: "fine", text: offer.value }) : null,
+          el("span", { class: "stars", text: best == null ? "Chưa có sao" : U.starText(best) })
+        ])
       ]));
     });
     wrap.appendChild(row);
@@ -1640,6 +1697,10 @@
     var child = route.child || (state.session && state.session.entry && state.session.entry.child) || "";
     applyChrome(child);
     document.title = route.name === "home" ? "Học vui" : "Học vui · " + (child ? HV.kids[child].name : "Bố mẹ");
+    if (route.name !== "home" && HV.audio && HV.audio.stopCarol) {
+      if (HV.audio.armCarol) HV.audio.armCarol();
+      HV.audio.stopCarol();
+    }
     var root = document.getElementById("app");
     clear(root);
     var shell = el("main", { class: "shell", "data-screen": route.name });
@@ -1675,6 +1736,7 @@
     if (state.modal) root.appendChild(viewModal());
     if (state.toast) root.appendChild(el("div", { class: "toast", role: "status", text: state.toast }));
     if (route.name === "play" && state.session && state.session.phase === "quiz") mountCurrentQuestion();
+    if (route.name === "home" && HV.audio && HV.audio.playCarol) HV.audio.playCarol();
   }
 
   function onRoute() {
@@ -1729,9 +1791,12 @@
     HV.audio.unlock();
     var btn = e.target.closest("button");
     if (btn && !btn.closest(".stage") && !btn.classList.contains("choice")) {
+      if (btn.classList.contains("kid-mon") || btn.classList.contains("kid-gin")) {
+        if (HV.audio.stopCarol) HV.audio.stopCarol();
+      }
       if (btn.classList.contains("kid-mon")) HV.audio.bark();
       else if (btn.classList.contains("kid-gin")) HV.audio.vroom();
-      else if (!btn.classList.contains("speak-btn")) HV.audio.tap();
+      else if (!btn.classList.contains("speak-btn") && !btn.classList.contains("carol-btn") && !btn.classList.contains("today-toggle")) HV.audio.tap();
     }
     var goEl = e.target.closest("[data-go]");
     if (goEl) {
@@ -1931,6 +1996,7 @@
     document.addEventListener("pointerdown", function () {
       HV.audio.unlock();
       if (HV.speech.unlock) HV.speech.unlock();
+      if (state.route && state.route.name === "home" && HV.audio.playCarol) HV.audio.playCarol();
     }, { passive: true });
     window.addEventListener("hashchange", onRoute);
     var app = document.getElementById("app");
