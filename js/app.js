@@ -99,6 +99,8 @@
     if (parts[0] === "bau-troi" && knownChild(parts[1])) return { name: "bau-troi", child: parts[1] };
     if (parts[0] === "noi-hinh" && knownChild(parts[1])) return { name: "noi-hinh", child: parts[1] };
     if (parts[0] === "ban-bong" && knownChild(parts[1])) return { name: "ban-bong", child: parts[1] };
+    if (parts[0] === "tach-so" && knownChild(parts[1])) return { name: "tach-so", child: parts[1] };
+    if (parts[0] === "cho-pom" && knownChild(parts[1])) return { name: "cho-pom", child: parts[1] };
     if (parts[0] === "play" && parts[1]) return { name: "play", id: decodeURIComponent(parts[1]) };
     if (parts[0] === "board" && knownChild(parts[1])) return { name: "board", child: parts[1] };
     if (parts[0] === "parents") return { name: "parents" };
@@ -351,6 +353,8 @@
     if (subject === "english" && child === "gin" && HV.weather) ids.push("bau-troi");
     if (subject === "math" && child === "mon" && HV.noiHinh) ids.push("noi-hinh");
     if (subject === "english" && child === "gin" && HV.balloons) ids.push("ban-bong");
+    if (subject === "math" && child === "mon" && HV.tachSo) ids.push("tach-so");
+    if (subject === "english" && child === "gin" && HV.choPom) ids.push("cho-pom");
     return ids;
   }
 
@@ -373,6 +377,8 @@
     if (subject === "english" && category === "listen" && child === "gin" && HV.weather) ids.push("bau-troi");
     if (subject === "math" && category === "arithmetic" && child === "mon" && HV.noiHinh) ids.push("noi-hinh");
     if (subject === "english" && category === "listen" && child === "gin" && HV.balloons) ids.push("ban-bong");
+    if (subject === "math" && category === "logic" && child === "mon" && HV.tachSo) ids.push("tach-so");
+    if (subject === "english" && category === "listen" && child === "gin" && HV.choPom) ids.push("cho-pom");
     return ids;
   }
 
@@ -439,16 +445,19 @@
     var grid = el("div", { class: "lvl-rail" });
     HV.levelBands.forEach(function (b) {
       var list = bandList(child, b.id, "all");
+      var extra = b.id === "high" && HV.tachSo ? 1 : 0;
       var played = list.filter(function (ex) { return freshDone(child, ex.id); }).length;
+      if (extra && freshDone(child, "tach-so")) played += 1;
+      var total = list.length + extra;
       var go = b.id === "timo" ? "#/c/mon/math/timo" : "#/c/mon/cap/" + b.id;
       grid.appendChild(el("button", {
-        class: "lvl-card lvl-" + b.id + (b.id === "timo" ? " is-hero" : "") + freshClass(list.length > 0 && played === list.length),
+        class: "lvl-card lvl-" + b.id + (b.id === "timo" ? " is-hero" : "") + freshClass(total > 0 && played === total),
         "data-go": go
       }, [
         el("span", { class: "lvl-mark", text: b.mark }),
         el("span", { class: "lvl-name", text: b.title }),
         el("span", { class: "lvl-blurb", text: b.blurb }),
-        el("span", { class: "lvl-progress", text: played + "/" + list.length + " bài" })
+        el("span", { class: "lvl-progress", text: played + "/" + total + " bài" })
       ]));
     });
     rail.appendChild(grid);
@@ -504,6 +513,14 @@
     if (HV.balloons) {
       var balloonCard = HV.balloons.card(child);
       if (balloonCard) root.appendChild(balloonCard);
+    }
+    if (HV.tachSo) {
+      var tachCard = HV.tachSo.card(child);
+      if (tachCard) root.appendChild(tachCard);
+    }
+    if (HV.choPom) {
+      var pomCard = HV.choPom.card(child);
+      if (pomCard) root.appendChild(pomCard);
     }
     var grid = el("div", { class: "subject-grid" });
     (HV.subjects || []).forEach(function (sub) {
@@ -687,13 +704,15 @@
     });
   }
 
-  function bandHead(bandId, exercises, child) {
+  function bandHead(bandId, exercises, child, extra) {
     var meta = bandMeta(bandId);
     if (!meta) return el("div");
+    extra = extra || 0;
     var played = exercises.filter(function (ex) { return freshDone(child, ex.id); }).length;
+    if (extra && freshDone(child, "tach-so")) played += 1;
     return el("div", { class: "band-head band-" + bandId }, [
       el("p", { class: "band-title", text: meta.mark + " " + meta.title }),
-      el("p", { class: "band-note", text: played + "/" + exercises.length + " bài · " + meta.blurb }),
+      el("p", { class: "band-note", text: played + "/" + (exercises.length + extra) + " bài · " + meta.blurb }),
       el("button", { class: "text-link band-more", "data-go": "#/c/" + child + "/cap/" + bandId, text: "Xem cả cấp" })
     ]);
   }
@@ -742,10 +761,12 @@
       return root;
     }
     var all = bandList(child, bandId, subject);
+    var bandHasCastle = child === "mon" && bandId === "high" && HV.tachSo && (subject === "all" || subject === "math");
     var played = all.filter(function (ex) { return freshDone(child, ex.id); }).length;
+    if (bandHasCastle && freshDone(child, "tach-so")) played += 1;
     root.appendChild(topbar({
       title: meta.title,
-      sub: played + "/" + all.length + " bài",
+      sub: played + "/" + (all.length + (bandHasCastle ? 1 : 0)) + " bài",
       back: back,
       child: child
     }));
@@ -767,14 +788,16 @@
     var any = false;
     subjects.forEach(function (sid) {
       var mine = all.filter(function (ex) { return subjectOf(ex) === sid; });
-      if (!mine.length) return;
+      var castle = sid === "math" && bandHasCastle ? HV.tachSo.lesson(child) : null;
+      if (!mine.length && !castle) return;
       any = true;
       var sub = subjectMeta(sid);
       root.appendChild(el("div", { class: "band-head band-" + bandId }, [
         el("p", { class: "band-title", text: (sub.icon || "") + " " + sub.title }),
-        el("p", { class: "band-note", text: mine.length + " bài" })
+        el("p", { class: "band-note", text: (mine.length + (castle ? 1 : 0)) + " bài" })
       ]));
       var list = el("div", { class: "ex-list" });
+      if (castle) list.appendChild(castle);
       appendExerciseCards(list, child, mine);
       root.appendChild(list);
     });
@@ -833,11 +856,17 @@
       var balloonLesson = HV.balloons.lesson(child);
       if (balloonLesson) list.appendChild(balloonLesson);
     }
+    if (subject === "english" && category === "listen" && HV.choPom) {
+      var pomLesson = HV.choPom.lesson(child);
+      if (pomLesson) list.appendChild(pomLesson);
+    }
     if (child === "mon" && HV.bandOf) {
       ["timo", "high", "mid", "basic"].forEach(function (bandId) {
         var mine = here.filter(function (ex) { return HV.bandOf(ex) === bandId; });
-        if (!mine.length) return;
-        list.appendChild(bandHead(bandId, mine, child));
+        var castle = subject === "math" && category === "logic" && bandId === "high" && HV.tachSo ? HV.tachSo.lesson(child) : null;
+        if (!mine.length && !castle) return;
+        list.appendChild(bandHead(bandId, mine, child, castle ? 1 : 0));
+        if (castle) list.appendChild(castle);
         appendExerciseCards(list, child, mine);
       });
     } else {
@@ -1531,6 +1560,8 @@
     else if (route.name === "bau-troi" && HV.weather) shell.appendChild(HV.weather.view(route.child));
     else if (route.name === "noi-hinh" && HV.noiHinh) shell.appendChild(HV.noiHinh.view(route.child));
     else if (route.name === "ban-bong" && HV.balloons) shell.appendChild(HV.balloons.view(route.child));
+    else if (route.name === "tach-so" && HV.tachSo) shell.appendChild(HV.tachSo.view(route.child));
+    else if (route.name === "cho-pom" && HV.choPom) shell.appendChild(HV.choPom.view(route.child));
     else if (route.name === "parents") shell.appendChild(viewParents());
     else shell.appendChild(viewHome());
     root.appendChild(shell);

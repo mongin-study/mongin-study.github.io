@@ -273,6 +273,24 @@
     { id: "meo-ky", name: "Mèo kỳ lân", emoji: "🦄", cost: 28, tier: "rare", who: "both", group: "Mèo", src: "assets/stickers/meo-ky.svg" },
     { id: "meo-sao", name: "Mèo ôm sao", emoji: "⭐", cost: 40, tier: "legend", who: "both", group: "Mèo", src: "assets/stickers/meo-sao.svg" },
     { id: "meo-vuong", name: "Mèo nữ hoàng", emoji: "👑", cost: 52, tier: "legend", who: "both", group: "Mèo", src: "assets/stickers/meo-vuong.svg" },
+    { id: "noel-ong-gia", name: "Ông già Noel", emoji: "🎅", cost: 6, tier: "easy", who: "both", group: "Giáng sinh", src: "assets/stickers/noel-ong-gia.svg" },
+    { id: "noel-tuan-loc", name: "Tuần lộc mũi đỏ", emoji: "🦌", cost: 6, tier: "easy", who: "both", group: "Giáng sinh", src: "assets/stickers/noel-tuan-loc.svg" },
+    { id: "noel-nguoi-tuyet", name: "Người tuyết", emoji: "⛄", cost: 8, tier: "easy", who: "both", group: "Giáng sinh", src: "assets/stickers/noel-nguoi-tuyet.svg" },
+    { id: "noel-cay-thong", name: "Cây thông Noel", emoji: "🎄", cost: 8, tier: "easy", who: "both", group: "Giáng sinh", src: "assets/stickers/noel-cay-thong.svg" },
+    { id: "noel-hop-qua", name: "Hộp quà Noel", emoji: "🎁", cost: 12, tier: "mid", who: "both", group: "Giáng sinh", src: "assets/stickers/noel-hop-qua.svg" },
+    { id: "noel-banh-gung", name: "Bánh gừng", emoji: "🍪", cost: 12, tier: "mid", who: "both", group: "Giáng sinh", src: "assets/stickers/noel-banh-gung.svg" },
+    { id: "noel-chuong", name: "Chuông Giáng sinh", emoji: "🔔", cost: 14, tier: "mid", who: "both", group: "Giáng sinh", src: "assets/stickers/noel-chuong.svg" },
+    { id: "noel-keo-gay", name: "Kẹo gậy", emoji: "🍬", cost: 14, tier: "mid", who: "both", group: "Giáng sinh", src: "assets/stickers/noel-keo-gay.svg" },
+    { id: "noel-pom", name: "Pom đội mũ Noel", emoji: "🐶", cost: 16, tier: "mid", who: "both", group: "Giáng sinh", src: "assets/stickers/noel-pom.svg" },
+    { id: "noel-xe-truot", name: "Xe trượt tuyết", emoji: "🛷", cost: 16, tier: "mid", who: "both", group: "Giáng sinh", src: "assets/stickers/noel-xe-truot.svg" },
+    { id: "noel-vong-que", name: "Vòng nguyệt quế", emoji: "🎀", cost: 24, tier: "rare", who: "both", group: "Giáng sinh", src: "assets/stickers/noel-vong-que.svg" },
+    { id: "noel-tat", name: "Tất Giáng sinh", emoji: "🧦", cost: 26, tier: "rare", who: "both", group: "Giáng sinh", src: "assets/stickers/noel-tat.svg" },
+    { id: "noel-canh-cut", name: "Chim cánh cụt quàng khăn", emoji: "🐧", cost: 28, tier: "rare", who: "both", group: "Giáng sinh", src: "assets/stickers/noel-canh-cut.svg" },
+    { id: "noel-cacao", name: "Cốc cacao nóng", emoji: "☕", cost: 32, tier: "rare", who: "both", group: "Giáng sinh", src: "assets/stickers/noel-cacao.svg" },
+    { id: "noel-sao", name: "Ngôi sao Giáng sinh", emoji: "⭐", cost: 40, tier: "legend", who: "both", group: "Giáng sinh", src: "assets/stickers/noel-sao.svg" },
+    { id: "noel-gau", name: "Gấu Bắc Cực đội mũ len", emoji: "🐻", cost: 48, tier: "legend", who: "both", group: "Giáng sinh", src: "assets/stickers/noel-gau.svg" },
+    { id: "noel-thien-than", name: "Thiên thần nhỏ", emoji: "👼", cost: 52, tier: "legend", who: "both", group: "Giáng sinh", src: "assets/stickers/noel-thien-than.svg" },
+    { id: "noel-tuyet", name: "Bông tuyết lấp lánh", emoji: "❄️", cost: 60, tier: "legend", who: "both", group: "Giáng sinh", src: "assets/stickers/noel-tuyet.svg" },
   ];
 
   function empty() {
@@ -391,8 +409,8 @@
     var mine = visible(child);
     var owned = mine.filter(function (s) { return ownedIds.indexOf(s.id) >= 0; }).length;
     var blurb = child === "mon"
-      ? "Mới: mèo đáng yêu · đã có " + owned + "/" + mine.length
-      : "Mới: mèo đáng yêu · đã có " + owned + " sticker";
+      ? "Mới: Giáng sinh / Noel · đã có " + owned + "/" + mine.length
+      : "Mới: Giáng sinh / Noel · đã có " + owned + " sticker";
     var played = ownedIds.length > 0;
     return el("button", {
       class: "week-card sticker-card" + (played ? " is-played" : " is-new"),
@@ -420,9 +438,9 @@
     var elsaAll = mine.filter(function (s) { return s.group === "Elsa"; });
     var elsaOwned = elsaAll.filter(function (s) { return data.owned.indexOf(s.id) >= 0; }).length;
     root.appendChild(el("p", { class: "lede", text: child === "mon"
-      ? "Elsa đã có " + elsaOwned + "/" + elsaAll.length + ". Mới có mèo đáng yêu, Olaf, Bạch Tuyết, hoa, tiên, nàng tiên cá và ảnh nhà mình."
-      : "Mới: mèo đáng yêu, Olaf, Bạch Tuyết, hoa, tiên, nàng tiên cá và ảnh Mon, Gin. Dùng sao tuần này để đổi." }));
-    ["Mèo", "Olaf", "Bạch Tuyết", "Hoa", "Tiên", "Nàng tiên cá", "Ảnh Mon", "Ảnh Gin", "Rapunzel", "Kỳ lân", "Elsa", "Disney", "Anh hùng", "Xe cộ", "Khủng long", "Phiêu lưu", "Thú vui", "Pom"].forEach(function (group) {
+      ? "Elsa đã có " + elsaOwned + "/" + elsaAll.length + ". Mới có Giáng sinh / Noel, mèo đáng yêu, Olaf, Bạch Tuyết, hoa, tiên, nàng tiên cá và ảnh nhà mình."
+      : "Mới: Giáng sinh / Noel, mèo đáng yêu, Olaf, Bạch Tuyết, hoa, tiên, nàng tiên cá và ảnh Mon, Gin. Dùng sao tuần này để đổi." }));
+    ["Giáng sinh", "Mèo", "Olaf", "Bạch Tuyết", "Hoa", "Tiên", "Nàng tiên cá", "Ảnh Mon", "Ảnh Gin", "Rapunzel", "Kỳ lân", "Elsa", "Disney", "Anh hùng", "Xe cộ", "Khủng long", "Phiêu lưu", "Thú vui", "Pom"].forEach(function (group) {
       var items = mine.filter(function (s) { return s.group === group; }).slice().sort(function (a, b) {
         return a.cost - b.cost;
       });

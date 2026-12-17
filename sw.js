@@ -1,4 +1,4 @@
-var CACHE = "hoc-vui-v114";
+var CACHE = "hoc-vui-v115";
 var ASSETS = [
   "./",
   "./index.html",
@@ -28,6 +28,8 @@ var ASSETS = [
   "./js/weather.js",
   "./js/noi-hinh.js",
   "./js/ban-bong.js",
+  "./js/tach-so.js",
+  "./js/cho-pom.js",
   "./js/timo-art.js",
   "./js/timo.js",
   "./js/app.js",
@@ -310,6 +312,24 @@ var ASSETS = [
   "./assets/stickers/meo-ky.svg",
   "./assets/stickers/meo-sao.svg",
   "./assets/stickers/meo-vuong.svg",
+  "./assets/stickers/noel-ong-gia.svg",
+  "./assets/stickers/noel-tuan-loc.svg",
+  "./assets/stickers/noel-nguoi-tuyet.svg",
+  "./assets/stickers/noel-cay-thong.svg",
+  "./assets/stickers/noel-hop-qua.svg",
+  "./assets/stickers/noel-banh-gung.svg",
+  "./assets/stickers/noel-chuong.svg",
+  "./assets/stickers/noel-keo-gay.svg",
+  "./assets/stickers/noel-pom.svg",
+  "./assets/stickers/noel-xe-truot.svg",
+  "./assets/stickers/noel-vong-que.svg",
+  "./assets/stickers/noel-tat.svg",
+  "./assets/stickers/noel-canh-cut.svg",
+  "./assets/stickers/noel-cacao.svg",
+  "./assets/stickers/noel-sao.svg",
+  "./assets/stickers/noel-gau.svg",
+  "./assets/stickers/noel-thien-than.svg",
+  "./assets/stickers/noel-tuyet.svg",
 ];
 
 self.addEventListener("install", function (event) {
