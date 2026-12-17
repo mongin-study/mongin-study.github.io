@@ -18,7 +18,7 @@ const context = {
 };
 context.globalThis = context;
 vm.createContext(context);
-for (const f of ["util.js", "generators.js", "catalog.js", "timo.js"]) {
+for (const f of ["util.js", "generators.js", "catalog.js", "timo.js", "khampha.js"]) {
   vm.runInContext(fs.readFileSync(new URL("../js/" + f, import.meta.url), "utf8"), context, { filename: f });
 }
 const HV = context.HV;

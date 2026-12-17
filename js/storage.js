@@ -62,15 +62,20 @@
     }
   }
 
+  function keepSubject(id) {
+    return id === "english" || id === "vietnamese" || id === "khampha" ? id : "math";
+  }
+
   function subjectId(item) {
-    return item && (item.subject === "english" || item.subject === "vietnamese") ? item.subject : "math";
+    return keepSubject(item && item.subject);
   }
 
   function emptySubjectBucket() {
     return {
       math: { stars: 0, correct: 0, answered: 0, exercisesDone: 0 },
       english: { stars: 0, correct: 0, answered: 0, exercisesDone: 0 },
-      vietnamese: { stars: 0, correct: 0, answered: 0, exercisesDone: 0 }
+      vietnamese: { stars: 0, correct: 0, answered: 0, exercisesDone: 0 },
+      khampha: { stars: 0, correct: 0, answered: 0, exercisesDone: 0 }
     };
   }
 
@@ -110,7 +115,7 @@
       correct += stats.correct;
       answered += stats.answered;
       exercisesDone += stats.exercisesDone;
-      ["math", "english", "vietnamese"].forEach(function (id) {
+      ["math", "english", "vietnamese", "khampha"].forEach(function (id) {
         bySubject[id].stars += stats.bySubject[id].stars;
         bySubject[id].correct += stats.bySubject[id].correct;
         bySubject[id].answered += stats.bySubject[id].answered;
@@ -265,7 +270,7 @@
   }
 
   function subjectOfEntry(entry) {
-    return entry && (entry.subject === "english" || entry.subject === "vietnamese") ? entry.subject : "math";
+    return keepSubject(entry && entry.subject);
   }
 
   function monTier(entry) {
@@ -420,7 +425,7 @@
       id: String(round.id || ""),
       title: String(round.title || ""),
       category: String(round.category || ""),
-      subject: round.subject === "english" || round.subject === "vietnamese" ? round.subject : "math",
+      subject: keepSubject(round.subject),
       level: Math.max(0, Math.min(4, Number(round.level) || 0)),
       correct: Number(round.correct) || 0,
       total: Number(round.total) || 0,
@@ -593,7 +598,7 @@
       id: String(item.id || ""),
       title: String(item.title || ""),
       category: String(item.category || ""),
-      subject: item.subject === "english" || item.subject === "vietnamese" ? item.subject : "math",
+      subject: keepSubject(item.subject),
       level: Math.max(0, Math.min(4, Number(item.level) || 0)),
       correct: Math.max(0, Number(item.correct) || 0),
       total: Math.max(0, Number(item.total) || 0),

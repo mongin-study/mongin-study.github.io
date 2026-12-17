@@ -136,8 +136,23 @@
       short: "Việt",
       icon: "📖",
       blurb: { mon: "Chữ, vần và đánh vần", gin: "Nhận mặt chữ cái" }
+    },
+    {
+      id: "khampha",
+      title: "Cờ vua & Khám phá",
+      short: "Khám phá",
+      icon: "♟️",
+      compact: true,
+      kids: ["mon"],
+      blurb: { mon: "Cờ vua, an toàn và thế giới", gin: "" }
     }
   ];
 
-  HV.subjectCategories = { math: HV.categories };
+  HV.subjectCategories = {
+    math: HV.categories,
+    khampha: [
+      { id: "chess", title: "Cờ vua", icon: "♟️", kids: ["mon"], blurb: { mon: "Bàn cờ, quân cờ và cách đi", gin: "" } },
+      { id: "world", title: "Khám phá", icon: "🌏", kids: ["mon"], blurb: { mon: "Đời sống, Việt Nam và thế giới", gin: "" } }
+    ]
+  };
 })(globalThis.HV = globalThis.HV || {});

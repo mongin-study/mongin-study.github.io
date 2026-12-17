@@ -56,7 +56,7 @@ function plainItem(item) {
     id: String(item.id || ""),
     title: String(item.title || ""),
     category: String(item.category || ""),
-    subject: item.subject === "english" || item.subject === "vietnamese" ? item.subject : "math",
+    subject: item.subject === "english" || item.subject === "vietnamese" || item.subject === "khampha" ? item.subject : "math",
     level: Math.max(0, Math.min(4, Number(item.level) || 0)),
     correct: Number(item.correct) || 0,
     total: Number(item.total) || 0,

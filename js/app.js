@@ -34,7 +34,7 @@
   }
 
   function knownSubject(id) {
-    return id === "math" || id === "english" || id === "vietnamese";
+    return id === "math" || id === "english" || id === "vietnamese" || id === "khampha";
   }
 
   function knownBand(id) {
@@ -394,9 +394,10 @@
     return (HV.subjects || []).filter(function (s) { return s.id === id; })[0] || { id: id, title: id, short: id, icon: "📘", blurb: { mon: "", gin: "" } };
   }
 
-  function subjectPills(by) {
+  function subjectPills(by, child) {
     var row = el("div", { class: "sub-pills" });
     (HV.subjects || []).forEach(function (sub) {
+      if (sub.kids && child && sub.kids.indexOf(child) < 0) return;
       var stars = by && by[sub.id] ? by[sub.id].stars : 0;
       row.appendChild(el("span", { class: "sub-pill", text: sub.icon + " " + sub.short + " " + stars }));
     });
@@ -655,9 +656,12 @@
     root.appendChild(todayBlock(child));
     var rail = levelRail(child);
     if (rail) root.appendChild(rail);
+    appendDiscover(root, child);
     appendPlayGroups(root, child);
     var grid = el("div", { class: "subject-grid" });
     (HV.subjects || []).forEach(function (sub) {
+      if (sub.compact) return;
+      if (sub.kids && sub.kids.indexOf(child) < 0) return;
       var mine = HV.catalog.filter(function (ex) { return ex.child === child && subjectOf(ex) === sub.id; });
       var stars = stats.bySubject && stats.bySubject[sub.id] ? stats.bySubject[sub.id].stars : 0;
       var rich = child === "mon" && mine.some(function (ex) { return S.monTier(ex) >= 2; });
@@ -675,8 +679,30 @@
     return root;
   }
 
+  function appendDiscover(root, child) {
+    var sub = (HV.subjects || []).filter(function (s) {
+      return s.compact && (!s.kids || s.kids.indexOf(child) >= 0);
+    })[0];
+    if (!sub) return;
+    var mine = HV.catalog.filter(function (ex) { return ex.child === child && subjectOf(ex) === sub.id; });
+    if (!mine.length) return;
+    var played = freshAll(child, mine.map(function (ex) { return ex.id; }));
+    root.appendChild(el("button", {
+      class: "discover-card" + freshClass(played),
+      "data-go": "#/c/" + child + "/" + sub.id,
+      "data-state": played ? "played" : "new"
+    }, [
+      el("span", { class: "cat-icon", text: sub.icon }),
+      el("span", { class: "discover-copy" }, [
+        el("strong", { text: sub.title }),
+        el("small", { text: (sub.blurb[child] || "") + " · " + mine.length + " bài" })
+      ])
+    ]));
+  }
+
   function practiceHome(entry) {
     if (!entry) return "#/";
+    if (entry.track === "khampha") return "#/c/mon/khampha";
     if (entry.track === "timo" || entry.category === "timo") return "#/c/mon/math/timo";
     if (entry.child === "mon" && subjectOf(entry) === "english" && entry.level) {
       return "#/c/mon/english/lv/" + entry.level;
@@ -752,7 +778,49 @@
     return root;
   }
 
+  function viewKhamPha(child) {
+    var root = el("section", { class: "category timo-hub" });
+    if (child !== "mon") {
+      root.appendChild(topbar({ title: "Cờ vua & Khám phá", back: "#/c/" + child, child: child }));
+      root.appendChild(el("p", { class: "lede", text: "Phần này là của Mon." }));
+      return root;
+    }
+    var lessons = HV.catalog.filter(function (ex) { return ex.child === "mon" && ex.track === "khampha"; });
+    var played = lessons.filter(function (ex) { return freshDone(child, ex.id); }).length;
+    root.appendChild(topbar({
+      title: "Cờ vua & Khám phá",
+      sub: played + "/" + lessons.length + " bài",
+      back: "#/c/mon",
+      child: child
+    }));
+    var pills = levelPills(child, "khampha", "all");
+    if (pills) root.appendChild(pills);
+    root.appendChild(el("p", { class: "lede", text: "Làm quen bàn cờ, rồi cách đi quân. Sau đó là đời sống và thế giới. Bài nâng cao được nhân 2 sao." }));
+    [
+      { title: "Cờ vua", ids: ["mon-chess-board", "mon-chess-moves"] },
+      { title: "Khám phá", ids: ["mon-life-safe", "mon-world-look"] }
+    ].forEach(function (group) {
+      var mine = group.ids.map(function (id) {
+        return lessons.filter(function (ex) { return ex.id === id; })[0];
+      }).filter(Boolean);
+      if (!mine.length) return;
+      root.appendChild(el("div", { class: "band-head band-mid" }, [
+        el("p", { class: "band-title", text: group.title }),
+        el("p", { class: "band-note", text: mine.length + " bài" })
+      ]));
+      var list = el("div", { class: "ex-list" });
+      var stats = S.allTime(child);
+      mine.forEach(function (ex) {
+        var best = stats.byExercise[ex.id] ? stats.byExercise[ex.id].bestStars : 0;
+        list.appendChild(exerciseCard(child, ex, best));
+      });
+      root.appendChild(list);
+    });
+    return root;
+  }
+
   function viewSubject(child, subject) {
+    if (subject === "khampha") return viewKhamPha(child);
     if (subject === "english" && child === "mon") return viewMonEnglish(child);
     var meta = subjectMeta(subject);
     var root = el("section", { class: "menu" });
@@ -948,7 +1016,7 @@
     }
     if (pills) root.appendChild(pills);
     root.appendChild(el("p", { class: "lede", text: meta.blurb }));
-    var subjects = subject && subject !== "all" ? [subject] : ["math", "vietnamese", "english"];
+    var subjects = subject && subject !== "all" ? [subject] : ["math", "vietnamese", "english", "khampha"];
     var any = false;
     subjects.forEach(function (sid) {
       var mine = all.filter(function (ex) { return subjectOf(ex) === sid; });
@@ -1217,9 +1285,14 @@
     root.appendChild(topbar({
       title: session.entry.title,
       sub: "Câu " + (session.index + 1) + " / " + session.questions.length,
-      back: practiceHome(session.entry) === "#/c/" + child + "/" + subjectOf(session.entry)
-        ? "#/c/" + child + "/" + subjectOf(session.entry) + "/" + session.entry.category
-        : practiceHome(session.entry),
+      back: (function () {
+        var home = practiceHome(session.entry);
+        var subjectHome = "#/c/" + child + "/" + subjectOf(session.entry);
+        if (home === subjectHome && session.entry.category && session.entry.track !== "khampha") {
+          return subjectHome + "/" + session.entry.category;
+        }
+        return home;
+      })(),
       child: child
     }));
     var progress = el("div", { class: "progress-row" });
@@ -1454,7 +1527,7 @@
     copy.appendChild(el("p", { class: "kicker", text: "Tuần này · thứ Hai đến Chủ nhật" }));
     copy.appendChild(el("h1", { text: week.stars + " sao" }));
     copy.appendChild(el("p", { class: "lede", text: week.exercisesDone + " bài · đúng " + week.correct + "/" + week.answered }));
-    copy.appendChild(subjectPills(week.bySubject));
+    copy.appendChild(subjectPills(week.bySubject, child));
     copy.appendChild(rankBoard(child));
     copy.appendChild(el("p", { class: "fine", text: "Bố mẹ xem cuối tuần để thưởng. Mốc thưởng tính tổng sao mọi môn." }));
     hero.appendChild(copy);
@@ -1581,7 +1654,7 @@
     var all = S.allTime(child);
     var card = el("article", { class: "parent-card kid-tint-" + child });
     card.appendChild(el("h2", { text: meta.name + " · tuần này " + week.stars + " sao" }));
-    card.appendChild(subjectPills(week.bySubject));
+    card.appendChild(subjectPills(week.bySubject, child));
     card.appendChild(el("p", { class: "muted", text: "Tất cả: " + all.stars + " sao · " + all.rounds + " bài · đúng " + all.correct + "/" + all.answered }));
     card.appendChild(el("h3", { text: "Mốc thưởng tuần" }));
     var editor = el("div", { class: "target-editor" });

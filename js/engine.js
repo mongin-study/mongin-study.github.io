@@ -18,6 +18,11 @@
     return /^#[0-9a-fA-F]{6}$/.test(c || "") ? c : "";
   }
 
+  function diagramArt(scene) {
+    if (scene && HV.khamphaArt && HV.khamphaArt.owns && HV.khamphaArt.owns(scene)) return HV.khamphaArt;
+    return HV.timoArt || null;
+  }
+
   function sanitizeScene(scene) {
     if (!scene || typeof scene !== "object") return null;
     var layout = String(scene.layout || "");
@@ -83,7 +88,10 @@
         known: clamp(Number(scene.known) || 0, 0, 100)
       };
     }
-    if (layout === "diagram" && HV.timoArt && HV.timoArt.sanitize) return HV.timoArt.sanitize(scene);
+    if (layout === "diagram") {
+      var art = diagramArt(scene);
+      if (art && art.sanitize) return art.sanitize(scene);
+    }
     return null;
   }
 
@@ -284,7 +292,10 @@
       }
       return pairDots(count);
     }
-    if (scene.layout === "diagram" && HV.timoArt && HV.timoArt.draw) return HV.timoArt.draw(scene);
+    if (scene.layout === "diagram") {
+      var art = diagramArt(scene);
+      if (art && art.draw) return art.draw(scene);
+    }
     if (scene.layout === "bond") {
       return el("div", { class: "scene scene-bond" }, [
         el("div", { class: "bond-whole", text: String(scene.whole) }),
