@@ -617,7 +617,7 @@ body[data-child="gin"] .topbar { background: rgba(255, 248, 236, 0.92); }
 .feedback { border-radius: 20px; padding: 12px 14px; font-weight: 800; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; scroll-margin-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); }
 .feedback p, .feedback .hop-line, .feedback .btn-next { flex: 1 1 100%; }
 .feedback .explain-row { flex: 1 1 100%; display: flex; align-items: center; gap: 8px; }
-.feedback .explain-row p { flex: 1 1 auto; min-width: 0; }
+.feedback .explain-row p { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
 .feedback .explain-row .speak-btn { width: 48px; height: 48px; min-width: 48px; min-height: 48px; border-radius: 16px; font-size: 24px; }
 .praise-face { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 3px solid #f6d56a; flex: none; }
 .hop-line { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; justify-content: center; }

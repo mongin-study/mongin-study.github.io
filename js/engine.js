@@ -631,6 +631,7 @@
     clear(container);
     var child = opts.child || "mon";
     var lang = question.lang === "en" ? "en" : "vi";
+    container.lang = lang;
     var attempts = 0;
     var settled = false;
     var busy = false;
@@ -734,7 +735,7 @@
         disabled: true,
         onClick: function () { finish(firstSuccess, good ? null : { retry: true }); }
       });
-      var bar = el("div", { class: "feedback " + (good ? "is-good" : "is-bad"), role: "status" }, [
+      var bar = el("div", { class: "feedback " + (good ? "is-good" : "is-bad"), role: "status", lang: lang }, [
         face,
         el("strong", { text: line }),
         explainRow,

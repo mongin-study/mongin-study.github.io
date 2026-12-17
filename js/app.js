@@ -1328,7 +1328,10 @@
     if (!session || session.phase !== "quiz") return;
     var q = session.questions[session.index];
     var prompt = document.getElementById("prompt-text");
-    if (prompt) prompt.textContent = q.prompt;
+    if (prompt) {
+      prompt.textContent = q.prompt;
+      prompt.lang = q.lang === "en" ? "en" : "vi";
+    }
     var enPill = document.getElementById("en-pill");
     if (enPill) {
       enPill.textContent = q.en ? "EN · " + q.en : "";
