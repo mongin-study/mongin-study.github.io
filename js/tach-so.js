@@ -276,6 +276,7 @@
       explain: "",
       gen: 0,
       hold: 0,
+      speaking: false,
       praiseLine: "",
       praiseSaid: false
     };
@@ -319,6 +320,7 @@
     var right = count("right");
     var praise = s.index < s.total - 1 ? voicePraise() : "";
     s.phase = "cheer";
+    s.speaking = true;
     s.wiggle = "";
     s.picked = "";
     s.equation = round.total + " = " + left + " + " + right;
@@ -328,7 +330,16 @@
     var lines = [];
     if (praise) lines.push({ text: praise, lang: "vi" });
     lines.push({ text: s.explain, lang: "vi" });
-    afterSound(HV.audio && HV.audio.correct, function () { sayLines(lines); });
+    var e = bag.epoch;
+    var gen = s.gen;
+    afterSound(HV.audio && HV.audio.correct, function () {
+      sayLines(lines).then(function () {
+        if (e !== bag.epoch || !bag.session || bag.session.gen !== gen) return;
+        if (bag.session.phase !== "cheer") return;
+        bag.session.speaking = false;
+        renderIf();
+      });
+    });
   }
 
   function miss() {
@@ -601,6 +612,7 @@
         class: "btn btn-primary bond-next",
         "data-next": "1",
         text: s.index >= s.total - 1 ? "Xem sao" : "Tiếp tục",
+        disabled: !!s.speaking,
         onClick: function () { advance(); }
       }));
     }

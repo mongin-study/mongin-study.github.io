@@ -2640,7 +2640,7 @@ body:has(.shell[data-screen="home"]) {
   max-width: 230px;
   scroll-snap-align: start;
   min-height: 124px;
-  height: 136px;
+  height: auto;
   padding: 10px 10px 8px;
   display: flex;
   flex-direction: column;
@@ -2669,11 +2669,9 @@ body:has(.shell[data-screen="home"]) {
 }
 .today-card .today-title {
   font-size: 16px;
-  line-height: 1.2;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  line-height: 1.25;
+  white-space: normal;
+  overflow: visible;
 }
 .today-foot {
   margin-top: auto;
@@ -2685,9 +2683,8 @@ body:has(.shell[data-screen="home"]) {
 .today-foot .fine,
 .today-foot .stars { font-size: 12px; line-height: 1.25; letter-spacing: 0; }
 .today-foot .fine {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow: visible;
 }
 .today.is-open .today-row {
   display: grid;
