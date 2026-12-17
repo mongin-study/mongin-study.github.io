@@ -37,6 +37,10 @@
     return id === "math" || id === "english" || id === "vietnamese";
   }
 
+  function knownBand(id) {
+    return id === "basic" || id === "mid" || id === "high" || id === "timo";
+  }
+
   function categoriesFor(subject) {
     var map = HV.subjectCategories || {};
     if (map[subject]) return map[subject];
@@ -58,7 +62,13 @@
     if (!parts.length) return { name: "home" };
     if (parts[0] === "c" && knownChild(parts[1])) {
       var child = parts[1];
+      if (parts[2] === "cap" && knownBand(parts[3])) {
+        return { name: "band", child: child, subject: "all", band: parts[3] };
+      }
       if (parts[2] && knownSubject(parts[2])) {
+        if (parts[3] === "cap" && knownBand(parts[4])) {
+          return { name: "band", child: child, subject: parts[2], band: parts[4] };
+        }
         if (parts[3] === "lv" && /^[1-4]$/.test(parts[4] || "")) {
           return { name: "level", child: child, subject: parts[2], level: Number(parts[4]) };
         }
@@ -132,7 +142,7 @@
 
   function routeKey(route) {
     route = route || {};
-    return [route.name, route.child || "", route.subject || "", route.category || "", route.level || "", route.id || ""].join("/");
+    return [route.name, route.child || "", route.subject || "", route.category || "", route.level || "", route.band || "", route.id || ""].join("/");
   }
 
   function toast(msg) {
@@ -369,8 +379,10 @@
   function exerciseCard(child, ex, best) {
     var offer = child === "mon" ? S.cardOffer(child, ex) : null;
     var played = freshDone(child, ex.id);
+    var band = child === "mon" && HV.bandOf ? HV.bandOf(ex) : "";
+    var chip = child === "mon" && HV.levelChip ? HV.levelChip(ex) : "";
     return el("button", {
-      class: "ex-card" + (offer && offer.tier >= 2 ? " is-rich" : "") + (offer && offer.mastered ? " is-mastered" : "") + freshClass(played),
+      class: "ex-card" + (offer && offer.tier >= 2 ? " is-rich" : "") + (offer && offer.mastered ? " is-mastered" : "") + (band ? " is-" + band : "") + freshClass(played),
       "data-go": "#/play/" + encodeURIComponent(ex.id),
       "data-state": played ? "played" : "new"
     }, [
@@ -378,11 +390,69 @@
       el("span", { class: "ex-copy" }, [
         el("strong", { text: ex.title }),
         el("small", { text: ex.subtitle || "" }),
-        offer && offer.badge ? el("span", { class: "pay-badge", text: offer.badge }) : null,
+        chip ? el("span", { class: "lvl-chip lvl-" + band, text: chip }) : null,
+        offer && offer.badge && !chip ? el("span", { class: "pay-badge", text: offer.badge }) : null,
         offer ? el("small", { text: offer.value }) : null
       ]),
       el("span", { class: "stars", text: best == null ? "Chưa có sao" : U.starText(best) })
     ]);
+  }
+
+  function bandMeta(id) {
+    return (HV.levelBands || []).filter(function (b) { return b.id === id; })[0] || null;
+  }
+
+  function bandList(child, bandId, subject) {
+    return HV.catalog.filter(function (ex) {
+      if (ex.child !== child) return false;
+      if (subject && subject !== "all" && subjectOf(ex) !== subject) return false;
+      return HV.bandOf && HV.bandOf(ex) === bandId;
+    });
+  }
+
+  function levelPills(child, subject, active) {
+    if (child !== "mon" || !HV.levelBands) return null;
+    var row = el("div", { class: "lvl-pills" });
+    function pill(label, go, on, tone) {
+      return el("button", {
+        class: "lvl-pill" + (on ? " is-on" : "") + (tone ? " lvl-" + tone : ""),
+        "data-go": go,
+        "aria-pressed": on ? "true" : "false",
+        text: label
+      });
+    }
+    var base = "#/c/" + child + "/" + subject;
+    row.appendChild(pill("Tất cả", base, active === "all", ""));
+    HV.levelBands.forEach(function (b) {
+      if (b.id === "timo" && subject !== "math") return;
+      var go = b.id === "timo" ? "#/c/mon/math/timo" : base + "/cap/" + b.id;
+      row.appendChild(pill(b.mark + " " + b.short, go, active === b.id, b.id));
+    });
+    return row;
+  }
+
+  function levelRail(child) {
+    if (child !== "mon" || !HV.levelBands) return null;
+    var rail = el("section", { class: "lvl-rail-wrap" });
+    rail.appendChild(el("h2", { text: "Cấp độ khó" }));
+    rail.appendChild(el("p", { class: "fine", text: "Chọn cấp cao hơn hoặc ôn thi TIMO để được nhiều sao." }));
+    var grid = el("div", { class: "lvl-rail" });
+    HV.levelBands.forEach(function (b) {
+      var list = bandList(child, b.id, "all");
+      var played = list.filter(function (ex) { return freshDone(child, ex.id); }).length;
+      var go = b.id === "timo" ? "#/c/mon/math/timo" : "#/c/mon/cap/" + b.id;
+      grid.appendChild(el("button", {
+        class: "lvl-card lvl-" + b.id + (b.id === "timo" ? " is-hero" : "") + freshClass(list.length > 0 && played === list.length),
+        "data-go": go
+      }, [
+        el("span", { class: "lvl-mark", text: b.mark }),
+        el("span", { class: "lvl-name", text: b.title }),
+        el("span", { class: "lvl-blurb", text: b.blurb }),
+        el("span", { class: "lvl-progress", text: played + "/" + list.length + " bài" })
+      ]));
+    });
+    rail.appendChild(grid);
+    return rail;
   }
 
   function viewMenu(child) {
@@ -393,6 +463,8 @@
     root.appendChild(syncLine());
     if (HV.weekly) root.appendChild(HV.weekly.card(child));
     root.appendChild(todayBlock(child));
+    var rail = levelRail(child);
+    if (rail) root.appendChild(rail);
     if (HV.memory) root.appendChild(HV.memory.card(child));
     if (HV.stickers) root.appendChild(HV.stickers.card(child));
     if (HV.tangram) root.appendChild(HV.tangram.card(child));
@@ -454,6 +526,7 @@
 
   function practiceHome(entry) {
     if (!entry) return "#/";
+    if (entry.track === "timo" || entry.category === "timo") return "#/c/mon/math/timo";
     if (entry.child === "mon" && subjectOf(entry) === "english" && entry.level) {
       return "#/c/mon/english/lv/" + entry.level;
     }
@@ -465,6 +538,8 @@
     var root = el("section", { class: "menu" });
     root.appendChild(topbar({ title: "Tiếng Anh", sub: "Cấp gợi ý: " + prog.suggested, back: "#/c/" + child, child: child }));
     root.appendChild(syncLine());
+    var enPills = levelPills(child, "english", "all");
+    if (enPills) root.appendChild(enPills);
     root.appendChild(todayBlock(child, "english"));
     root.appendChild(el("p", { class: "lede", text: "Cấp mở khi đủ sao tiếng Anh, hoặc khi cấp trước đúng hơn 85% (ít nhất 8 câu)." }));
     var grid = el("div", { class: "level-grid" });
@@ -533,6 +608,8 @@
     var stats = S.allTime(child);
     root.appendChild(topbar({ title: meta.title, sub: meta.blurb[child] || HV.kids[child].name, back: "#/c/" + child, child: child }));
     root.appendChild(syncLine());
+    var pills = levelPills(child, subject, "all");
+    if (pills) root.appendChild(pills);
     root.appendChild(todayBlock(child, subject));
     var grid = el("div", { class: "cat-grid" });
     var cats = categoriesFor(subject).filter(function (cat) {
@@ -553,7 +630,7 @@
       var catStats = stats.byCategory[subject + ":" + cat.id] || { stars: 0 };
       var tier = child === "mon" ? categoryTier(child, subject, cat.id) : 1;
       var played = freshAll(child, categoryActivityIds(child, subject, cat.id));
-      grid.appendChild(el("button", { class: "cat-card" + (tier >= 2 ? " is-rich" : "") + freshClass(played), "data-go": "#/c/" + child + "/" + subject + "/" + cat.id, "data-state": played ? "played" : "new" }, [
+      grid.appendChild(el("button", { class: "cat-card" + (tier >= 2 ? " is-rich" : "") + (cat.id === "timo" ? " is-timo" : "") + freshClass(played), "data-go": "#/c/" + child + "/" + subject + "/" + cat.id, "data-state": played ? "played" : "new" }, [
         el("span", { class: "cat-icon", text: cat.icon }),
         el("span", { class: "cat-name", text: cat.title }),
         el("span", { class: "cat-blurb", text: (cat.blurb && cat.blurb[child]) || "" }),
@@ -602,9 +679,112 @@
     return wrap;
   }
 
-  function viewCategory(child, subject, category) {
-    var cat = findCategory(subject, category);
+  function appendExerciseCards(list, child, exercises) {
     var stats = S.allTime(child);
+    orderedExercises(child, exercises).forEach(function (ex) {
+      var best = stats.byExercise[ex.id] ? stats.byExercise[ex.id].bestStars : 0;
+      list.appendChild(exerciseCard(child, ex, best));
+    });
+  }
+
+  function bandHead(bandId, exercises, child) {
+    var meta = bandMeta(bandId);
+    if (!meta) return el("div");
+    var played = exercises.filter(function (ex) { return freshDone(child, ex.id); }).length;
+    return el("div", { class: "band-head band-" + bandId }, [
+      el("p", { class: "band-title", text: meta.mark + " " + meta.title }),
+      el("p", { class: "band-note", text: played + "/" + exercises.length + " bài · " + meta.blurb }),
+      el("button", { class: "text-link band-more", "data-go": "#/c/" + child + "/cap/" + bandId, text: "Xem cả cấp" })
+    ]);
+  }
+
+  function viewTimo(child) {
+    var root = el("section", { class: "category timo-hub" });
+    if (child !== "mon") {
+      root.appendChild(topbar({ title: "Ôn thi TIMO", back: "#/c/" + child + "/math", child: child }));
+      root.appendChild(el("p", { class: "lede", text: "Phần ôn thi TIMO là của Mon." }));
+      return root;
+    }
+    var lessons = HV.catalog.filter(function (ex) { return ex.child === "mon" && ex.track === "timo"; });
+    var played = lessons.filter(function (ex) { return freshDone(child, ex.id); }).length;
+    root.appendChild(topbar({
+      title: "Ôn thi TIMO Khối 1",
+      sub: played + "/" + lessons.length + " bài",
+      back: "#/c/mon/math",
+      child: child
+    }));
+    root.appendChild(el("p", { class: "lede", text: "Năm chuyên đề Olympic Toán, mỗi bài 10 câu. Làm vòng loại trước, rồi thử vòng Quốc gia." }));
+    var domainOrder = ["logic", "arith", "number", "geo", "combo", "exam"];
+    [
+      { id: "prelim", title: "Vòng loại", note: "Cấp nâng cao · luyện ×2, đề thi thử ×3" },
+      { id: "national", title: "Vòng Quốc gia", note: "Thử thách · mỗi bài ×3 sao" }
+    ].forEach(function (round) {
+      root.appendChild(el("div", { class: "band-head band-" + (round.id === "national" ? "timo" : "high") }, [
+        el("p", { class: "band-title", text: round.title }),
+        el("p", { class: "band-note", text: round.note })
+      ]));
+      var list = el("div", { class: "ex-list" });
+      var mine = lessons.filter(function (ex) { return ex.round === round.id; });
+      mine.sort(function (a, b) { return domainOrder.indexOf(a.domain) - domainOrder.indexOf(b.domain); });
+      appendExerciseCards(list, child, mine);
+      root.appendChild(list);
+    });
+    return root;
+  }
+
+  function viewBand(child, subject, bandId) {
+    if (bandId === "timo") return viewTimo(child);
+    var meta = bandMeta(bandId);
+    var root = el("section", { class: "category" });
+    var back = subject && subject !== "all" ? "#/c/" + child + "/" + subject : "#/c/" + child;
+    if (child !== "mon" || !meta) {
+      root.appendChild(topbar({ title: "Cấp độ", back: "#/c/" + child, child: child }));
+      return root;
+    }
+    var all = bandList(child, bandId, subject);
+    var played = all.filter(function (ex) { return freshDone(child, ex.id); }).length;
+    root.appendChild(topbar({
+      title: meta.title,
+      sub: played + "/" + all.length + " bài",
+      back: back,
+      child: child
+    }));
+    var pills = subject && subject !== "all" ? levelPills(child, subject, bandId) : levelPills(child, "math", bandId);
+    if (subject === "all") {
+      pills = el("div", { class: "lvl-pills" });
+      HV.levelBands.forEach(function (b) {
+        var go = b.id === "timo" ? "#/c/mon/math/timo" : "#/c/mon/cap/" + b.id;
+        pills.appendChild(el("button", {
+          class: "lvl-pill lvl-" + b.id + (b.id === bandId ? " is-on" : ""),
+          "data-go": go,
+          text: b.mark + " " + b.short
+        }));
+      });
+    }
+    if (pills) root.appendChild(pills);
+    root.appendChild(el("p", { class: "lede", text: meta.blurb }));
+    var subjects = subject && subject !== "all" ? [subject] : ["math", "vietnamese", "english"];
+    var any = false;
+    subjects.forEach(function (sid) {
+      var mine = all.filter(function (ex) { return subjectOf(ex) === sid; });
+      if (!mine.length) return;
+      any = true;
+      var sub = subjectMeta(sid);
+      root.appendChild(el("div", { class: "band-head band-" + bandId }, [
+        el("p", { class: "band-title", text: (sub.icon || "") + " " + sub.title }),
+        el("p", { class: "band-note", text: mine.length + " bài" })
+      ]));
+      var list = el("div", { class: "ex-list" });
+      appendExerciseCards(list, child, mine);
+      root.appendChild(list);
+    });
+    if (!any) root.appendChild(el("p", { class: "muted", text: "Cấp này chưa có bài." }));
+    return root;
+  }
+
+  function viewCategory(child, subject, category) {
+    if (category === "timo") return viewTimo(child);
+    var cat = findCategory(subject, category);
     var root = el("section", { class: "category" });
     if (!cat) {
       root.appendChild(topbar({ title: "Không thấy mục", back: "#/c/" + child, child: child }));
@@ -653,10 +833,16 @@
       var balloonLesson = HV.balloons.lesson(child);
       if (balloonLesson) list.appendChild(balloonLesson);
     }
-    orderedExercises(child, here).forEach(function (ex) {
-      var best = stats.byExercise[ex.id] ? stats.byExercise[ex.id].bestStars : 0;
-      list.appendChild(exerciseCard(child, ex, best));
-    });
+    if (child === "mon" && HV.bandOf) {
+      ["timo", "high", "mid", "basic"].forEach(function (bandId) {
+        var mine = here.filter(function (ex) { return HV.bandOf(ex) === bandId; });
+        if (!mine.length) return;
+        list.appendChild(bandHead(bandId, mine, child));
+        appendExerciseCards(list, child, mine);
+      });
+    } else {
+      appendExerciseCards(list, child, here);
+    }
     root.appendChild(list);
     return root;
   }
@@ -859,7 +1045,10 @@
     paintProgress(dots, session.index, session.questions.length);
     root.appendChild(progress);
     var bubble = el("div", { class: "prompt-bubble" }, [
-      el("p", { id: "prompt-text", class: "prompt" }),
+      el("div", { class: "prompt-copy" }, [
+        el("p", { id: "prompt-text", class: "prompt" }),
+        el("p", { id: "en-pill", class: "en-pill", hidden: true })
+      ]),
       el("button", { class: "icon-btn speak-btn", "data-act": "replay-speech", "aria-label": "Nghe lại", text: "🗣️" })
     ]);
     root.appendChild(bubble);
@@ -874,6 +1063,11 @@
     var q = session.questions[session.index];
     var prompt = document.getElementById("prompt-text");
     if (prompt) prompt.textContent = q.prompt;
+    var enPill = document.getElementById("en-pill");
+    if (enPill) {
+      enPill.textContent = q.en ? "EN · " + q.en : "";
+      enPill.hidden = !q.en;
+    }
     var again = document.querySelector("[data-act=replay-speech]");
     if (again) again.setAttribute("aria-label", q.lang === "en" ? "Hear it again" : "Nghe lại");
     var sub = document.querySelector(".top-title span");
@@ -1316,6 +1510,7 @@
     if (route.name === "menu") shell.appendChild(viewMenu(route.child));
     else if (route.name === "subject") shell.appendChild(viewSubject(route.child, route.subject));
     else if (route.name === "level") shell.appendChild(viewEnglishLevel(route.child, route.level));
+    else if (route.name === "band") shell.appendChild(viewBand(route.child, route.subject, route.band));
     else if (route.name === "category") shell.appendChild(viewCategory(route.child, route.subject, route.category));
     else if (route.name === "play") shell.appendChild(viewPlay());
     else if (route.name === "board") shell.appendChild(viewBoard(route.child));

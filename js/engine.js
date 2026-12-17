@@ -83,6 +83,7 @@
         known: clamp(Number(scene.known) || 0, 0, 100)
       };
     }
+    if (layout === "diagram" && HV.timoArt && HV.timoArt.sanitize) return HV.timoArt.sanitize(scene);
     return null;
   }
 
@@ -92,9 +93,10 @@
     var q = {
       kind: kind,
       lang: raw.lang === "en" ? "en" : "vi",
-      prompt: String(raw.prompt || "").slice(0, 280),
-      speak: String(raw.speak || raw.prompt || "").slice(0, 320),
-      explain: raw.explain ? String(raw.explain).slice(0, 220) : "",
+      prompt: String(raw.prompt || "").slice(0, 360),
+      speak: String(raw.speak || raw.prompt || "").slice(0, 420),
+      explain: raw.explain ? String(raw.explain).slice(0, 460) : "",
+      en: raw.en ? String(raw.en).slice(0, 40) : "",
       scene: sanitizeScene(raw.scene),
       variant: raw.variant === "cards" ? "cards" : ""
     };
@@ -282,6 +284,7 @@
       }
       return pairDots(count);
     }
+    if (scene.layout === "diagram" && HV.timoArt && HV.timoArt.draw) return HV.timoArt.draw(scene);
     if (scene.layout === "bond") {
       return el("div", { class: "scene scene-bond" }, [
         el("div", { class: "bond-whole", text: String(scene.whole) }),

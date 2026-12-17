@@ -285,6 +285,7 @@
         if (!level) level = Number(found.level) || 0;
         if (!cat) cat = found.category || "";
         if (entry.subject !== "english" && entry.subject !== "vietnamese") sub = subjectOfEntry(found);
+        if (found.pay === 2 || found.pay === 3) return found.pay;
       }
     }
     if (gen === "wordProblem" || id === "mon-word" || cat === "memory" || id.indexOf("memory") === 0) return 3;

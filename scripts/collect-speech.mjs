@@ -18,7 +18,7 @@ const context = {
 };
 context.globalThis = context;
 vm.createContext(context);
-for (const f of ["util.js", "generators.js", "catalog.js"]) {
+for (const f of ["util.js", "generators.js", "catalog.js", "timo.js"]) {
   vm.runInContext(fs.readFileSync(new URL("../js/" + f, import.meta.url), "utf8"), context, { filename: f });
 }
 const HV = context.HV;
@@ -63,6 +63,11 @@ for (const name of fs.readdirSync(dailyDir)) {
 ].forEach(add);
 
 for (const ex of HV.catalog) {
+  (ex.questions || []).forEach((q) => {
+    add(q.speak);
+    add(q.explain);
+    add(q.prompt);
+  });
   const gen = HV.generators[ex.generator];
   if (!gen) continue;
   for (let i = 0; i < 30; i++) {
