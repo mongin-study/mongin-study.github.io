@@ -377,6 +377,12 @@
         return 0;
       }
     },
+    toot: function () {
+      return play([
+        { f: 740, t: 0, d: 0.11, g: 0.05, type: "sine" },
+        { f: 988, t: 0.18, d: 0.16, g: 0.045, type: "triangle" }
+      ]);
+    },
     pop: function () {
       try {
         var c = context();
