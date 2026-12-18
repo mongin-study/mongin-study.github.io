@@ -5,13 +5,21 @@ Uses Microsoft edge-tts voice vi-VN-HoaiMyNeural. Re-run from the repo root:
 
   node scripts/collect-speech.mjs > /tmp/speech-lines.json
   python3 scripts/build-audio.py /tmp/speech-lines.json
+
+TIMO prompts and explanations are read with their sentence punctuation kept,
+so HoaiMy pauses and lifts questions. The manifest key stays normalized.
+Rebuild only those clips:
+
+  python3 scripts/build-audio.py --refresh-prosody
 """
+import array
 import asyncio
 import hashlib
 import json
 import re
 import subprocess
 import sys
+import wave
 from pathlib import Path
 
 import edge_tts
@@ -87,6 +95,65 @@ def say_for(key, original=None):
     if original and re.search(r"[?？]", original):
         raw += "?"
     return raw
+
+
+# Spoken only. The displayed sentence and the manifest key stay as written.
+# HoaiMy reads "Kevil" and "Bo" like letter soup and the animal "bò".
+PHONETIC_NAMES = (
+    (re.compile(r"\b[Kk]evil\b"), "Kê-vil"),
+    (re.compile(r"\b[Aa]lex\b"), "A-lếch"),
+    (re.compile(r"\bBo\b"), "Bô"),
+)
+
+
+def lesson_say(original):
+    """What HoaiMy reads for a TIMO prompt or explanation.
+
+    Numbers and operators become Vietnamese words. Sentence punctuation stays
+    so each fact is its own breath and a question rises at the end. A colon
+    after "Bước một" is already a short pause; a period is longer and is
+    shortened later so the clip does not drag.
+    """
+    s = str(original or "")
+    s = re.sub(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\U0001F1E6-\U0001F1FF\uFE0F\u200D]", " ", s)
+    s = s.replace("+", " cộng ").replace("＋", " cộng ")
+    s = s.replace("−", " trừ ").replace("–", " trừ ").replace("—", " trừ ")
+    s = s.replace("=", " bằng ")
+    s = s.replace("×", " nhân ").replace("✕", " nhân ").replace("÷", " chia ")
+    s = re.sub(r"\d+", lambda m: " " + read_number(m.group(0)) + " ", s)
+    for pattern, spoken in PHONETIC_NAMES:
+        s = pattern.sub(spoken, s)
+    s = re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"\s+([.,:;?!…])", r"\1", s)
+    s = re.sub(r"([.,:;?!…])(?=[^\s])", r"\1 ", s)
+    return s
+
+
+def load_timo_prosody():
+    """Normalized key -> lesson_say text. Keys match js/speech.js."""
+    path = OUT / "prosody.json"
+    try:
+        proc = subprocess.run(
+            ["node", str(ROOT / "scripts" / "check-timo.mjs"), "--phrases"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        lines = json.loads(proc.stdout)
+        prosody = {}
+        for line in lines:
+            key = normalize(line)
+            if key:
+                prosody[key] = lesson_say(line)
+        prosody = dict(sorted(prosody.items()))
+        path.write_text(json.dumps(prosody, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        return prosody
+    except Exception as exc:
+        print("TIMO prosody fallback", exc, flush=True)
+        if path.exists():
+            return json.loads(path.read_text(encoding="utf-8"))
+        return {}
 
 
 # Phrase clips with natural prosody. Keys are normalize(say).
@@ -671,6 +738,81 @@ def trim(path: Path):
     tmp.replace(path)
 
 
+# A period makes HoaiMy rest for about a second. Keep a child's breath
+# instead, and leave the shorter pauses after colons and commas.
+LESSON_PAUSE_TARGET = 0.40
+LESSON_PAUSE_TRIGGER = 0.58
+LESSON_PAUSE_DB = -40.0
+
+
+def cap_internal_silence(path: Path, target=LESSON_PAUSE_TARGET, trigger=LESSON_PAUSE_TRIGGER, thresh_db=LESSON_PAUSE_DB):
+    """Shorten only the long silences inside a clip. Edges stay for trim()."""
+    wav = path.with_suffix(".shape.wav")
+    out_wav = path.with_suffix(".shaped.wav")
+    tmp = path.with_suffix(".shaped.mp3")
+    try:
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", str(path), "-ar", "24000", "-ac", "1", "-f", "wav", str(wav)],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True,
+        )
+        with wave.open(str(wav), "rb") as wf:
+            sr = wf.getframerate()
+            frames = wf.readframes(wf.getnframes())
+        samples = array.array("h")
+        samples.frombytes(frames)
+        if not samples or sr < 8000:
+            return
+        thr = int(32768 * (10 ** (thresh_db / 20.0)))
+        n = len(samples)
+        target_n = int(round(target * sr))
+        trigger_n = int(round(trigger * sr))
+        runs = []
+        i = 0
+        while i < n:
+            if abs(samples[i]) > thr:
+                i += 1
+                continue
+            j = i + 1
+            while j < n and abs(samples[j]) <= thr:
+                j += 1
+            runs.append((i, j))
+            i = j
+        pieces = []
+        cursor = 0
+        changed = False
+        for start, end in runs:
+            if start == 0 or end == n or end - start <= trigger_n:
+                continue
+            keep_to = start + target_n
+            if keep_to >= end:
+                continue
+            pieces.append(samples[cursor:keep_to])
+            cursor = end
+            changed = True
+        if not changed:
+            return
+        pieces.append(samples[cursor:])
+        shaped = array.array("h")
+        for piece in pieces:
+            shaped.extend(piece)
+        with wave.open(str(out_wav), "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(sr)
+            wf.writeframes(shaped.tobytes())
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", str(out_wav), "-ar", "24000", "-ac", "1", "-b:a", "40k", str(tmp)],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True,
+        )
+        if probe(tmp) < 0.18:
+            return
+        tmp.replace(path)
+    finally:
+        wav.unlink(missing_ok=True)
+        out_wav.unlink(missing_ok=True)
+        tmp.unlink(missing_ok=True)
+
+
 def probe(path: Path) -> float:
     out = subprocess.check_output(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
@@ -734,24 +876,70 @@ PRAISE_RATE = "+8%"
 PRAISE_PITCH = "+36Hz"
 
 
-async def synth(text, dest: Path, sem: asyncio.Semaphore, rate=RATE, pitch="+0Hz", force=False):
+async def synth(text, dest: Path, sem: asyncio.Semaphore, rate=RATE, pitch="+0Hz", force=False, shape=False):
     if dest.exists() and dest.stat().st_size > 800 and not force:
         return "skip"
+    # Write beside the clip so a failed retry does not erase the previous take.
+    tmp = dest.with_name(dest.stem + ".part.mp3")
     try:
         async with sem:
             comm = edge_tts.Communicate(text, VOICE, rate=rate, pitch=pitch)
-            await comm.save(str(dest))
-        trim(dest)
-        if dest.stat().st_size < 400:
+            await comm.save(str(tmp))
+        trim(tmp)
+        if shape:
+            cap_internal_silence(tmp)
+        if not tmp.exists() or tmp.stat().st_size < 400:
             raise RuntimeError("too small")
+        tmp.replace(dest)
         return "ok"
     except Exception as exc:
         print("FAIL", dest.name, text[:60], exc, flush=True)
-        dest.unlink(missing_ok=True)
+        tmp.unlink(missing_ok=True)
         return "fail"
 
 
+async def refresh_lesson_clips():
+    """Replace TIMO clip bytes only. Manifest keys and filenames stay put."""
+    prosody = load_timo_prosody()
+    if len(prosody) < 200:
+        raise SystemExit(f"expected the TIMO lessons, got {len(prosody)} lines")
+    manifest = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
+    clips = manifest.get("clips") or {}
+    missing = [key for key in prosody if key not in clips]
+    if missing:
+        raise SystemExit(f"TIMO keys missing from manifest: {len(missing)}")
+    sem = asyncio.Semaphore(4)
+    done = 0
+    failed = []
+
+    async def one(key, say):
+        nonlocal done
+        dest = ROOT / clips[key]
+        status = "fail"
+        for attempt in range(3):
+            status = await synth(say, dest, sem, rate=RATE, pitch=PITCH, force=True, shape=True)
+            if status == "ok":
+                break
+            await asyncio.sleep(1.2 * (attempt + 1))
+        done += 1
+        if status != "ok":
+            failed.append(key)
+            print("FAIL", clips[key], flush=True)
+        elif done % 20 == 0:
+            print(f"progress {done}/{len(prosody)}", flush=True)
+        return status
+
+    print(f"refresh {len(prosody)} TIMO clips", flush=True)
+    await asyncio.gather(*(one(key, say) for key, say in prosody.items()))
+    print(f"refreshed {done - len(failed)} failed {len(failed)}", flush=True)
+    if failed:
+        raise SystemExit(1)
+
+
 async def main():
+    if "--refresh-prosody" in sys.argv and "--force" not in sys.argv:
+        await refresh_lesson_clips()
+        return
     corpus = []
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if args:
@@ -831,21 +1019,28 @@ async def main():
         for key in (prev.get("clips") or {}):
             clips.setdefault(key, say_for(key, key))
 
+    # TIMO lines keep a punctuated reading. This runs after the manifest
+    # restore, so --force cannot put the old flat sentence back.
+    prosody = load_timo_prosody()
+    prosody_keys = set(prosody)
+    for key, say in prosody.items():
+        clips[key] = say
+
     OUT.mkdir(parents=True, exist_ok=True)
     jobs = []
     manifest = {}
     for key, say in sorted(clips.items()):
         name = fid(key) + ".mp3"
         manifest[key] = "assets/audio/" + name
-        jobs.append((say, OUT / name))
+        jobs.append((key, say, OUT / name))
 
     sem = asyncio.Semaphore(8)
     made = 0
     skipped = 0
     failed = 0
-    async def run(say, dest):
+    async def run(key, say, dest):
         nonlocal made, skipped, failed
-        styled = say in praise_says.values() or normalize(say) in praise_says
+        styled = key in praise_says and key not in prosody_keys
         status = await synth(
             say,
             dest,
@@ -853,6 +1048,7 @@ async def main():
             rate=PRAISE_RATE if styled else RATE,
             pitch=PRAISE_PITCH if styled else PITCH,
             force=styled or "--force" in sys.argv,
+            shape=key in prosody_keys,
         )
         if status == "ok":
             made += 1
@@ -865,7 +1061,7 @@ async def main():
             print(f"progress {done}/{len(jobs)}", flush=True)
 
     print(f"jobs {len(jobs)}", flush=True)
-    await asyncio.gather(*(run(s, d) for s, d in jobs))
+    await asyncio.gather(*(run(k, s, d) for k, s, d in jobs))
     print(f"failed {failed}", flush=True)
     manifest = {k: v for k, v in manifest.items() if (OUT / Path(v).name).exists()}
     doc = {"voice": VOICE, "rate": RATE, "pitch": PITCH, "praiseRate": PRAISE_RATE, "praisePitch": PRAISE_PITCH, "clips": manifest}
