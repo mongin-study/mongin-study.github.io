@@ -1,0 +1,4079 @@
+{
+  "date": "2026-12-20",
+  "praise": [
+    "Elsa khen Mon đọc bình, kính và lịch giỏi quá!",
+    "Rapunzel vỗ tay vì Mon tính đúng một trăm mười một cây bút màu!",
+    "Pom vẫy đuôi vì Mon đọc được câu “Mon thích đọc sách”!",
+    "Siêu anh hùng khen Gin xếp đúng các số đến mười!",
+    "Mẹ Vy ôm Gin vì Gin nhận ra chữ d, r và t!"
+  ],
+  "memory": [
+    {
+      "id": "daily-2026-12-20-gin-mem",
+      "child": "gin",
+      "title": "Ngựa, cá heo, xe cứu hỏa và xe tải",
+      "pairs": [
+        {
+          "id": "horse",
+          "a": {
+            "emoji": "🐴"
+          },
+          "b": {
+            "text": "ngựa"
+          }
+        },
+        {
+          "id": "dolphin",
+          "a": {
+            "emoji": "🐬"
+          },
+          "b": {
+            "text": "cá heo"
+          }
+        },
+        {
+          "id": "firetruck",
+          "a": {
+            "emoji": "🚒"
+          },
+          "b": {
+            "text": "xe cứu hỏa"
+          }
+        },
+        {
+          "id": "truck",
+          "a": {
+            "emoji": "🚚"
+          },
+          "b": {
+            "text": "xe tải"
+          }
+        }
+      ]
+    },
+    {
+      "id": "daily-2026-12-20-mon-mem",
+      "child": "mon",
+      "title": "Lịch, kính, bình, xích, sách và lạnh",
+      "pairs": [
+        {
+          "id": "lich",
+          "a": {
+            "text": "lịch"
+          },
+          "b": {
+            "emoji": "📅"
+          }
+        },
+        {
+          "id": "kinh",
+          "a": {
+            "text": "kính"
+          },
+          "b": {
+            "emoji": "👓"
+          }
+        },
+        {
+          "id": "binh",
+          "a": {
+            "text": "bình"
+          },
+          "b": {
+            "emoji": "🏺"
+          }
+        },
+        {
+          "id": "xich",
+          "a": {
+            "text": "xích"
+          },
+          "b": {
+            "emoji": "🔗"
+          }
+        },
+        {
+          "id": "sach",
+          "a": {
+            "text": "sách"
+          },
+          "b": {
+            "emoji": "📚"
+          }
+        },
+        {
+          "id": "lanh",
+          "a": {
+            "text": "lạnh"
+          },
+          "b": {
+            "emoji": "🥶"
+          }
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "daily-2026-12-20-mon-arith",
+      "child": "mon",
+      "subject": "math",
+      "category": "arithmetic",
+      "title": "Bài toán có lời đến một trăm mười một",
+      "icon": "📖",
+      "subtitle": "Cộng trừ, có bài qua một trăm",
+      "questions": [
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Mon có 7 quả táo, Gin có 6 quả táo. Vậy tổng cộng có bao nhiêu quả táo?",
+          "speak": "Mon có bảy quả táo, Gin có sáu quả táo. Vậy tổng cộng có bao nhiêu quả táo?",
+          "explain": "Bảy cộng sáu. Đếm thêm sáu từ bảy: tám, chín, mười, mười một, mười hai, mười ba.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "1",
+              "correct": false
+            },
+            {
+              "text": "23",
+              "correct": false
+            },
+            {
+              "text": "13",
+              "correct": true
+            },
+            {
+              "text": "14",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Bố Hà có 16 cái bánh. Bố Hà cho Gin 7 cái bánh. Vậy Bố Hà còn bao nhiêu cái bánh?",
+          "speak": "Bố Hà có mười sáu cái bánh. Bố Hà cho Gin bảy cái bánh. Vậy Bố Hà còn bao nhiêu cái bánh?",
+          "explain": "Mười sáu trừ bảy. Đếm lùi bảy từ mười sáu: mười lăm, mười bốn, mười ba, mười hai, mười một, mười, chín.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "9",
+              "correct": true
+            },
+            {
+              "text": "19",
+              "correct": false
+            },
+            {
+              "text": "10",
+              "correct": false
+            },
+            {
+              "text": "23",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Mon có 24 cây bút màu. Mẹ Vy cho Mon thêm 9 cây bút màu. Vậy Mon có tất cả bao nhiêu cây bút màu?",
+          "speak": "Mon có hai mươi tư cây bút màu. Mẹ Vy cho Mon thêm chín cây bút màu. Vậy Mon có tất cả bao nhiêu cây bút màu?",
+          "explain": "Hai mươi tư cộng chín. Thêm sáu được ba mươi, rồi thêm ba được ba mươi ba.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "33",
+              "correct": true
+            },
+            {
+              "text": "34",
+              "correct": false
+            },
+            {
+              "text": "43",
+              "correct": false
+            },
+            {
+              "text": "23",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Ông có 45 quả bóng bay. Ông cho Gin 8 quả bóng bay. Vậy ông còn bao nhiêu quả bóng bay?",
+          "speak": "Ông có bốn mươi lăm quả bóng bay. Ông cho Gin tám quả bóng bay. Vậy ông còn bao nhiêu quả bóng bay?",
+          "explain": "Bốn mươi lăm trừ tám. Bớt năm được bốn mươi, rồi bớt ba được ba mươi bảy.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "38",
+              "correct": false
+            },
+            {
+              "text": "47",
+              "correct": false
+            },
+            {
+              "text": "37",
+              "correct": true
+            },
+            {
+              "text": "27",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Bố Hà có 36 cái kẹo, bà có 27 cái kẹo. Vậy tổng cộng có bao nhiêu cái kẹo?",
+          "speak": "Bố Hà có ba mươi sáu cái kẹo, bà có hai mươi bảy cái kẹo. Vậy tổng cộng có bao nhiêu cái kẹo?",
+          "explain": "Ba mươi sáu cộng hai mươi bảy. Thêm hai mươi được năm mươi sáu, rồi thêm bảy được sáu mươi ba.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "73",
+              "correct": false
+            },
+            {
+              "text": "53",
+              "correct": false
+            },
+            {
+              "text": "63",
+              "correct": true
+            },
+            {
+              "text": "64",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Mẹ Vy có 72 cái bánh. Mẹ Vy cho ông 35 cái bánh. Vậy Mẹ Vy còn bao nhiêu cái bánh?",
+          "speak": "Mẹ Vy có bảy mươi hai cái bánh. Mẹ Vy cho ông ba mươi lăm cái bánh. Vậy Mẹ Vy còn bao nhiêu cái bánh?",
+          "explain": "Bảy mươi hai trừ ba mươi lăm. Bớt ba mươi được bốn mươi hai, rồi bớt năm được ba mươi bảy.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "47",
+              "correct": false
+            },
+            {
+              "text": "27",
+              "correct": false
+            },
+            {
+              "text": "107",
+              "correct": false
+            },
+            {
+              "text": "37",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Gin có 49 chiếc ô tô đồ chơi. Bố Hà cho Gin thêm 26 chiếc ô tô đồ chơi. Vậy Gin có tất cả bao nhiêu chiếc ô tô đồ chơi?",
+          "speak": "Gin có bốn mươi chín chiếc ô tô đồ chơi. Bố Hà cho Gin thêm hai mươi sáu chiếc ô tô đồ chơi. Vậy Gin có tất cả bao nhiêu chiếc ô tô đồ chơi?",
+          "explain": "Bốn mươi chín cộng hai mươi sáu. Thêm hai mươi được sáu mươi chín, rồi thêm sáu được bảy mươi lăm.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "23",
+              "correct": false
+            },
+            {
+              "text": "74",
+              "correct": false
+            },
+            {
+              "text": "65",
+              "correct": false
+            },
+            {
+              "text": "75",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Bà có 83 quả táo. Bà cho Mon 38 quả táo. Vậy bà còn bao nhiêu quả táo?",
+          "speak": "Bà có tám mươi ba quả táo. Bà cho Mon ba mươi tám quả táo. Vậy bà còn bao nhiêu quả táo?",
+          "explain": "Tám mươi ba trừ ba mươi tám. Bớt ba mươi được năm mươi ba, rồi bớt tám được bốn mươi lăm.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "35",
+              "correct": false
+            },
+            {
+              "text": "55",
+              "correct": false
+            },
+            {
+              "text": "44",
+              "correct": false
+            },
+            {
+              "text": "45",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Mẹ Vy có 64 cây bút màu, Bố Hà có 47 cây bút màu. Vậy tổng cộng có bao nhiêu cây bút màu?",
+          "speak": "Mẹ Vy có sáu mươi tư cây bút màu, Bố Hà có bốn mươi bảy cây bút màu. Vậy tổng cộng có bao nhiêu cây bút màu?",
+          "explain": "Sáu mươi tư cộng bốn mươi bảy. Thêm bốn mươi được một trăm linh bốn, rồi thêm bảy được một trăm mười một.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "112",
+              "correct": false
+            },
+            {
+              "text": "121",
+              "correct": false
+            },
+            {
+              "text": "111",
+              "correct": true
+            },
+            {
+              "text": "101",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Mẹ Vy có 105 cái kẹo. Mẹ Vy cho bà 48 cái kẹo. Vậy Mẹ Vy còn bao nhiêu cái kẹo?",
+          "speak": "Mẹ Vy có một trăm linh năm cái kẹo. Mẹ Vy cho bà bốn mươi tám cái kẹo. Vậy Mẹ Vy còn bao nhiêu cái kẹo?",
+          "explain": "Một trăm linh năm trừ bốn mươi tám. Bớt bốn mươi được sáu mươi lăm, rồi bớt tám được năm mươi bảy.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "58",
+              "correct": false
+            },
+            {
+              "text": "56",
+              "correct": false
+            },
+            {
+              "text": "153",
+              "correct": false
+            },
+            {
+              "text": "57",
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily-2026-12-20-mon-logic",
+      "child": "mon",
+      "subject": "math",
+      "category": "logic",
+      "title": "Dãy số, số còn thiếu và so phép tính",
+      "icon": "🧩",
+      "questions": [
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Chọn số tiếp theo",
+          "speak": "mười hai, mười lăm, mười tám, hai mươi mốt. Số tiếp theo là số nào?",
+          "explain": "Cộng thêm ba. Hai mươi mốt thêm ba được hai mươi tư.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "24",
+              "correct": true
+            },
+            {
+              "text": "25",
+              "correct": false
+            },
+            {
+              "text": "21",
+              "correct": false
+            },
+            {
+              "text": "27",
+              "correct": false
+            }
+          ],
+          "scene": {
+            "layout": "equation",
+            "text": "12 , 15 , 18 , 21 , ?"
+          }
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Chọn số tiếp theo",
+          "speak": "mười bảy, hai mươi lăm, ba mươi ba, bốn mươi mốt. Số tiếp theo là số nào?",
+          "explain": "Cộng thêm tám. Bốn mươi mốt thêm tám được bốn mươi chín.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "41",
+              "correct": false
+            },
+            {
+              "text": "50",
+              "correct": false
+            },
+            {
+              "text": "49",
+              "correct": true
+            },
+            {
+              "text": "57",
+              "correct": false
+            }
+          ],
+          "scene": {
+            "layout": "equation",
+            "text": "17 , 25 , 33 , 41 , ?"
+          }
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Chọn số tiếp theo",
+          "speak": "sáu mươi, năm mươi sáu, năm mươi hai, bốn mươi tám. Số tiếp theo là số nào?",
+          "explain": "Bớt bốn. Bốn mươi tám bớt bốn được bốn mươi tư.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "44",
+              "correct": true
+            },
+            {
+              "text": "45",
+              "correct": false
+            },
+            {
+              "text": "54",
+              "correct": false
+            },
+            {
+              "text": "48",
+              "correct": false
+            }
+          ],
+          "scene": {
+            "layout": "equation",
+            "text": "60 , 56 , 52 , 48 , ?"
+          }
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Chọn số tiếp theo",
+          "speak": "bảy mươi bảy, bảy mươi, sáu mươi ba, năm mươi sáu. Số tiếp theo là số nào?",
+          "explain": "Bớt bảy. Năm mươi sáu bớt bảy được bốn mươi chín.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "50",
+              "correct": false
+            },
+            {
+              "text": "59",
+              "correct": false
+            },
+            {
+              "text": "49",
+              "correct": true
+            },
+            {
+              "text": "56",
+              "correct": false
+            }
+          ],
+          "scene": {
+            "layout": "equation",
+            "text": "77 , 70 , 63 , 56 , ?"
+          }
+        },
+        {
+          "kind": "keypad",
+          "lang": "vi",
+          "prompt": "Điền số vào ô trống",
+          "speak": "Tìm số còn thiếu. số còn thiếu cộng mười tám bằng bốn mươi mốt",
+          "explain": "Hai mươi ba cộng mười tám bằng bốn mươi mốt. Bốn mươi mốt trừ mười tám được hai mươi ba.",
+          "scene": {
+            "layout": "equation",
+            "text": "? + 18 = 41"
+          },
+          "answer": 23,
+          "maxDigits": 2
+        },
+        {
+          "kind": "keypad",
+          "lang": "vi",
+          "prompt": "Điền số vào ô trống",
+          "speak": "Tìm số còn thiếu. ba mươi lăm cộng số còn thiếu bằng sáu mươi hai",
+          "explain": "Ba mươi lăm cộng hai mươi bảy bằng sáu mươi hai. Thêm hai mươi được năm mươi lăm, rồi thêm bảy được sáu mươi hai.",
+          "scene": {
+            "layout": "equation",
+            "text": "35 + ? = 62"
+          },
+          "answer": 27,
+          "maxDigits": 2
+        },
+        {
+          "kind": "keypad",
+          "lang": "vi",
+          "prompt": "Điền số vào ô trống",
+          "speak": "Tìm số còn thiếu. chín mươi trừ số còn thiếu bằng sáu mươi bốn",
+          "explain": "Chín mươi trừ hai mươi sáu bằng sáu mươi bốn. Bớt hai mươi được bảy mươi, rồi bớt sáu được sáu mươi bốn.",
+          "scene": {
+            "layout": "equation",
+            "text": "90 − ? = 64"
+          },
+          "answer": 26,
+          "maxDigits": 2
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Số nào khác các số còn lại?",
+          "speak": "Tìm số không cùng nhóm. mười bốn, hai mươi tám, ba mươi sáu, bốn mươi lăm",
+          "explain": "Mười bốn, hai mươi tám và ba mươi sáu là số chẵn. Bốn mươi lăm là số lẻ nên khác nhóm.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "45",
+              "correct": true
+            },
+            {
+              "text": "14",
+              "correct": false
+            },
+            {
+              "text": "28",
+              "correct": false
+            },
+            {
+              "text": "36",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Phép nào có kết quả lớn hơn?",
+          "speak": "Phép nào lớn hơn? hai mươi sáu cộng chín, hay bốn mươi trừ tám?",
+          "explain": "Hai mươi sáu cộng chín bằng ba mươi lăm. Bốn mươi trừ tám bằng ba mươi hai. Ba mươi lăm lớn hơn.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "26 + 9",
+              "correct": true
+            },
+            {
+              "text": "40 − 8",
+              "correct": false
+            }
+          ],
+          "variant": "cards"
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Phép nào có kết quả lớn hơn?",
+          "speak": "Phép nào lớn hơn? ba mươi cộng mười hai, hay năm mươi tám trừ mười một?",
+          "explain": "Ba mươi cộng mười hai bằng bốn mươi hai. Năm mươi tám trừ mười một bằng bốn mươi bảy. Bốn mươi bảy lớn hơn.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "30 + 12",
+              "correct": false
+            },
+            {
+              "text": "58 − 11",
+              "correct": true
+            }
+          ],
+          "variant": "cards"
+        }
+      ]
+    },
+    {
+      "id": "daily-2026-12-20-mon-number",
+      "child": "mon",
+      "subject": "math",
+      "category": "number",
+      "title": "Liền trước, liền sau, chẵn lẻ và đếm cách",
+      "icon": "🔢",
+      "questions": [
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Số liền trước của 58 là số nào?",
+          "speak": "Số liền trước của năm mươi tám là số nào?",
+          "explain": "Số liền trước của năm mươi tám là năm mươi bảy.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "56",
+              "correct": false
+            },
+            {
+              "text": "67",
+              "correct": false
+            },
+            {
+              "text": "57",
+              "correct": true
+            },
+            {
+              "text": "58",
+              "correct": false
+            }
+          ],
+          "scene": {
+            "layout": "equation",
+            "text": "58"
+          }
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Số liền sau của 99 là số nào?",
+          "speak": "Số liền sau của chín mươi chín là số nào?",
+          "explain": "Số liền sau của chín mươi chín là một trăm.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "99",
+              "correct": false
+            },
+            {
+              "text": "110",
+              "correct": false
+            },
+            {
+              "text": "98",
+              "correct": false
+            },
+            {
+              "text": "100",
+              "correct": true
+            }
+          ],
+          "scene": {
+            "layout": "equation",
+            "text": "99"
+          }
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Số liền trước của 110 là số nào?",
+          "speak": "Số liền trước của một trăm mười là số nào?",
+          "explain": "Số liền trước của một trăm mười là một trăm linh chín.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "119",
+              "correct": false
+            },
+            {
+              "text": "110",
+              "correct": false
+            },
+            {
+              "text": "108",
+              "correct": false
+            },
+            {
+              "text": "109",
+              "correct": true
+            }
+          ],
+          "scene": {
+            "layout": "equation",
+            "text": "110"
+          }
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Số 74 là số chẵn hay số lẻ?",
+          "speak": "Số bảy mươi tư là số chẵn hay số lẻ?",
+          "explain": "Hàng đơn vị là bốn, hết cặp, nên bảy mươi tư là số chẵn.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "Chẵn",
+              "correct": true
+            },
+            {
+              "text": "Lẻ",
+              "correct": false
+            }
+          ],
+          "scene": {
+            "layout": "pairs",
+            "count": 74
+          }
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Số 87 là số chẵn hay số lẻ?",
+          "speak": "Số tám mươi bảy là số chẵn hay số lẻ?",
+          "explain": "Hàng đơn vị là bảy, còn thừa một, nên tám mươi bảy là số lẻ.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "Chẵn",
+              "correct": false
+            },
+            {
+              "text": "Lẻ",
+              "correct": true
+            }
+          ],
+          "scene": {
+            "layout": "pairs",
+            "count": 87
+          }
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Số nào nhỏ nhất?",
+          "speak": "sáu mươi ba, hay ba mươi sáu, hay sáu mươi sáu. Số nào nhỏ nhất?",
+          "explain": "Ba mươi sáu nhỏ nhất.",
+          "columns": 3,
+          "choices": [
+            {
+              "text": "63",
+              "correct": false
+            },
+            {
+              "text": "36",
+              "correct": true
+            },
+            {
+              "text": "66",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Đếm cách 3. Số tiếp theo là số nào?",
+          "speak": "hai mươi mốt, hai mươi tư, hai mươi bảy, ba mươi. Đếm cách ba. Số tiếp theo là số nào?",
+          "explain": "Thêm ba được ba mươi ba.",
+          "columns": 3,
+          "choices": [
+            {
+              "text": "30",
+              "correct": false
+            },
+            {
+              "text": "33",
+              "correct": true
+            },
+            {
+              "text": "36",
+              "correct": false
+            },
+            {
+              "text": "43",
+              "correct": false
+            }
+          ],
+          "scene": {
+            "layout": "equation",
+            "text": "21 , 24 , 27 , 30 , ?"
+          }
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Đếm cách 10. Số tiếp theo là số nào?",
+          "speak": "hai mươi tư, ba mươi tư, bốn mươi tư, năm mươi tư. Đếm cách mười. Số tiếp theo là số nào?",
+          "explain": "Thêm mười được sáu mươi tư.",
+          "columns": 3,
+          "choices": [
+            {
+              "text": "65",
+              "correct": false
+            },
+            {
+              "text": "54",
+              "correct": false
+            },
+            {
+              "text": "64",
+              "correct": true
+            },
+            {
+              "text": "63",
+              "correct": false
+            }
+          ],
+          "scene": {
+            "layout": "equation",
+            "text": "24 , 34 , 44 , 54 , ?"
+          }
+        },
+        {
+          "kind": "keypad",
+          "lang": "vi",
+          "prompt": "Số này có bao nhiêu chục?",
+          "speak": "Nhìn các thanh chục. Có bao nhiêu chục?",
+          "explain": "Có ba chục. Số là ba mươi tám.",
+          "scene": {
+            "layout": "blocks",
+            "tens": 3,
+            "ones": 8
+          },
+          "answer": 3,
+          "maxDigits": 1
+        },
+        {
+          "kind": "keypad",
+          "lang": "vi",
+          "prompt": "Số này có bao nhiêu đơn vị?",
+          "speak": "Nhìn các khối lẻ. Có bao nhiêu đơn vị?",
+          "explain": "Có bốn đơn vị. Số là chín mươi tư.",
+          "scene": {
+            "layout": "blocks",
+            "tens": 9,
+            "ones": 4
+          },
+          "answer": 4,
+          "maxDigits": 1
+        }
+      ]
+    },
+    {
+      "id": "daily-2026-12-20-mon-geometry",
+      "child": "mon",
+      "subject": "math",
+      "category": "geometry",
+      "title": "Tên hình, cạnh, đỉnh, đối xứng và vị trí",
+      "icon": "🔷",
+      "questions": [
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Đây là hình gì?",
+          "speak": "Đây là hình gì?",
+          "explain": "Đây là hình chữ nhật.",
+          "scene": {
+            "layout": "shapes",
+            "shapes": [
+              {
+                "shape": "rectangle",
+                "color": "#3b82f6",
+                "size": 140
+              }
+            ]
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "hình tam giác",
+              "correct": false
+            },
+            {
+              "text": "hình lục giác",
+              "correct": false
+            },
+            {
+              "text": "hình vuông",
+              "correct": false
+            },
+            {
+              "text": "hình chữ nhật",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Đây là hình gì?",
+          "speak": "Đây là hình gì?",
+          "explain": "Đây là hình ngũ giác.",
+          "scene": {
+            "layout": "shapes",
+            "shapes": [
+              {
+                "shape": "pentagon",
+                "color": "#eab308",
+                "size": 140
+              }
+            ]
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "hình tròn",
+              "correct": false
+            },
+            {
+              "text": "hình thoi",
+              "correct": false
+            },
+            {
+              "text": "hình ngũ giác",
+              "correct": true
+            },
+            {
+              "text": "hình chữ nhật",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Đây là hình gì?",
+          "speak": "Đây là hình gì?",
+          "explain": "Đây là hình trái tim.",
+          "scene": {
+            "layout": "shapes",
+            "shapes": [
+              {
+                "shape": "heart",
+                "color": "#3b82f6",
+                "size": 140
+              }
+            ]
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "hình trái tim",
+              "correct": true
+            },
+            {
+              "text": "hình tam giác",
+              "correct": false
+            },
+            {
+              "text": "hình lục giác",
+              "correct": false
+            },
+            {
+              "text": "hình chữ nhật",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Hình này có mấy cạnh?",
+          "speak": "Đếm các cạnh. Hình này có mấy cạnh?",
+          "explain": "Hình lục giác có sáu cạnh.",
+          "scene": {
+            "layout": "shapes",
+            "shapes": [
+              {
+                "shape": "hexagon",
+                "color": "#a855f7",
+                "size": 140
+              }
+            ]
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "4",
+              "correct": false
+            },
+            {
+              "text": "3",
+              "correct": false
+            },
+            {
+              "text": "5",
+              "correct": false
+            },
+            {
+              "text": "6",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Hình này có mấy cạnh?",
+          "speak": "Đếm các cạnh. Hình này có mấy cạnh?",
+          "explain": "Hình vuông có bốn cạnh.",
+          "scene": {
+            "layout": "shapes",
+            "shapes": [
+              {
+                "shape": "square",
+                "color": "#3b82f6",
+                "size": 140
+              }
+            ]
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "2",
+              "correct": false
+            },
+            {
+              "text": "5",
+              "correct": false
+            },
+            {
+              "text": "6",
+              "correct": false
+            },
+            {
+              "text": "4",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Hình này có mấy đỉnh?",
+          "speak": "Đếm các đỉnh, là các mũi nhọn. Có mấy đỉnh?",
+          "explain": "Hình thoi có bốn đỉnh.",
+          "scene": {
+            "layout": "shapes",
+            "shapes": [
+              {
+                "shape": "diamond",
+                "color": "#ec4899",
+                "size": 140
+              }
+            ]
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "3",
+              "correct": false
+            },
+            {
+              "text": "4",
+              "correct": true
+            },
+            {
+              "text": "6",
+              "correct": false
+            },
+            {
+              "text": "5",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Hình này có mấy đỉnh?",
+          "speak": "Đếm các đỉnh, là các mũi nhọn. Có mấy đỉnh?",
+          "explain": "Hình tam giác có ba đỉnh.",
+          "scene": {
+            "layout": "shapes",
+            "shapes": [
+              {
+                "shape": "triangle",
+                "color": "#ec4899",
+                "size": 140
+              }
+            ]
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "5",
+              "correct": false
+            },
+            {
+              "text": "4",
+              "correct": false
+            },
+            {
+              "text": "6",
+              "correct": false
+            },
+            {
+              "text": "3",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Hai bên vạch đứt có giống nhau không?",
+          "speak": "Nhìn hai bên đường kẻ. Chúng có giống nhau không?",
+          "explain": "Hai bên giống nhau. Đây là đối xứng.",
+          "scene": {
+            "layout": "mirror",
+            "colors": [
+              "#ef4444",
+              "#3b82f6",
+              "#22c55e",
+              "#3b82f6",
+              "#ef4444"
+            ]
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "Có",
+              "correct": true
+            },
+            {
+              "text": "Không",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Hai bên vạch đứt có giống nhau không?",
+          "speak": "Nhìn hai bên đường kẻ. Chúng có giống nhau không?",
+          "explain": "Hai bên không giống nhau.",
+          "scene": {
+            "layout": "mirror",
+            "colors": [
+              "#ec4899",
+              "#3b82f6",
+              "#ec4899",
+              "#f97316",
+              "#22c55e"
+            ]
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "Có",
+              "correct": false
+            },
+            {
+              "text": "Không",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Con mèo ở bên nào?",
+          "speak": "Con mèo ở bên nào? Bên trái hay bên phải?",
+          "explain": "Con mèo ở bên phải.",
+          "scene": {
+            "layout": "sides",
+            "left": {
+              "emoji": "🍎"
+            },
+            "right": {
+              "emoji": "🐱"
+            }
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "Bên trái",
+              "correct": false
+            },
+            {
+              "text": "Bên phải",
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily-2026-12-20-mon-vi-tone",
+      "child": "mon",
+      "subject": "vietnamese",
+      "category": "spell",
+      "title": "Ôn dấu thanh: tô, đò, hổ, mũ, nụ, bố",
+      "icon": "🎵",
+      "questions": [
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Đánh vần rồi chọn tiếng đúng",
+          "speak": "tờ ô tô",
+          "explain": "Tờ ô tô.",
+          "scene": {
+            "layout": "equation",
+            "text": "t + ô"
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "dô",
+              "correct": false
+            },
+            {
+              "text": "tô",
+              "correct": true
+            },
+            {
+              "text": "tôn",
+              "correct": false
+            },
+            {
+              "text": "tộ",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Tranh này là tiếng nào?",
+          "speak": "Nhìn tranh. Chữ nào viết đúng?",
+          "explain": "Đờ o đo. Thêm dấu huyền thành đò.",
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "🚣"
+            ]
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "đèo",
+              "correct": false
+            },
+            {
+              "text": "tò",
+              "correct": false
+            },
+            {
+              "text": "đỏ",
+              "correct": false
+            },
+            {
+              "text": "đò",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Đánh vần rồi chọn tiếng đúng",
+          "speak": "hờ ô hô hỏi hổ",
+          "explain": "Hờ ô hô. Thêm dấu hỏi thành hổ.",
+          "scene": {
+            "layout": "equation",
+            "text": "h + ô + hỏi"
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "hồ",
+              "correct": false
+            },
+            {
+              "text": "hổ",
+              "correct": true
+            },
+            {
+              "text": "khổ",
+              "correct": false
+            },
+            {
+              "text": "hổi",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Tranh này là tiếng nào?",
+          "speak": "Nhìn tranh. Chữ nào viết đúng?",
+          "explain": "Mờ u mu. Thêm dấu ngã thành mũ.",
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "🧢"
+            ]
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "mũn",
+              "correct": false
+            },
+            {
+              "text": "mũ",
+              "correct": true
+            },
+            {
+              "text": "mu",
+              "correct": false
+            },
+            {
+              "text": "nũ",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Đánh vần rồi chọn tiếng đúng",
+          "speak": "nờ u nu nặng nụ",
+          "explain": "Nờ u nu. Thêm dấu nặng thành nụ.",
+          "scene": {
+            "layout": "equation",
+            "text": "n + u + nặng"
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "nịu",
+              "correct": false
+            },
+            {
+              "text": "nụ",
+              "correct": true
+            },
+            {
+              "text": "nu",
+              "correct": false
+            },
+            {
+              "text": "ngụ",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Đánh vần rồi chọn tiếng đúng",
+          "speak": "bờ ô bô sắc bố",
+          "explain": "Bờ ô bô. Thêm dấu sắc thành bố.",
+          "scene": {
+            "layout": "equation",
+            "text": "b + ô + sắc"
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "bổ",
+              "correct": false
+            },
+            {
+              "text": "nố",
+              "correct": false
+            },
+            {
+              "text": "bốc",
+              "correct": false
+            },
+            {
+              "text": "bố",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Nghe rồi chọn chữ viết đúng",
+          "speak": "Chọn chữ tô",
+          "explain": "Tờ ô tô.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "dô",
+              "correct": false
+            },
+            {
+              "text": "tồ",
+              "correct": false
+            },
+            {
+              "text": "tô",
+              "correct": true
+            },
+            {
+              "text": "tôn",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Tranh này là tiếng nào?",
+          "speak": "Nhìn tranh. Chữ nào viết đúng?",
+          "explain": "Nờ u nu. Thêm dấu nặng thành nụ.",
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "🌷"
+            ]
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "nụm",
+              "correct": false
+            },
+            {
+              "text": "nụ",
+              "correct": true
+            },
+            {
+              "text": "nu",
+              "correct": false
+            },
+            {
+              "text": "ngụ",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Đánh vần rồi chọn tiếng đúng",
+          "speak": "đờ o đo huyền đò",
+          "explain": "Đờ o đo. Thêm dấu huyền thành đò.",
+          "scene": {
+            "layout": "equation",
+            "text": "đ + o + huyền"
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "đò",
+              "correct": true
+            },
+            {
+              "text": "đòe",
+              "correct": false
+            },
+            {
+              "text": "đõ",
+              "correct": false
+            },
+            {
+              "text": "tò",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Nghe rồi chọn chữ viết đúng",
+          "speak": "Chọn chữ mũ",
+          "explain": "Mờ u mu. Thêm dấu ngã thành mũ.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "mu",
+              "correct": false
+            },
+            {
+              "text": "bũ",
+              "correct": false
+            },
+            {
+              "text": "mũng",
+              "correct": false
+            },
+            {
+              "text": "mũ",
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily-2026-12-20-mon-vi-van",
+      "child": "mon",
+      "subject": "vietnamese",
+      "category": "spell",
+      "title": "Vần inh, ich",
+      "icon": "👓",
+      "questions": [
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Đánh vần rồi chọn tiếng đúng",
+          "speak": "i nhờ inh. bờ inh binh huyền bình",
+          "explain": "Bờ inh binh. Thêm dấu huyền thành bình.",
+          "scene": {
+            "layout": "equation",
+            "text": "b + inh + huyền"
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "bành",
+              "correct": false
+            },
+            {
+              "text": "bình",
+              "correct": true
+            },
+            {
+              "text": "bỉnh",
+              "correct": false
+            },
+            {
+              "text": "nình",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Tiếng bình có vần gì?",
+          "speak": "Tiếng bình có vần gì?",
+          "explain": "Bờ inh binh. Thêm dấu huyền thành bình. Vần là inh: i nhờ inh.",
+          "scene": {
+            "layout": "digit",
+            "text": "bình"
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "im",
+              "correct": false
+            },
+            {
+              "text": "in",
+              "correct": false
+            },
+            {
+              "text": "anh",
+              "correct": false
+            },
+            {
+              "text": "inh",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Tranh này là tiếng nào?",
+          "speak": "Nhìn tranh. Chữ nào viết đúng?",
+          "explain": "Ca inh kinh. Thêm dấu sắc thành kính.",
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "👓"
+            ]
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "kính",
+              "correct": true
+            },
+            {
+              "text": "kí",
+              "correct": false
+            },
+            {
+              "text": "kĩnh",
+              "correct": false
+            },
+            {
+              "text": "hính",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Đánh vần rồi chọn tiếng đúng",
+          "speak": "i chờ ich. lờ ich lich nặng lịch",
+          "explain": "Lờ ich lich. Thêm dấu nặng thành lịch.",
+          "scene": {
+            "layout": "equation",
+            "text": "l + ich + nặng"
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "lịch",
+              "correct": true
+            },
+            {
+              "text": "lích",
+              "correct": false
+            },
+            {
+              "text": "rịch",
+              "correct": false
+            },
+            {
+              "text": "lị",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Tranh này là tiếng nào?",
+          "speak": "Nhìn tranh. Chữ nào viết đúng?",
+          "explain": "Lờ ich lich. Thêm dấu nặng thành lịch.",
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "📅"
+            ]
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "rịch",
+              "correct": false
+            },
+            {
+              "text": "lịnh",
+              "correct": false
+            },
+            {
+              "text": "lích",
+              "correct": false
+            },
+            {
+              "text": "lịch",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Tiếng xích có vần gì?",
+          "speak": "Tiếng xích có vần gì?",
+          "explain": "Xờ ich xich. Thêm dấu sắc thành xích. Vần là ich: i chờ ich.",
+          "scene": {
+            "layout": "digit",
+            "text": "xích"
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "ich",
+              "correct": true
+            },
+            {
+              "text": "it",
+              "correct": false
+            },
+            {
+              "text": "ach",
+              "correct": false
+            },
+            {
+              "text": "inh",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Nghe rồi chọn chữ viết đúng",
+          "speak": "Chọn chữ lính",
+          "explain": "Lờ inh linh. Thêm dấu sắc thành lính.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "lỉnh",
+              "correct": false
+            },
+            {
+              "text": "lính",
+              "correct": true
+            },
+            {
+              "text": "líu",
+              "correct": false
+            },
+            {
+              "text": "tính",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Đánh vần rồi chọn tiếng đúng",
+          "speak": "a nhờ anh. bờ anh banh sắc bánh",
+          "explain": "Bờ anh banh. Thêm dấu sắc thành bánh.",
+          "scene": {
+            "layout": "equation",
+            "text": "b + anh + sắc"
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "mánh",
+              "correct": false
+            },
+            {
+              "text": "bãnh",
+              "correct": false
+            },
+            {
+              "text": "bám",
+              "correct": false
+            },
+            {
+              "text": "bánh",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Tiếng sách có vần gì?",
+          "speak": "Tiếng sách có vần gì?",
+          "explain": "Sờ ach sach. Thêm dấu sắc thành sách. Vần là ach: a chờ ach.",
+          "scene": {
+            "layout": "digit",
+            "text": "sách"
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "anh",
+              "correct": false
+            },
+            {
+              "text": "ach",
+              "correct": true
+            },
+            {
+              "text": "ich",
+              "correct": false
+            },
+            {
+              "text": "ac",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Nghe rồi chọn chữ viết đúng",
+          "speak": "Chọn chữ tách",
+          "explain": "Tờ ach tach. Thêm dấu sắc thành tách.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "tách",
+              "correct": true
+            },
+            {
+              "text": "tác",
+              "correct": false
+            },
+            {
+              "text": "thách",
+              "correct": false
+            },
+            {
+              "text": "tạch",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily-2026-12-20-mon-vi-words",
+      "child": "mon",
+      "subject": "vietnamese",
+      "category": "words",
+      "title": "Thích, gạch, lạnh, sạch và câu ngắn",
+      "icon": "📚",
+      "questions": [
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Đánh vần rồi chọn tiếng đúng",
+          "speak": "i chờ ich. thờ ich thich sắc thích",
+          "explain": "Thờ ich thich. Thêm dấu sắc thành thích. Âm thờ viết bằng hai chữ t và h.",
+          "scene": {
+            "layout": "equation",
+            "text": "th + ich + sắc"
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "trích",
+              "correct": false
+            },
+            {
+              "text": "thịch",
+              "correct": false
+            },
+            {
+              "text": "thích",
+              "correct": true
+            },
+            {
+              "text": "thánh",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Tiếng thích bắt đầu bằng âm gì?",
+          "speak": "Tiếng thích bắt đầu bằng âm gì?",
+          "explain": "Thích bắt đầu bằng thờ, viết là th.",
+          "scene": {
+            "layout": "digit",
+            "text": "thích"
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "h",
+              "correct": false
+            },
+            {
+              "text": "t",
+              "correct": false
+            },
+            {
+              "text": "th",
+              "correct": true
+            },
+            {
+              "text": "tr",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Tranh này là tiếng nào?",
+          "speak": "Nhìn tranh. Chữ nào viết đúng?",
+          "explain": "Gờ ach gach. Thêm dấu nặng thành gạch.",
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "🧱"
+            ]
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "gạch",
+              "correct": true
+            },
+            {
+              "text": "cạch",
+              "correct": false
+            },
+            {
+              "text": "gách",
+              "correct": false
+            },
+            {
+              "text": "gạm",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Đánh vần rồi chọn tiếng đúng",
+          "speak": "a nhờ anh. lờ anh lanh nặng lạnh",
+          "explain": "Lờ anh lanh. Thêm dấu nặng thành lạnh.",
+          "scene": {
+            "layout": "equation",
+            "text": "l + anh + nặng"
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "lạnh",
+              "correct": true
+            },
+            {
+              "text": "lánh",
+              "correct": false
+            },
+            {
+              "text": "lạch",
+              "correct": false
+            },
+            {
+              "text": "rạnh",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Nghe rồi chọn chữ viết đúng",
+          "speak": "Chọn chữ sạch",
+          "explain": "Sờ ach sach. Thêm dấu nặng thành sạch.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "xạch",
+              "correct": false
+            },
+            {
+              "text": "sạ",
+              "correct": false
+            },
+            {
+              "text": "sạch",
+              "correct": true
+            },
+            {
+              "text": "sách",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Đánh vần rồi chọn tiếng đúng",
+          "speak": "a nhờ anh. chờ anh chanh",
+          "explain": "Chờ anh chanh. Âm chờ viết bằng hai chữ c và h.",
+          "scene": {
+            "layout": "equation",
+            "text": "ch + anh"
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "chanh",
+              "correct": true
+            },
+            {
+              "text": "chau",
+              "correct": false
+            },
+            {
+              "text": "chánh",
+              "correct": false
+            },
+            {
+              "text": "canh",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Tiếng khách bắt đầu bằng âm gì?",
+          "speak": "Tiếng khách bắt đầu bằng âm gì?",
+          "explain": "Khách bắt đầu bằng khờ, viết là kh.",
+          "scene": {
+            "layout": "digit",
+            "text": "khách"
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "kh",
+              "correct": true
+            },
+            {
+              "text": "c",
+              "correct": false
+            },
+            {
+              "text": "h",
+              "correct": false
+            },
+            {
+              "text": "k",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Từ nào đúng với tranh?",
+          "speak": "Nhìn tranh. Từ nào viết đúng?",
+          "explain": "Cái bình hoa. Bình có vần inh, hoa có vần oa.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "bịnh hoa",
+              "correct": false
+            },
+            {
+              "text": "bánh hoa",
+              "correct": false
+            },
+            {
+              "text": "bính hoa",
+              "correct": false
+            },
+            {
+              "text": "bình hoa",
+              "correct": true
+            }
+          ],
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "🏺",
+              "🌸"
+            ]
+          }
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Câu nào đúng với tranh?",
+          "speak": "Nhìn Mon và quyển sách. Câu nào đúng?",
+          "explain": "Mon thích đọc sách.",
+          "columns": 1,
+          "choices": [
+            {
+              "text": "Mon thích ăn bánh.",
+              "correct": false
+            },
+            {
+              "text": "Gin thích đọc sách.",
+              "correct": false
+            },
+            {
+              "text": "Mon thích đọc sách.",
+              "correct": true
+            },
+            {
+              "text": "Pom thích chạy nhanh.",
+              "correct": false
+            }
+          ],
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "👧",
+              "📚"
+            ]
+          }
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Câu nào đúng với tranh?",
+          "speak": "Nhìn Gin đang run. Câu nào đúng?",
+          "explain": "Gin thấy lạnh.",
+          "columns": 1,
+          "choices": [
+            {
+              "text": "Gin thấy lạnh.",
+              "correct": true
+            },
+            {
+              "text": "Pom ăn chanh.",
+              "correct": false
+            },
+            {
+              "text": "Gin thấy sạch.",
+              "correct": false
+            },
+            {
+              "text": "Mon thấy lạnh.",
+              "correct": false
+            }
+          ],
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "👦",
+              "🥶"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "daily-2026-12-20-mon-en",
+      "child": "mon",
+      "subject": "english",
+      "category": "sentences",
+      "title": "rainbow, bridge, and flower",
+      "icon": "🌈",
+      "level": 4,
+      "subtitle": "Read, listen, and spell",
+      "questions": [
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Read the word. Tap the picture.",
+          "speak": "Read this word.",
+          "explain": "It says rainbow.",
+          "columns": 3,
+          "scene": {
+            "layout": "digit",
+            "text": "rainbow"
+          },
+          "choices": [
+            {
+              "emoji": "🌈",
+              "label": "rainbow",
+              "correct": true
+            },
+            {
+              "emoji": "🌉",
+              "label": "bridge",
+              "correct": false
+            },
+            {
+              "emoji": "🌸",
+              "label": "flower",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Read the word. Tap the picture.",
+          "speak": "Read this word.",
+          "explain": "It says bridge.",
+          "columns": 3,
+          "scene": {
+            "layout": "digit",
+            "text": "bridge"
+          },
+          "choices": [
+            {
+              "emoji": "🌈",
+              "label": "rainbow",
+              "correct": false
+            },
+            {
+              "emoji": "🌉",
+              "label": "bridge",
+              "correct": true
+            },
+            {
+              "emoji": "🏰",
+              "label": "castle",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Read the word. Tap the picture.",
+          "speak": "Read this word.",
+          "explain": "It says flower.",
+          "columns": 3,
+          "scene": {
+            "layout": "digit",
+            "text": "flower"
+          },
+          "choices": [
+            {
+              "emoji": "☂️",
+              "label": "umbrella",
+              "correct": false
+            },
+            {
+              "emoji": "🌉",
+              "label": "bridge",
+              "correct": false
+            },
+            {
+              "emoji": "🌸",
+              "label": "flower",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "The rainbow is over the bridge.",
+          "speak": "The rainbow is over the bridge.",
+          "explain": "The rainbow is over the bridge.",
+          "columns": 3,
+          "choices": [
+            {
+              "emojis": [
+                "🌈",
+                "🌳"
+              ],
+              "label": "rainbow and tree",
+              "correct": false
+            },
+            {
+              "emojis": [
+                "🌸",
+                "🌉"
+              ],
+              "label": "flower and bridge",
+              "correct": false
+            },
+            {
+              "emojis": [
+                "🌈",
+                "🌉"
+              ],
+              "label": "rainbow and bridge",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "a or an?",
+          "speak": "a or an? Umbrella.",
+          "explain": "We say an umbrella.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "a",
+              "correct": false
+            },
+            {
+              "text": "an",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Where is the flower?",
+          "speak": "The flower is under the bridge. Where is the flower?",
+          "explain": "The flower is under the bridge.",
+          "columns": 3,
+          "choices": [
+            {
+              "text": "under",
+              "correct": true
+            },
+            {
+              "text": "on",
+              "correct": false
+            },
+            {
+              "text": "in",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "What is the opposite of hot?",
+          "speak": "What is the opposite of hot?",
+          "explain": "The opposite of hot is cold.",
+          "columns": 3,
+          "choices": [
+            {
+              "text": "hot",
+              "correct": false
+            },
+            {
+              "text": "cold",
+              "correct": true
+            },
+            {
+              "text": "slow",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "en",
+          "prompt": "Pick the plural.",
+          "speak": "What is the plural of bridge?",
+          "explain": "One bridge. Two bridges.",
+          "columns": 1,
+          "choices": [
+            {
+              "text": "bridges",
+              "correct": true
+            },
+            {
+              "text": "bridge",
+              "correct": false
+            },
+            {
+              "text": "bridgs",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "spell",
+          "lang": "en",
+          "word": "rainbow",
+          "prompt": "Listen and spell",
+          "speak": "Spell rainbow.",
+          "explain": "R A I N B O W spells rainbow."
+        },
+        {
+          "kind": "spell",
+          "lang": "en",
+          "word": "bridge",
+          "prompt": "Listen and spell",
+          "speak": "Spell bridge.",
+          "explain": "B R I D G E spells bridge."
+        }
+      ]
+    },
+    {
+      "id": "daily-2026-12-20-gin-vi",
+      "child": "gin",
+      "subject": "vietnamese",
+      "category": "letters",
+      "title": "Ôn chữ d, r, t, v, l",
+      "icon": "🔤",
+      "questions": [
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Chữ to này là chữ gì?",
+          "speak": "Đây là chữ gì?",
+          "explain": "Chữ d. Âm dờ.",
+          "columns": 2,
+          "scene": {
+            "layout": "digit",
+            "text": "d"
+          },
+          "choices": [
+            {
+              "text": "d",
+              "correct": true
+            },
+            {
+              "text": "q",
+              "correct": false
+            },
+            {
+              "text": "p",
+              "correct": false
+            },
+            {
+              "text": "b",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Nghe và chạm đúng chữ",
+          "speak": "dờ",
+          "explain": "Đó là chữ d, âm dờ.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "b",
+              "correct": false
+            },
+            {
+              "text": "d",
+              "correct": true
+            },
+            {
+              "text": "q",
+              "correct": false
+            },
+            {
+              "text": "đ",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Chữ to này là chữ gì?",
+          "speak": "Đây là chữ gì?",
+          "explain": "Chữ r. Âm rờ.",
+          "columns": 2,
+          "scene": {
+            "layout": "digit",
+            "text": "r"
+          },
+          "choices": [
+            {
+              "text": "r",
+              "correct": true
+            },
+            {
+              "text": "m",
+              "correct": false
+            },
+            {
+              "text": "n",
+              "correct": false
+            },
+            {
+              "text": "v",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Nghe và chạm đúng chữ",
+          "speak": "rờ",
+          "explain": "Đó là chữ r, âm rờ.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "v",
+              "correct": false
+            },
+            {
+              "text": "r",
+              "correct": true
+            },
+            {
+              "text": "o",
+              "correct": false
+            },
+            {
+              "text": "m",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Chữ to này là chữ gì?",
+          "speak": "Đây là chữ gì?",
+          "explain": "Chữ t. Âm tờ.",
+          "columns": 2,
+          "scene": {
+            "layout": "digit",
+            "text": "t"
+          },
+          "choices": [
+            {
+              "text": "h",
+              "correct": false
+            },
+            {
+              "text": "t",
+              "correct": true
+            },
+            {
+              "text": "l",
+              "correct": false
+            },
+            {
+              "text": "i",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Nghe và chạm đúng chữ",
+          "speak": "tờ",
+          "explain": "Đó là chữ t, âm tờ.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "i",
+              "correct": false
+            },
+            {
+              "text": "h",
+              "correct": false
+            },
+            {
+              "text": "t",
+              "correct": true
+            },
+            {
+              "text": "o",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Chữ to này là chữ gì?",
+          "speak": "Đây là chữ gì?",
+          "explain": "Chữ v. Âm vờ.",
+          "columns": 2,
+          "scene": {
+            "layout": "digit",
+            "text": "v"
+          },
+          "choices": [
+            {
+              "text": "v",
+              "correct": true
+            },
+            {
+              "text": "u",
+              "correct": false
+            },
+            {
+              "text": "x",
+              "correct": false
+            },
+            {
+              "text": "y",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Nghe và chạm đúng chữ",
+          "speak": "vờ",
+          "explain": "Đó là chữ v, âm vờ.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "y",
+              "correct": false
+            },
+            {
+              "text": "x",
+              "correct": false
+            },
+            {
+              "text": "v",
+              "correct": true
+            },
+            {
+              "text": "o",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Chữ to này là chữ gì?",
+          "speak": "Đây là chữ gì?",
+          "explain": "Chữ l. Âm lờ.",
+          "columns": 2,
+          "scene": {
+            "layout": "digit",
+            "text": "l"
+          },
+          "choices": [
+            {
+              "text": "h",
+              "correct": false
+            },
+            {
+              "text": "l",
+              "correct": true
+            },
+            {
+              "text": "t",
+              "correct": false
+            },
+            {
+              "text": "i",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Nghe và chạm đúng chữ",
+          "speak": "lờ",
+          "explain": "Đó là chữ l, âm lờ.",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "t",
+              "correct": false
+            },
+            {
+              "text": "o",
+              "correct": false
+            },
+            {
+              "text": "l",
+              "correct": true
+            },
+            {
+              "text": "h",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily-2026-12-20-gin-arith",
+      "child": "gin",
+      "subject": "math",
+      "category": "arithmetic",
+      "title": "Đếm đến mười, tìm nhóm và làm đủ số",
+      "icon": "🔟",
+      "questions": [
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Có bao nhiêu ngôi sao?",
+          "speak": "Đếm các ngôi sao. Có bao nhiêu?",
+          "explain": "Có bốn ngôi sao.",
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "⭐",
+              "⭐",
+              "⭐",
+              "⭐"
+            ]
+          },
+          "columns": 3,
+          "choices": [
+            {
+              "text": "4",
+              "correct": true
+            },
+            {
+              "text": "3",
+              "correct": false
+            },
+            {
+              "text": "5",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Có bao nhiêu ngôi sao?",
+          "speak": "Đếm các ngôi sao. Có bao nhiêu?",
+          "explain": "Có sáu ngôi sao.",
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "⭐",
+              "⭐",
+              "⭐",
+              "⭐",
+              "⭐",
+              "⭐"
+            ]
+          },
+          "columns": 3,
+          "choices": [
+            {
+              "text": "6",
+              "correct": true
+            },
+            {
+              "text": "5",
+              "correct": false
+            },
+            {
+              "text": "7",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Có bao nhiêu con cá?",
+          "speak": "Đếm các con cá. Có bao nhiêu?",
+          "explain": "Có hai con cá.",
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "🐟",
+              "🐟"
+            ]
+          },
+          "columns": 3,
+          "choices": [
+            {
+              "text": "2",
+              "correct": true
+            },
+            {
+              "text": "3",
+              "correct": false
+            },
+            {
+              "text": "1",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Có bao nhiêu ngôi sao?",
+          "speak": "Đếm các ngôi sao. Có bao nhiêu?",
+          "explain": "Có năm ngôi sao.",
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "⭐",
+              "⭐",
+              "⭐",
+              "⭐",
+              "⭐"
+            ]
+          },
+          "columns": 3,
+          "choices": [
+            {
+              "text": "5",
+              "correct": true
+            },
+            {
+              "text": "4",
+              "correct": false
+            },
+            {
+              "text": "6",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Nhóm nào có đúng 6 quả táo?",
+          "speak": "Tìm nhóm có sáu quả táo",
+          "explain": "Nhóm đúng có sáu quả táo.",
+          "scene": {
+            "layout": "digit",
+            "text": "6"
+          },
+          "columns": 3,
+          "choices": [
+            {
+              "emojis": [
+                "🍎",
+                "🍎",
+                "🍎",
+                "🍎",
+                "🍎",
+                "🍎"
+              ],
+              "correct": true
+            },
+            {
+              "emojis": [
+                "🍎",
+                "🍎",
+                "🍎",
+                "🍎"
+              ],
+              "correct": false
+            },
+            {
+              "emojis": [
+                "🍎",
+                "🍎",
+                "🍎",
+                "🍎",
+                "🍎"
+              ],
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Nhóm nào có đúng 8 quả táo?",
+          "speak": "Tìm nhóm có tám quả táo",
+          "explain": "Nhóm đúng có tám quả táo.",
+          "scene": {
+            "layout": "digit",
+            "text": "8"
+          },
+          "columns": 3,
+          "choices": [
+            {
+              "emojis": [
+                "🍎",
+                "🍎",
+                "🍎",
+                "🍎",
+                "🍎",
+                "🍎"
+              ],
+              "correct": false
+            },
+            {
+              "emojis": [
+                "🍎",
+                "🍎",
+                "🍎",
+                "🍎",
+                "🍎",
+                "🍎",
+                "🍎",
+                "🍎"
+              ],
+              "correct": true
+            },
+            {
+              "emojis": [
+                "🍎",
+                "🍎",
+                "🍎",
+                "🍎",
+                "🍎"
+              ],
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Nhóm nào có đúng 4 quả bóng bay?",
+          "speak": "Tìm nhóm có bốn quả bóng bay",
+          "explain": "Nhóm đúng có bốn quả bóng bay.",
+          "scene": {
+            "layout": "digit",
+            "text": "4"
+          },
+          "columns": 3,
+          "choices": [
+            {
+              "emojis": [
+                "🎈",
+                "🎈",
+                "🎈",
+                "🎈"
+              ],
+              "correct": true
+            },
+            {
+              "emojis": [
+                "🎈",
+                "🎈",
+                "🎈"
+              ],
+              "correct": false
+            },
+            {
+              "emojis": [
+                "🎈",
+                "🎈",
+                "🎈",
+                "🎈",
+                "🎈"
+              ],
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "maker",
+          "lang": "vi",
+          "prompt": "Làm đủ 4 ngôi sao",
+          "speak": "Hãy làm đủ bốn ngôi sao",
+          "explain": "Đủ bốn ngôi sao rồi.",
+          "emoji": "⭐",
+          "answer": 4
+        },
+        {
+          "kind": "maker",
+          "lang": "vi",
+          "prompt": "Làm đủ 5 ngôi sao",
+          "speak": "Hãy làm đủ năm ngôi sao",
+          "explain": "Đủ năm ngôi sao rồi.",
+          "emoji": "⭐",
+          "answer": 5
+        },
+        {
+          "kind": "maker",
+          "lang": "vi",
+          "prompt": "Làm đủ 6 chiếc xe",
+          "speak": "Hãy làm đủ sáu chiếc xe",
+          "explain": "Đủ sáu chiếc xe rồi.",
+          "emoji": "🚗",
+          "answer": 6
+        }
+      ]
+    },
+    {
+      "id": "daily-2026-12-20-gin-logic",
+      "child": "gin",
+      "subject": "math",
+      "category": "logic",
+      "title": "Quy luật màu và hình, hình giống và hình khác",
+      "icon": "🎨",
+      "questions": [
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Màu tiếp theo là màu nào?",
+          "speak": "Nhìn quy luật màu, chọn màu tiếp theo",
+          "explain": "Màu tiếp theo là màu tím.",
+          "scene": {
+            "layout": "pattern",
+            "pieces": [
+              {
+                "shape": "circle",
+                "color": "#a855f7"
+              },
+              {
+                "shape": "circle",
+                "color": "#eab308"
+              },
+              {
+                "shape": "circle",
+                "color": "#a855f7"
+              },
+              {
+                "shape": "circle",
+                "color": "#eab308"
+              },
+              {
+                "mystery": true
+              }
+            ]
+          },
+          "columns": 3,
+          "choices": [
+            {
+              "shape": "circle",
+              "color": "#eab308",
+              "size": 64,
+              "correct": false
+            },
+            {
+              "shape": "circle",
+              "color": "#ec4899",
+              "size": 64,
+              "correct": false
+            },
+            {
+              "shape": "circle",
+              "color": "#a855f7",
+              "size": 64,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Màu tiếp theo là màu nào?",
+          "speak": "Nhìn quy luật màu, chọn màu tiếp theo",
+          "explain": "Màu tiếp theo là màu vàng.",
+          "scene": {
+            "layout": "pattern",
+            "pieces": [
+              {
+                "shape": "circle",
+                "color": "#22c55e"
+              },
+              {
+                "shape": "circle",
+                "color": "#eab308"
+              },
+              {
+                "shape": "circle",
+                "color": "#3b82f6"
+              },
+              {
+                "shape": "circle",
+                "color": "#22c55e"
+              },
+              {
+                "mystery": true
+              }
+            ]
+          },
+          "columns": 3,
+          "choices": [
+            {
+              "shape": "circle",
+              "color": "#3b82f6",
+              "size": 64,
+              "correct": false
+            },
+            {
+              "shape": "circle",
+              "color": "#eab308",
+              "size": 64,
+              "correct": true
+            },
+            {
+              "shape": "circle",
+              "color": "#22c55e",
+              "size": 64,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Màu tiếp theo là màu nào?",
+          "speak": "Nhìn quy luật màu, chọn màu tiếp theo",
+          "explain": "Màu tiếp theo là màu cam.",
+          "scene": {
+            "layout": "pattern",
+            "pieces": [
+              {
+                "shape": "circle",
+                "color": "#f97316"
+              },
+              {
+                "shape": "circle",
+                "color": "#3b82f6"
+              },
+              {
+                "shape": "circle",
+                "color": "#f97316"
+              },
+              {
+                "shape": "circle",
+                "color": "#3b82f6"
+              },
+              {
+                "mystery": true
+              }
+            ]
+          },
+          "columns": 3,
+          "choices": [
+            {
+              "shape": "circle",
+              "color": "#f97316",
+              "size": 64,
+              "correct": true
+            },
+            {
+              "shape": "circle",
+              "color": "#ec4899",
+              "size": 64,
+              "correct": false
+            },
+            {
+              "shape": "circle",
+              "color": "#3b82f6",
+              "size": 64,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Hình tiếp theo là hình nào?",
+          "speak": "Nhìn quy luật hình, chọn hình tiếp theo",
+          "explain": "Hình tiếp theo là hình tròn.",
+          "scene": {
+            "layout": "pattern",
+            "pieces": [
+              {
+                "shape": "circle",
+                "color": "#3b82f6"
+              },
+              {
+                "shape": "triangle",
+                "color": "#3b82f6"
+              },
+              {
+                "shape": "circle",
+                "color": "#3b82f6"
+              },
+              {
+                "shape": "triangle",
+                "color": "#3b82f6"
+              },
+              {
+                "mystery": true
+              }
+            ]
+          },
+          "columns": 3,
+          "choices": [
+            {
+              "shape": "square",
+              "color": "#3b82f6",
+              "size": 64,
+              "correct": false
+            },
+            {
+              "shape": "triangle",
+              "color": "#3b82f6",
+              "size": 64,
+              "correct": false
+            },
+            {
+              "shape": "circle",
+              "color": "#3b82f6",
+              "size": 64,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Hình tiếp theo là hình nào?",
+          "speak": "Nhìn quy luật hình, chọn hình tiếp theo",
+          "explain": "Hình tiếp theo là hình tam giác.",
+          "scene": {
+            "layout": "pattern",
+            "pieces": [
+              {
+                "shape": "square",
+                "color": "#3b82f6"
+              },
+              {
+                "shape": "triangle",
+                "color": "#3b82f6"
+              },
+              {
+                "shape": "circle",
+                "color": "#3b82f6"
+              },
+              {
+                "shape": "square",
+                "color": "#3b82f6"
+              },
+              {
+                "mystery": true
+              }
+            ]
+          },
+          "columns": 3,
+          "choices": [
+            {
+              "shape": "triangle",
+              "color": "#3b82f6",
+              "size": 64,
+              "correct": true
+            },
+            {
+              "shape": "circle",
+              "color": "#3b82f6",
+              "size": 64,
+              "correct": false
+            },
+            {
+              "shape": "square",
+              "color": "#3b82f6",
+              "size": 64,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Hình tiếp theo là hình nào?",
+          "speak": "Nhìn quy luật hình, chọn hình tiếp theo",
+          "explain": "Hình tiếp theo là ngôi sao.",
+          "scene": {
+            "layout": "pattern",
+            "pieces": [
+              {
+                "shape": "star",
+                "color": "#3b82f6"
+              },
+              {
+                "shape": "circle",
+                "color": "#3b82f6"
+              },
+              {
+                "shape": "star",
+                "color": "#3b82f6"
+              },
+              {
+                "shape": "circle",
+                "color": "#3b82f6"
+              },
+              {
+                "mystery": true
+              }
+            ]
+          },
+          "columns": 3,
+          "choices": [
+            {
+              "shape": "star",
+              "color": "#3b82f6",
+              "size": 64,
+              "correct": true
+            },
+            {
+              "shape": "circle",
+              "color": "#3b82f6",
+              "size": 64,
+              "correct": false
+            },
+            {
+              "shape": "triangle",
+              "color": "#3b82f6",
+              "size": 64,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Chạm vào hình giống hình này",
+          "speak": "Tìm hình giống hình ở trên",
+          "explain": "Hình giống là hình ngôi sao.",
+          "scene": {
+            "layout": "shapes",
+            "shapes": [
+              {
+                "shape": "star",
+                "color": "#0ea5e9",
+                "size": 120
+              }
+            ]
+          },
+          "columns": 3,
+          "choices": [
+            {
+              "shape": "heart",
+              "color": "#f97316",
+              "size": 84,
+              "correct": false
+            },
+            {
+              "shape": "star",
+              "color": "#ec4899",
+              "size": 84,
+              "correct": true
+            },
+            {
+              "shape": "circle",
+              "color": "#eab308",
+              "size": 84,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Chạm vào hình giống hình này",
+          "speak": "Tìm hình giống hình ở trên",
+          "explain": "Hình giống là hình trái tim.",
+          "scene": {
+            "layout": "shapes",
+            "shapes": [
+              {
+                "shape": "heart",
+                "color": "#0ea5e9",
+                "size": 120
+              }
+            ]
+          },
+          "columns": 3,
+          "choices": [
+            {
+              "shape": "heart",
+              "color": "#ec4899",
+              "size": 84,
+              "correct": true
+            },
+            {
+              "shape": "diamond",
+              "color": "#3b82f6",
+              "size": 84,
+              "correct": false
+            },
+            {
+              "shape": "square",
+              "color": "#22c55e",
+              "size": 84,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Chạm vào cái khác",
+          "speak": "Chạm vào cái không giống các bạn",
+          "explain": "Màu khác là màu vàng.",
+          "columns": 2,
+          "choices": [
+            {
+              "shape": "heart",
+              "color": "#f97316",
+              "size": 78,
+              "correct": false
+            },
+            {
+              "shape": "heart",
+              "color": "#f97316",
+              "size": 78,
+              "correct": false
+            },
+            {
+              "shape": "heart",
+              "color": "#f97316",
+              "size": 78,
+              "correct": false
+            },
+            {
+              "shape": "heart",
+              "color": "#eab308",
+              "size": 78,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Chạm vào cái khác",
+          "speak": "Chạm vào cái không giống các bạn",
+          "explain": "Hình khác là hình tròn.",
+          "columns": 2,
+          "choices": [
+            {
+              "shape": "star",
+              "color": "#22c55e",
+              "size": 78,
+              "correct": false
+            },
+            {
+              "shape": "circle",
+              "color": "#22c55e",
+              "size": 78,
+              "correct": true
+            },
+            {
+              "shape": "star",
+              "color": "#22c55e",
+              "size": 78,
+              "correct": false
+            },
+            {
+              "shape": "star",
+              "color": "#22c55e",
+              "size": 78,
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily-2026-12-20-gin-number",
+      "child": "gin",
+      "subject": "math",
+      "category": "number",
+      "title": "So sánh, số tiếp theo và xếp số đến mười",
+      "icon": "⭐",
+      "questions": [
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Số nào lớn hơn?",
+          "speak": "Trong hai số này, số nào lớn hơn?",
+          "explain": "Mười lớn hơn.",
+          "variant": "cards",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "4",
+              "emojis": [
+                "⭐",
+                "⭐",
+                "⭐",
+                "⭐"
+              ],
+              "correct": false
+            },
+            {
+              "text": "10",
+              "emojis": [
+                "⭐",
+                "⭐",
+                "⭐",
+                "⭐",
+                "⭐",
+                "⭐",
+                "⭐",
+                "⭐",
+                "⭐",
+                "⭐"
+              ],
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Số nào lớn hơn?",
+          "speak": "Trong hai số này, số nào lớn hơn?",
+          "explain": "Bảy lớn hơn.",
+          "variant": "cards",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "7",
+              "emojis": [
+                "⭐",
+                "⭐",
+                "⭐",
+                "⭐",
+                "⭐",
+                "⭐",
+                "⭐"
+              ],
+              "correct": true
+            },
+            {
+              "text": "1",
+              "emojis": [
+                "⭐"
+              ],
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Số nào nhỏ hơn?",
+          "speak": "Trong hai số này, số nào nhỏ hơn?",
+          "explain": "Tám nhỏ hơn.",
+          "variant": "cards",
+          "columns": 2,
+          "choices": [
+            {
+              "text": "9",
+              "emojis": [
+                "⭐",
+                "⭐",
+                "⭐",
+                "⭐",
+                "⭐",
+                "⭐",
+                "⭐",
+                "⭐",
+                "⭐"
+              ],
+              "correct": false
+            },
+            {
+              "text": "8",
+              "emojis": [
+                "⭐",
+                "⭐",
+                "⭐",
+                "⭐",
+                "⭐",
+                "⭐",
+                "⭐",
+                "⭐"
+              ],
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Chọn số tiếp theo",
+          "speak": "hai, ba, bốn. Số tiếp theo là số nào?",
+          "explain": "Sau bốn là năm.",
+          "columns": 3,
+          "scene": {
+            "layout": "equation",
+            "text": "2 , 3 , 4 , ?"
+          },
+          "choices": [
+            {
+              "text": "5",
+              "correct": true
+            },
+            {
+              "text": "4",
+              "correct": false
+            },
+            {
+              "text": "6",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Chọn số tiếp theo",
+          "speak": "năm, sáu, bảy. Số tiếp theo là số nào?",
+          "explain": "Sau bảy là tám.",
+          "columns": 3,
+          "scene": {
+            "layout": "equation",
+            "text": "5 , 6 , 7 , ?"
+          },
+          "choices": [
+            {
+              "text": "8",
+              "correct": true
+            },
+            {
+              "text": "7",
+              "correct": false
+            },
+            {
+              "text": "9",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Chọn số tiếp theo",
+          "speak": "bảy, tám, chín. Số tiếp theo là số nào?",
+          "explain": "Sau chín là mười.",
+          "columns": 3,
+          "scene": {
+            "layout": "equation",
+            "text": "7 , 8 , 9 , ?"
+          },
+          "choices": [
+            {
+              "text": "8",
+              "correct": false
+            },
+            {
+              "text": "10",
+              "correct": true
+            },
+            {
+              "text": "9",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Gin đếm 8. Số sau là mấy?",
+          "speak": "Gin đếm tám. Số sau là mấy?",
+          "explain": "Sau tám là chín.",
+          "columns": 3,
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "🚒",
+              "🚒",
+              "🚒",
+              "🚒",
+              "🚒",
+              "🚒",
+              "🚒",
+              "🚒"
+            ]
+          },
+          "choices": [
+            {
+              "text": "9",
+              "correct": true
+            },
+            {
+              "text": "10",
+              "correct": false
+            },
+            {
+              "text": "8",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Gin đếm 9. Số sau là mấy?",
+          "speak": "Gin đếm chín. Số sau là mấy?",
+          "explain": "Sau chín là mười.",
+          "columns": 3,
+          "scene": {
+            "layout": "emojis",
+            "items": [
+              "⭐",
+              "⭐",
+              "⭐",
+              "⭐",
+              "⭐",
+              "⭐",
+              "⭐",
+              "⭐",
+              "⭐"
+            ]
+          },
+          "choices": [
+            {
+              "text": "8",
+              "correct": false
+            },
+            {
+              "text": "10",
+              "correct": true
+            },
+            {
+              "text": "9",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "lang": "vi",
+          "prompt": "Chạm từ số bé đến số lớn",
+          "speak": "Chạm số bé trước, rồi đến số lớn hơn",
+          "explain": "Thứ tự đúng là ba, sáu, chín.",
+          "tokens": [
+            {
+              "text": "3",
+              "order": 0
+            },
+            {
+              "text": "6",
+              "order": 1
+            },
+            {
+              "text": "9",
+              "order": 2
+            }
+          ]
+        },
+        {
+          "kind": "order",
+          "lang": "vi",
+          "prompt": "Chạm từ số bé đến số lớn",
+          "speak": "Chạm số bé trước, rồi đến số lớn hơn",
+          "explain": "Thứ tự đúng là hai, bảy, mười.",
+          "tokens": [
+            {
+              "text": "10",
+              "order": 2
+            },
+            {
+              "text": "2",
+              "order": 0
+            },
+            {
+              "text": "7",
+              "order": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily-2026-12-20-gin-geo",
+      "child": "gin",
+      "subject": "math",
+      "category": "geometry",
+      "title": "Hình, màu, to nhỏ và trên dưới",
+      "icon": "🔺",
+      "questions": [
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Chạm vào hình tròn",
+          "speak": "Chạm vào hình tròn",
+          "explain": "Đó là hình tròn.",
+          "columns": 3,
+          "choices": [
+            {
+              "shape": "triangle",
+              "color": "#f97316",
+              "size": 92,
+              "correct": false
+            },
+            {
+              "shape": "circle",
+              "color": "#ec4899",
+              "size": 92,
+              "correct": true
+            },
+            {
+              "shape": "square",
+              "color": "#eab308",
+              "size": 92,
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Chạm vào hình vuông",
+          "speak": "Chạm vào hình vuông",
+          "explain": "Đó là hình vuông.",
+          "columns": 3,
+          "choices": [
+            {
+              "shape": "triangle",
+              "color": "#3b82f6",
+              "size": 92,
+              "correct": false
+            },
+            {
+              "shape": "circle",
+              "color": "#eab308",
+              "size": 92,
+              "correct": false
+            },
+            {
+              "shape": "square",
+              "color": "#a855f7",
+              "size": 92,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Chạm vào hình tam giác",
+          "speak": "Chạm vào hình tam giác",
+          "explain": "Đó là hình tam giác.",
+          "columns": 3,
+          "choices": [
+            {
+              "shape": "circle",
+              "color": "#ec4899",
+              "size": 92,
+              "correct": false
+            },
+            {
+              "shape": "square",
+              "color": "#ec4899",
+              "size": 92,
+              "correct": false
+            },
+            {
+              "shape": "triangle",
+              "color": "#3b82f6",
+              "size": 92,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Chạm vào màu giống",
+          "speak": "Chạm vào màu giống hình này",
+          "explain": "Đây là màu xanh lá.",
+          "scene": {
+            "layout": "shapes",
+            "shapes": [
+              {
+                "shape": "circle",
+                "color": "#22c55e",
+                "size": 130
+              }
+            ]
+          },
+          "columns": 3,
+          "choices": [
+            {
+              "text": "xanh lá",
+              "color": "#22c55e",
+              "correct": true
+            },
+            {
+              "text": "hồng",
+              "color": "#ec4899",
+              "correct": false
+            },
+            {
+              "text": "xanh dương",
+              "color": "#3b82f6",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Chạm vào màu giống",
+          "speak": "Chạm vào màu giống hình này",
+          "explain": "Đây là màu đỏ.",
+          "scene": {
+            "layout": "shapes",
+            "shapes": [
+              {
+                "shape": "circle",
+                "color": "#ef4444",
+                "size": 130
+              }
+            ]
+          },
+          "columns": 3,
+          "choices": [
+            {
+              "text": "xanh lá",
+              "color": "#22c55e",
+              "correct": false
+            },
+            {
+              "text": "tím",
+              "color": "#a855f7",
+              "correct": false
+            },
+            {
+              "text": "đỏ",
+              "color": "#ef4444",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Cái nào to hơn?",
+          "speak": "Cái nào to hơn?",
+          "explain": "Cái to hơn là hình lớn hơn.",
+          "variant": "cards",
+          "columns": 2,
+          "choices": [
+            {
+              "shape": "circle",
+              "color": "#a855f7",
+              "size": 62,
+              "correct": false
+            },
+            {
+              "shape": "circle",
+              "color": "#a855f7",
+              "size": 120,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Cái nào nhỏ hơn?",
+          "speak": "Cái nào nhỏ hơn?",
+          "explain": "Cái nhỏ hơn là hình bé hơn.",
+          "variant": "cards",
+          "columns": 2,
+          "choices": [
+            {
+              "shape": "heart",
+              "color": "#22c55e",
+              "size": 120,
+              "correct": false
+            },
+            {
+              "shape": "heart",
+              "color": "#22c55e",
+              "size": 62,
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Pom đang ở đâu?",
+          "speak": "Pom đang ở đâu?",
+          "explain": "Pom ở phía dưới.",
+          "scene": {
+            "layout": "zones",
+            "zones": [
+              {
+                "emoji": "☁️"
+              },
+              {
+                "emoji": "🐶"
+              }
+            ]
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "Ở trên",
+              "correct": false
+            },
+            {
+              "text": "Ở dưới",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Ngôi sao đang ở đâu?",
+          "speak": "Ngôi sao đang ở đâu?",
+          "explain": "Ngôi sao ở phía trên.",
+          "scene": {
+            "layout": "zones",
+            "zones": [
+              {
+                "emoji": "⭐"
+              },
+              {
+                "emoji": "🐶"
+              }
+            ]
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "Ở trên",
+              "correct": true
+            },
+            {
+              "text": "Ở dưới",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "kind": "choice",
+          "lang": "vi",
+          "prompt": "Đám mây đang ở đâu?",
+          "speak": "Đám mây đang ở đâu?",
+          "explain": "Đám mây ở phía trên.",
+          "scene": {
+            "layout": "zones",
+            "zones": [
+              {
+                "emoji": "☁️"
+              },
+              {
+                "emoji": "🚗"
+              }
+            ]
+          },
+          "columns": 2,
+          "choices": [
+            {
+              "text": "Ở trên",
+              "correct": true
+            },
+            {
+              "text": "Ở dưới",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily-2026-12-20-gin-en-listen",
+      "child": "gin",
+      "subject": "english",
+      "category": "listen",
+      "title": "Tap what you hear",
+      "subtitle": "Colors, animals, heroes",
+      "icon": "🎧",
+      "questions": [],
+      "generator": "enListen",
+      "config": {
+        "set": "gin",
+        "count": 10,
+        "seed": "2026-12-20",
+        "choices": 4,
+        "gradual": false
+      }
+    },
+    {
+      "id": "daily-2026-12-20-mon-en-listen",
+      "child": "mon",
+      "subject": "english",
+      "category": "listen",
+      "title": "Tap what you hear",
+      "subtitle": "a red apple",
+      "icon": "🎧",
+      "questions": [],
+      "level": 1,
+      "generator": "enListen",
+      "config": {
+        "set": "mon",
+        "count": 10,
+        "seed": "2026-12-20",
+        "choices": 5,
+        "gradual": false
+      }
+    }
+  ]
+}

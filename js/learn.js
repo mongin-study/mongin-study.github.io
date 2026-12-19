@@ -404,7 +404,7 @@
       ["h", "oa", "ngang", "🌸"], ["l", "oa", "ngang", "🔊"], ["t", "oa", "huyền", "🏢"],
       ["c", "anh", "ngang", "🍲"], ["b", "anh", "sắc", "🍰"], ["x", "anh", "ngang", ""], ["l", "anh", "huyền", ""], ["c", "anh", "sắc", ""],
       ["r", "iu", "huyền", "🪓"], ["x", "iu", "sắc", ""], ["l", "iu", "sắc", ""],
-      ["s", "ach", "sắc", "📚"], ["t", "ach", "sắc", "☕"], ["c", "ach", "sắc", ""],
+      ["s", "ach", "sắc", "📚"], ["t", "ach", "sắc", "☕"], ["c", "ach", "sắc", ""], ["s", "ach", "nặng", "🧼"], ["g", "ach", "nặng", "🧱"], ["l", "anh", "nặng", "🥶"],
       ["b", "ông", "ngang", "🌼"], ["s", "ông", "ngang", "🏞️"], ["h", "ông", "huyền", "🌹"], ["l", "ông", "ngang", "🪶"], ["c", "ông", "hỏi", ""],
       ["b", "inh", "huyền", "🏺"], ["k", "inh", "sắc", "👓"], ["l", "inh", "sắc", "💂"], ["x", "inh", "ngang", ""], ["m", "inh", "huyền", ""]
     ],
@@ -432,7 +432,7 @@
       ["th", "ơt", "sắc", ""], ["th", "ưc", "sắc", ""],
       ["ch", "âm", "nặng", ""], ["th", "êm", "ngang", ""],
       ["th", "âp", "sắc", ""], ["nh", "âp", "sắc", ""], ["tr", "êu", "ngang", ""], ["kh", "êu", "huyền", ""],
-      ["ch", "anh", "ngang", "🍋"], ["tr", "anh", "ngang", "🖼️"], ["nh", "anh", "ngang", ""], ["th", "anh", "ngang", ""],
+      ["kh", "ach", "sắc", ""], ["ch", "anh", "ngang", "🍋"], ["tr", "anh", "ngang", "🖼️"], ["nh", "anh", "ngang", ""], ["th", "anh", "ngang", ""],
       ["ph", "ô", "sắc", "🏙️"],
       ["th", "ông", "ngang", "🌲"], ["tr", "ông", "sắc", "🥁"], ["th", "ang", "ngang", "🪜"], ["gi", "un", "ngang", "🪱"], ["gh", "im", "ngang", "📌"]
     ]
