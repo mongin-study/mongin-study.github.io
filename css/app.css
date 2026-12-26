@@ -2897,3 +2897,192 @@ body:has(.shell[data-screen="home"]) {
   .hunt-done .topbar, .train-done .topbar,
   .hunt-done .result-actions, .train-done .result-actions { grid-column: 1 / -1; }
 }
+
+
+/* Ghép câu phép thuật của Elsa và Pom (Mon) */
+.gc-entry { background: linear-gradient(135deg, #e0f2fe, #f3e8ff); }
+.gc-play { display: flex; flex-direction: column; gap: 10px; }
+.gc-head-row { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.gc-lang-pill {
+  font-size: 13px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+.gc-lang-pill.is-en { background: #ede9fe; color: #6d28d9; }
+.gc-prompt { margin: 0; font-size: clamp(18px, 4.4vw, 24px); }
+.gc-scene {
+  width: min(100%, 460px);
+  margin: 0 auto;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+.gc-scene.is-preview { filter: saturate(0.75) brightness(0.98); }
+.gc-scene.is-bloom { transform: scale(1.03); filter: saturate(1.12); box-shadow: 0 12px 28px rgba(14, 165, 233, 0.28); }
+.gc-svg { width: 100%; height: auto; display: block; }
+.gc-tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2.5px dashed #7dd3fc;
+  min-height: 68px;
+  width: min(100%, 520px);
+  margin: 0 auto;
+}
+.gc-tray.is-wiggle { animation: hunt-wiggle 0.38s ease; border-color: #fb923c; }
+.gc-tray.is-solved { border-style: solid; border-color: #22c55e; background: #f0fdf4; }
+.gc-slot {
+  min-width: 74px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  border: 2px dashed #bae6fd;
+  background: #f0f9ff;
+  color: #64748b;
+  font-weight: 800;
+  font-size: clamp(16px, 4vw, 21px);
+  touch-action: manipulation;
+}
+.gc-slot.is-filled {
+  border-style: solid;
+  border-color: #0284c7;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 3px 0 #7dd3fc;
+}
+.gc-slot.is-locked {
+  border-color: #22c55e;
+  background: #dcfce7;
+  color: #166534;
+  box-shadow: 0 3px 0 #86efac;
+}
+.gc-bank {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: min(100%, 520px);
+  margin: 0 auto;
+}
+.gc-tile {
+  min-width: 82px;
+  min-height: 52px;
+  padding: 10px 18px;
+  border-radius: 16px;
+  border: 2px solid #c4b5fd;
+  background: linear-gradient(180deg, #ffffff, #f5f3ff);
+  color: #1e1b4b;
+  font-weight: 800;
+  font-size: clamp(17px, 4.2vw, 22px);
+  box-shadow: 0 4px 0 #a78bfa;
+  touch-action: manipulation;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+.gc-tile:active { transform: translateY(2px); }
+.gc-tile.is-used { opacity: 0.28; box-shadow: none; }
+.gc-help { text-align: center; margin: 0; }
+.gc-next { align-self: center; min-width: 180px; }
+
+/* Mắt thần siêu anh hùng — I Spy! (Gin) */
+.spy-entry { background: linear-gradient(135deg, #fef3c7, #dbeafe); }
+.spy-play { display: flex; flex-direction: column; gap: 10px; }
+.spy-prompt-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: min(100%, 560px);
+  margin: 0 auto;
+}
+.spy-hear-btn {
+  flex: 0 0 auto;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 0;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #ffffff;
+  font-size: 26px;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.32);
+  display: grid;
+  place-items: center;
+  touch-action: manipulation;
+}
+.spy-prompt { margin: 0; font-size: clamp(20px, 5vw, 28px); text-align: left; }
+.spy-board {
+  position: relative;
+  width: min(100%, 560px);
+  aspect-ratio: 3 / 2;
+  margin: 0 auto;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  background: #dbeafe;
+}
+.spy-bg { position: absolute; inset: 0; pointer-events: none; }
+.spy-bg svg { width: 100%; height: 100%; display: block; }
+.spy-obj {
+  position: absolute;
+  border: 0;
+  padding: 2px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.28s ease, opacity 0.28s ease, filter 0.28s ease;
+  z-index: 2;
+}
+.spy-obj svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 3px 4px rgba(15, 23, 42, 0.18)); }
+.spy-obj:active { transform: scale(0.94); }
+.spy-obj.is-wiggle { animation: hunt-wiggle 0.38s ease; }
+.spy-obj.is-dim { opacity: 0.35; filter: saturate(0.5); }
+.spy-obj.is-found {
+  z-index: 5;
+  transform: scale(1.42);
+  filter: drop-shadow(0 0 18px rgba(250, 204, 21, 0.95));
+}
+.spy-celebrate {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 6;
+  display: flex;
+  gap: 6px;
+  font-size: clamp(28px, 6vw, 40px);
+  pointer-events: none;
+  animation: spy-pop 0.4s ease;
+}
+@keyframes spy-pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.spy-help { text-align: center; margin: 0; }
+.spy-next { align-self: center; min-width: 180px; }
+
+.gc-done, .spy-done {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 8px);
+}
+.gc-done h2, .spy-done h2 { margin: 0; font-size: clamp(22px, 5vw, 32px); }
+.gc-done .lede, .spy-done .lede,
+.gc-done .fine, .spy-done .fine,
+.gc-done .result-stars, .spy-done .result-stars { margin: 0; }
+.gc-done .result-photo, .spy-done .result-photo { width: min(22vh, 120px); }
+.gc-done .result-art .illu, .spy-done .result-art .illu { width: min(22vh, 96px); }
+
+@media (orientation: landscape) and (max-height: 820px) {
+  .spy-board { width: min(100%, calc((100dvh - 190px) * 1.5), 560px); }
+  .gc-scene { width: min(100%, 340px); }
+  .gc-done, .spy-done { display: grid; grid-template-columns: auto 1fr; align-items: center; }
+  .gc-done .topbar, .spy-done .topbar,
+  .gc-done .result-actions, .spy-done .result-actions { grid-column: 1 / -1; }
+}

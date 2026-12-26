@@ -103,6 +103,8 @@
     if (parts[0] === "cho-pom" && knownChild(parts[1])) return { name: "cho-pom", child: parts[1] };
     if (parts[0] === "san-sao" && knownChild(parts[1])) return { name: "san-sao", child: parts[1] };
     if (parts[0] === "tau-mau" && knownChild(parts[1])) return { name: "tau-mau", child: parts[1] };
+    if (parts[0] === "ghep-cau" && knownChild(parts[1])) return { name: "ghep-cau", child: parts[1] };
+    if (parts[0] === "mat-than" && knownChild(parts[1])) return { name: "mat-than", child: parts[1] };
     if (parts[0] === "play" && parts[1]) return { name: "play", id: decodeURIComponent(parts[1]) };
     if (parts[0] === "board" && knownChild(parts[1])) return { name: "board", child: parts[1] };
     if (parts[0] === "parents") return { name: "parents" };
@@ -486,6 +488,7 @@
     if (subject === "english" && child === "gin" && HV.choPom) ids.push("cho-pom");
     if (subject === "khampha" && child === "mon" && HV.sanSao) ids.push("san-sao");
     if (subject === "english" && child === "gin" && HV.tauMau) ids.push("tau-mau");
+    if (subject === "english" && child === "gin" && HV.matThan) ids.push("mat-than");
     return ids;
   }
 
@@ -512,6 +515,7 @@
     if (subject === "english" && category === "listen" && child === "gin" && HV.choPom) ids.push("cho-pom");
     if (subject === "khampha" && category === "chess" && child === "mon" && HV.sanSao) ids.push("san-sao");
     if (subject === "english" && category === "listen" && child === "gin" && HV.tauMau) ids.push("tau-mau");
+    if (subject === "english" && category === "listen" && child === "gin" && HV.matThan) ids.push("mat-than");
     return ids;
   }
 
@@ -611,7 +615,7 @@
     return rail;
   }
 
-  var FRESH_PLAY = { "tach-so": true, "noi-hinh": true, "cho-pom": true, "tau-mau": true };
+  var FRESH_PLAY = { "tach-so": true, "noi-hinh": true, "cho-pom": true, "tau-mau": true, "ghep-cau": true, "mat-than": true };
 
   function tidyPlayCard(card) {
     if (!card) return null;
@@ -635,11 +639,11 @@
     var groups = child === "gin"
       ? [
         { title: "Đếm & chơi", big: true, mods: [HV.nhaSo, HV.noiSo, HV.demTranh, HV.maHinh, HV.tangram, HV.shop, HV.choPom] },
-        { title: "Nghe & hình", big: true, mods: [HV.coloring, HV.calls, HV.weather, HV.balloons, HV.tauMau, HV.memory, HV.stickers] }
+        { title: "Nghe & hình", big: true, mods: [HV.coloring, HV.calls, HV.weather, HV.balloons, HV.tauMau, HV.matThan, HV.memory, HV.stickers] }
       ]
       : [
         { title: "Toán & Tư duy", mods: [HV.nhaSo, HV.tachSo, HV.noiSo, HV.demTranh, HV.maHinh, HV.tangram, HV.shop, HV.mirror] },
-        { title: "Kể chuyện & Sáng tạo", mods: [HV.story, HV.stickers, HV.memory] },
+        { title: "Kể chuyện & Sáng tạo", mods: [HV.story, HV.ghepCau, HV.stickers, HV.memory] },
         { title: "Luyện nghe & Hình ảnh", mods: [HV.coloring, HV.graph, HV.noiHinh] }
       ];
     var wrap = el("div", { class: "play-groups" });
@@ -1124,6 +1128,10 @@
     if (subject === "english" && category === "listen" && HV.tauMau) {
       var trainLesson = HV.tauMau.lesson(child);
       if (trainLesson) list.appendChild(trainLesson);
+    }
+    if (subject === "english" && category === "listen" && HV.matThan) {
+      var spyLesson = HV.matThan.lesson(child);
+      if (spyLesson) list.appendChild(spyLesson);
     }
     if (child === "mon" && HV.bandOf) {
       ["timo", "high", "mid", "basic"].forEach(function (bandId) {
@@ -1846,6 +1854,8 @@
     else if (route.name === "cho-pom" && HV.choPom) shell.appendChild(HV.choPom.view(route.child));
     else if (route.name === "san-sao" && HV.sanSao) shell.appendChild(HV.sanSao.view(route.child));
     else if (route.name === "tau-mau" && HV.tauMau) shell.appendChild(HV.tauMau.view(route.child));
+    else if (route.name === "ghep-cau" && HV.ghepCau) shell.appendChild(HV.ghepCau.view(route.child));
+    else if (route.name === "mat-than" && HV.matThan) shell.appendChild(HV.matThan.view(route.child));
     else if (route.name === "parents") shell.appendChild(viewParents());
     else shell.appendChild(viewHome());
     root.appendChild(shell);
