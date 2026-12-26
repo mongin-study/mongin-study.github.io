@@ -331,7 +331,8 @@
     "ươi": ["ư ơ i ươi", 1], "iêu": ["i ê u iêu", 1],
     "iên": ["i ê nờ iên", 1], "ương": ["ư ơ ngờ ương", 1],
     "ươn": ["ư ơ nờ ươn", 1], "iêng": ["i ê ngờ iêng", 1],
-    "uôn": ["u ô nờ uôn", 1], "uôc": ["u ô cờ uôc", 1]
+    "uôn": ["u ô nờ uôn", 1], "uôc": ["u ô cờ uôc", 1],
+    "uyên": ["u y ê nờ uyên", 2], "uyêt": ["u y ê tờ uyêt", 2]
   };
   // Near-miss rhymes used as wrong answers in the "Tiếng … có vần gì?" question,
   // so a mistake shows which sound she mixed up.
@@ -366,7 +367,8 @@
     "ươi": ["uôi", "ơi", "ưa", "ôi"], "iêu": ["êu", "iu", "ia", "eo"],
     "iên": ["ên", "in", "iêu", "iêng"], "ương": ["ươn", "ươi", "ưng", "uông"],
     "ươn": ["ương", "ươi", "ơn", "uôn"], "iêng": ["iên", "iêu", "ăng", "ên"],
-    "uôn": ["uôi", "uông", "ôn", "ươn"], "uôc": ["uôn", "uôi", "ôc", "uc"]
+    "uôn": ["uôi", "uông", "ôn", "ươn"], "uôc": ["uôn", "uôi", "ôc", "uc"],
+    "uyên": ["iên", "uôn", "uyêt", "ên"], "uyêt": ["uyên", "êt", "ut", "uc"]
   };
   // Rhymes ending in c, ch, p, t only take dấu sắc or nặng, so wrong answers
   // built from other tones would not be real words.
@@ -428,6 +430,8 @@
       ["t", "iêng", "sắc", ""], ["m", "iêng", "nặng", "👄"], ["s", "iêng", "ngang", ""],
       ["b", "uôn", "huyền", "😔"], ["c", "uôn", "sắc", ""], ["m", "uôn", "sắc", ""], ["c", "uôn", "nặng", "🧻"], ["l", "uôn", "ngang", ""],
       ["c", "uôc", "sắc", "⛏️"], ["g", "uôc", "sắc", ""], ["b", "uôc", "nặng", ""],
+      ["h", "uyên", "huyền", ""], ["l", "uyên", "nặng", ""], ["d", "uyên", "ngang", ""],
+      ["t", "uyêt", "sắc", "❄️"], ["t", "uyêt", "nặng", ""],
       ["x", "oai", "huyền", "🥭"], ["l", "oai", "huyền", ""], ["x", "uông", "sắc", ""], ["m", "uông", "sắc", ""], ["c", "uông", "sắc", ""], ["l", "uông", "sắc", ""]
     ],
     ghep: [
@@ -457,7 +461,8 @@
       ["kh", "ach", "sắc", ""], ["ch", "anh", "ngang", "🍋"], ["tr", "anh", "ngang", "🖼️"], ["nh", "anh", "ngang", ""], ["th", "anh", "ngang", ""],
       ["ph", "ô", "sắc", "🏙️"], ["nh", "ân", "ngã", "💍"], ["gi", "ương", "huyền", "🛏️"], ["tr", "ai", "sắc", ""], ["ch", "iêng", "ngang", ""],
       ["tr", "ương", "huyền", "🏫"], ["kh", "iên", "ngang", "🛡️"], ["ch", "iêu", "huyền", "🌇"], ["ng", "ươi", "huyền", "🧑"], ["th", "ông", "ngang", "🌲"], ["tr", "ông", "sắc", "🥁"], ["th", "ang", "ngang", "🪜"], ["ch", "uôi", "sắc", "🍌"], ["kh", "oai", "ngang", "🥔"], ["ng", "oai", "huyền", ""], ["ch", "uông", "ngang", "🔔"], ["ch", "uông", "huyền", ""], ["ch", "up", "nặng", ""], ["th", "up", "sắc", ""], ["gi", "un", "ngang", "🪱"], ["gh", "im", "ngang", "📌"],
-      ["th", "uôc", "sắc", "💊"]
+      ["th", "uôc", "sắc", "💊"],
+      ["th", "uyên", "huyền", "⛵"], ["ch", "uyên", "nặng", ""], ["ch", "uyên", "huyền", ""]
     ]
   };
 
