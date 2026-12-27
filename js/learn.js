@@ -293,12 +293,12 @@
   var ONSET_NAME = {
     "": "", b: "bờ", c: "cờ", k: "ca", d: "dờ", "đ": "đờ", g: "gờ", gh: "gờ", h: "hờ", l: "lờ", m: "mờ",
     n: "nờ", p: "pờ", r: "rờ", s: "sờ", t: "tờ", v: "vờ", x: "xờ", ch: "chờ", nh: "nhờ", th: "thờ", kh: "khờ",
-    ph: "phờ", ng: "ngờ", tr: "trờ", gi: "di", qu: "quờ"
+    ph: "phờ", ng: "ngờ", ngh: "ngờ", tr: "trờ", gi: "di", qu: "quờ"
   };
   var ONSET_LOOKALIKE = {
     ch: ["tr", "c", "nh"], nh: ["n", "ng", "h"], th: ["t", "tr", "h"], kh: ["k", "h", "c"],
     ph: ["p", "b", "h"], k: ["c", "kh", "h"], ng: ["n", "nh", "gh"], tr: ["ch", "t", "r"], gi: ["d", "g", "r"],
-    gh: ["g", "ng", "h"], p: ["b", "ph", "d"], s: ["x", "ch", "t"], h: ["kh", "n", "l"], n: ["m", "l", "ng"], t: ["đ", "th", "d"], l: ["n", "r", "t"], m: ["n", "b", "ng"], c: ["g", "t", "đ"], g: ["c", "d", "đ"], qu: ["c", "k", "h"], x: ["s", "c", "k"], r: ["d", "gi", "l"], d: ["đ", "b", "p"], "đ": ["d", "b", "t"]
+    gh: ["g", "ng", "h"], ngh: ["ng", "nh", "gh"], p: ["b", "ph", "d"], s: ["x", "ch", "t"], h: ["kh", "n", "l"], n: ["m", "l", "ng"], t: ["đ", "th", "d"], l: ["n", "r", "t"], m: ["n", "b", "ng"], c: ["g", "t", "đ"], g: ["c", "d", "đ"], qu: ["c", "k", "h"], x: ["s", "c", "k"], r: ["d", "gi", "l"], d: ["đ", "b", "p"], "đ": ["d", "b", "t"]
   };
   var RHYME_INFO = {
     a: ["a", 0], e: ["e", 0], "ê": ["ê", 0], i: ["i", 0], o: ["o", 0], "ô": ["ô", 0], "ơ": ["ơ", 0], u: ["u", 0], "ư": ["ư", 0],
@@ -332,7 +332,8 @@
     "iên": ["i ê nờ iên", 1], "ương": ["ư ơ ngờ ương", 1],
     "ươn": ["ư ơ nờ ươn", 1], "iêng": ["i ê ngờ iêng", 1],
     "uôn": ["u ô nờ uôn", 1], "uôc": ["u ô cờ uôc", 1],
-    "uyên": ["u y ê nờ uyên", 2], "uyêt": ["u y ê tờ uyêt", 2]
+    "uyên": ["u y ê nờ uyên", 2], "uyêt": ["u y ê tờ uyêt", 2],
+    "ươc": ["ư ơ cờ ươc", 1], "uôt": ["u ô tờ uôt", 1]
   };
   // Near-miss rhymes used as wrong answers in the "Tiếng … có vần gì?" question,
   // so a mistake shows which sound she mixed up.
@@ -368,7 +369,8 @@
     "iên": ["ên", "in", "iêu", "iêng"], "ương": ["ươn", "ươi", "ưng", "uông"],
     "ươn": ["ương", "ươi", "ơn", "uôn"], "iêng": ["iên", "iêu", "ăng", "ên"],
     "uôn": ["uôi", "uông", "ôn", "ươn"], "uôc": ["uôn", "uôi", "ôc", "uc"],
-    "uyên": ["iên", "uôn", "uyêt", "ên"], "uyêt": ["uyên", "êt", "ut", "uc"]
+    "uyên": ["iên", "uôn", "uyêt", "ên"], "uyêt": ["uyên", "êt", "ut", "uc"],
+    "ươc": ["ươn", "ương", "ươi", "uôc"], "uôt": ["uôc", "uôn", "uôi", "ôt"]
   };
   // Rhymes ending in c, ch, p, t only take dấu sắc or nặng, so wrong answers
   // built from other tones would not be real words.
@@ -432,6 +434,7 @@
       ["c", "uôc", "sắc", "⛏️"], ["g", "uôc", "sắc", ""], ["b", "uôc", "nặng", ""],
       ["h", "uyên", "huyền", ""], ["l", "uyên", "nặng", ""], ["d", "uyên", "ngang", ""],
       ["t", "uyêt", "sắc", "❄️"], ["t", "uyêt", "nặng", ""],
+      ["n", "ươc", "sắc", "💧"], ["b", "ươc", "sắc", "👣"], ["đ", "ươc", "nặng", ""], ["ch", "uôt", "nặng", "🐭"], ["s", "uôt", "sắc", ""], ["t", "uôt", "nặng", ""], ["n", "uôt", "sắc", ""],
       ["x", "oai", "huyền", "🥭"], ["l", "oai", "huyền", ""], ["x", "uông", "sắc", ""], ["m", "uông", "sắc", ""], ["c", "uông", "sắc", ""], ["l", "uông", "sắc", ""]
     ],
     ghep: [
@@ -461,7 +464,8 @@
       ["kh", "ach", "sắc", ""], ["ch", "anh", "ngang", "🍋"], ["tr", "anh", "ngang", "🖼️"], ["nh", "anh", "ngang", ""], ["th", "anh", "ngang", ""],
       ["ph", "ô", "sắc", "🏙️"], ["nh", "ân", "ngã", "💍"], ["gi", "ương", "huyền", "🛏️"], ["tr", "ai", "sắc", ""], ["ch", "iêng", "ngang", ""],
       ["tr", "ương", "huyền", "🏫"], ["kh", "iên", "ngang", "🛡️"], ["ch", "iêu", "huyền", "🌇"], ["ng", "ươi", "huyền", "🧑"], ["th", "ông", "ngang", "🌲"], ["tr", "ông", "sắc", "🥁"], ["th", "ang", "ngang", "🪜"], ["ch", "uôi", "sắc", "🍌"], ["kh", "oai", "ngang", "🥔"], ["ng", "oai", "huyền", ""], ["ch", "uông", "ngang", "🔔"], ["ch", "uông", "huyền", ""], ["ch", "up", "nặng", ""], ["th", "up", "sắc", ""], ["gi", "un", "ngang", "🪱"], ["gh", "im", "ngang", "📌"],
-      ["th", "uôc", "sắc", "💊"],
+      ["th", "uôc", "sắc", "💊"], ["th", "ươc", "sắc", "📏"],
+      ["ngh", "e", "ngang", ""], ["ngh", "e", "sắc", ""], ["ngh", "i", "hỏi", ""], ["ngh", "ê", "huyền", ""],
       ["th", "uyên", "huyền", "⛵"], ["ch", "uyên", "nặng", ""], ["ch", "uyên", "huyền", ""]
     ]
   };
@@ -489,7 +493,8 @@
     var full = makeWord(w[0], w[1], w[2]);
     var s = ONSET_NAME[w[0]].charAt(0).toUpperCase() + ONSET_NAME[w[0]].slice(1) + " " + w[1] + " " + plain + ".";
     if (w[2] !== "ngang") s += " Thêm dấu " + w[2] + " thành " + full + ".";
-    if (w[0].length === 2) s += " Âm " + ONSET_NAME[w[0]] + " viết bằng hai chữ " + w[0].charAt(0) + " và " + w[0].charAt(1) + ".";
+    if (w[0] === "ngh") s += " Âm ngờ viết bằng ba chữ n, g và h. Trước e, ê, i ta viết ngh.";
+    else if (w[0].length === 2) s += " Âm " + ONSET_NAME[w[0]] + " viết bằng hai chữ " + w[0].charAt(0) + " và " + w[0].charAt(1) + ".";
     return s;
   }
   function uniq(list) {
@@ -526,7 +531,7 @@
         options: opts(w[1], rhymes)
       });
     }
-    if (type === "onset" && w[0].length === 2) {
+    if (type === "onset" && w[0].length >= 2) {
       var onsets = uniq((ONSET_LOOKALIKE[w[0]] || []).concat(["n", "h", "t"])).filter(function (o) { return o !== w[0]; }).slice(0, 3);
       return choiceQ({
         prompt: "Tiếng " + full + " bắt đầu bằng âm gì?",
