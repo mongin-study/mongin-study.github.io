@@ -334,7 +334,8 @@
     "uôn": ["u ô nờ uôn", 1], "uôc": ["u ô cờ uôc", 1],
     "uyên": ["u y ê nờ uyên", 2], "uyêt": ["u y ê tờ uyêt", 2],
     "ươc": ["ư ơ cờ ươc", 1], "uôt": ["u ô tờ uôt", 1],
-    "iêc": ["i ê cờ iêc", 1], "iêt": ["i ê tờ iêt", 1]
+    "iêc": ["i ê cờ iêc", 1], "iêt": ["i ê tờ iêt", 1],
+    oan: ["o a nờ oan", 1], "iêm": ["i ê mờ iêm", 1]
   };
   // Near-miss rhymes used as wrong answers in the "Tiếng … có vần gì?" question,
   // so a mistake shows which sound she mixed up.
@@ -372,7 +373,8 @@
     "uôn": ["uôi", "uông", "ôn", "ươn"], "uôc": ["uôn", "uôi", "ôc", "uc"],
     "uyên": ["iên", "uôn", "uyêt", "ên"], "uyêt": ["uyên", "êt", "ut", "uc"],
     "ươc": ["ươn", "ương", "ươi", "uôc"], "uôt": ["uôc", "uôn", "uôi", "ôt"],
-    "iêc": ["iêt", "iêu", "iên", "uôc"], "iêt": ["iêc", "iên", "iêu", "uôt"]
+    "iêc": ["iêt", "iêu", "iên", "uôc"], "iêt": ["iêc", "iên", "iêu", "uôt"],
+    oan: ["oai", "oa", "an", "oăn"], "iêm": ["iên", "iêu", "iêt", "êm"]
   };
   // Rhymes ending in c, ch, p, t only take dấu sắc or nặng, so wrong answers
   // built from other tones would not be real words.
@@ -438,6 +440,8 @@
       ["t", "uyêt", "sắc", "❄️"], ["t", "uyêt", "nặng", ""],
       ["x", "iêc", "sắc", "🎪"], ["v", "iêc", "nặng", ""], ["t", "iêc", "nặng", "🎉"], ["b", "iêt", "sắc", ""], ["v", "iêt", "sắc", "✍️"], ["t", "iêt", "sắc", ""],
       ["n", "ươc", "sắc", "💧"], ["b", "ươc", "sắc", "👣"], ["đ", "ươc", "nặng", ""], ["ch", "uôt", "nặng", "🐭"], ["s", "uôt", "sắc", ""], ["t", "uôt", "nặng", ""], ["n", "uôt", "sắc", ""],
+      ["t", "oan", "sắc", "➕"], ["ng", "oan", "ngang", "🌟"], ["đ", "oan", "huyền", "🚆"], ["kh", "oan", "ngang", "🔩"], ["l", "oan", "ngang", ""],
+      ["t", "iêm", "ngang", "💉"], ["k", "iêm", "sắc", "🗡️"], ["d", "iêm", "ngang", ""], ["n", "iêm", "huyền", ""],
       ["x", "oai", "huyền", "🥭"], ["l", "oai", "huyền", ""], ["x", "uông", "sắc", ""], ["m", "uông", "sắc", ""], ["c", "uông", "sắc", ""], ["l", "uông", "sắc", ""]
     ],
     ghep: [
@@ -512,7 +516,7 @@
     var byOnset = shuffle((ONSET_LOOKALIKE[w[0]] || ["b", "m", "t", "l", "n"]).filter(function (o) { return o !== w[0]; })
       .map(function (o) { return makeWord(o, w[1], w[2]); }));
     var byRhyme = shuffle(Object.keys(RHYME_INFO).filter(function (r) {
-      return r !== w[1] && toneOk(r, w[2]) && (r.charAt(0) === w[1].charAt(0) || r.slice(-1) === w[1].slice(-1));
+      return r !== w[1] && toneOk(r, w[2]) && Math.abs(r.length - w[1].length) <= 1 && (r.charAt(0) === w[1].charAt(0) || r.slice(-1) === w[1].slice(-1));
     }).map(function (r) { return makeWord(w[0], r, w[2]); }));
     var picked = uniq([byTone[0], byOnset[0], byRhyme[0]].concat(byTone.slice(1), byRhyme.slice(1)))
       .filter(function (x) { return x !== full; });
