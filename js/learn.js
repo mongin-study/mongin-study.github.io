@@ -335,7 +335,8 @@
     "uyên": ["u y ê nờ uyên", 2], "uyêt": ["u y ê tờ uyêt", 2],
     "ươc": ["ư ơ cờ ươc", 1], "uôt": ["u ô tờ uôt", 1],
     "iêc": ["i ê cờ iêc", 1], "iêt": ["i ê tờ iêt", 1],
-    oan: ["o a nờ oan", 1], "iêm": ["i ê mờ iêm", 1]
+    oan: ["o a nờ oan", 1], "iêm": ["i ê mờ iêm", 1],
+    "uân": ["u ớ nờ uân", 1], "ươm": ["ư ơ mờ ươm", 1]
   };
   // Near-miss rhymes used as wrong answers in the "Tiếng … có vần gì?" question,
   // so a mistake shows which sound she mixed up.
@@ -374,7 +375,8 @@
     "uyên": ["iên", "uôn", "uyêt", "ên"], "uyêt": ["uyên", "êt", "ut", "uc"],
     "ươc": ["ươn", "ương", "ươi", "uôc"], "uôt": ["uôc", "uôn", "uôi", "ôt"],
     "iêc": ["iêt", "iêu", "iên", "uôc"], "iêt": ["iêc", "iên", "iêu", "uôt"],
-    oan: ["oai", "oa", "an", "oăn"], "iêm": ["iên", "iêu", "iêt", "êm"]
+    oan: ["oai", "oa", "an", "oăn"], "iêm": ["iên", "iêu", "iêt", "êm"],
+    "uân": ["uôn", "uyên", "ân", "oan"], "ươm": ["ươn", "ương", "ươi", "ơm"]
   };
   // Rhymes ending in c, ch, p, t only take dấu sắc or nặng, so wrong answers
   // built from other tones would not be real words.
@@ -442,7 +444,9 @@
       ["n", "ươc", "sắc", "💧"], ["b", "ươc", "sắc", "👣"], ["đ", "ươc", "nặng", ""], ["ch", "uôt", "nặng", "🐭"], ["s", "uôt", "sắc", ""], ["t", "uôt", "nặng", ""], ["n", "uôt", "sắc", ""],
       ["t", "oan", "sắc", "➕"], ["ng", "oan", "ngang", "🌟"], ["đ", "oan", "huyền", "🚆"], ["kh", "oan", "ngang", "🔩"], ["l", "oan", "ngang", ""],
       ["t", "iêm", "ngang", "💉"], ["k", "iêm", "sắc", "🗡️"], ["d", "iêm", "ngang", ""], ["n", "iêm", "huyền", ""],
-      ["x", "oai", "huyền", "🥭"], ["l", "oai", "huyền", ""], ["x", "uông", "sắc", ""], ["m", "uông", "sắc", ""], ["c", "uông", "sắc", ""], ["l", "uông", "sắc", ""]
+      ["x", "oai", "huyền", "🥭"], ["l", "oai", "huyền", ""], ["x", "uông", "sắc", ""], ["m", "uông", "sắc", ""], ["c", "uông", "sắc", ""], ["l", "uông", "sắc", ""],
+      ["x", "uân", "ngang", "🌸"], ["t", "uân", "huyền", "📅"], ["kh", "uân", "ngang", ""],
+      ["b", "ươm", "sắc", "🦋"], ["g", "ươm", "ngang", "🗡️"]
     ],
     ghep: [
       ["nh", "a", "huyền", "🏠"], ["ch", "o", "sắc", "🐶"], ["th", "o", "hỏi", "🐰"], ["nh", "o", "ngang", "🍇"],
