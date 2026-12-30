@@ -18,7 +18,7 @@ const context = {
 };
 context.globalThis = context;
 vm.createContext(context);
-for (const f of ["util.js", "generators.js", "catalog.js", "timo.js", "khampha.js"]) {
+for (const f of ["util.js", "generators.js", "catalog.js", "timo.js", "khampha.js", "sudoku.js"]) {
   vm.runInContext(fs.readFileSync(new URL("../js/" + f, import.meta.url), "utf8"), context, { filename: f });
 }
 const HV = context.HV;
@@ -88,4 +88,16 @@ for (let i = 0; i < 15; i++) {
   });
 }
 
+if (HV.khamphaBanks) {
+  Object.values(HV.khamphaBanks).forEach((list) => {
+    (list || []).forEach((q) => {
+      add(q.speak);
+      add(q.explain);
+      add(q.prompt);
+    });
+  });
+}
+if (HV.sudoku && HV.sudoku.spokenVi) {
+  HV.sudoku.spokenVi.forEach(add);
+}
 process.stdout.write(JSON.stringify([...lines], null, 2));

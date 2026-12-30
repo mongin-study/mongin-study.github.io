@@ -143,8 +143,8 @@
       short: "Khám phá",
       icon: "♟️",
       compact: true,
-      kids: ["mon"],
-      blurb: { mon: "Cờ vua, an toàn và thế giới", gin: "" }
+      kids: ["mon", "gin"],
+      blurb: { mon: "Cờ vua, tự nhiên và xã hội", gin: "Con vật, thời tiết, xe cộ và an toàn" }
     }
   ];
 
@@ -152,7 +152,7 @@
     math: HV.categories,
     khampha: [
       { id: "chess", title: "Cờ vua", icon: "♟️", kids: ["mon"], blurb: { mon: "Bàn cờ, quân cờ và cách đi", gin: "" } },
-      { id: "world", title: "Khám phá", icon: "🌏", kids: ["mon"], blurb: { mon: "Đời sống, Việt Nam và thế giới", gin: "" } }
+      { id: "world", title: "Khám phá", icon: "🌏", kids: ["mon", "gin"], blurb: { mon: "Tự nhiên, xã hội, Việt Nam và thế giới", gin: "Con vật, thời tiết, xe cộ và an toàn" } }
     ]
   };
 })(globalThis.HV = globalThis.HV || {});

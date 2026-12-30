@@ -291,6 +291,30 @@
     { id: "noel-gau", name: "Gấu Bắc Cực đội mũ len", emoji: "🐻", cost: 48, tier: "legend", who: "both", group: "Giáng sinh", src: "assets/stickers/noel-gau.svg" },
     { id: "noel-thien-than", name: "Thiên thần nhỏ", emoji: "👼", cost: 52, tier: "legend", who: "both", group: "Giáng sinh", src: "assets/stickers/noel-thien-than.svg" },
     { id: "noel-tuyet", name: "Bông tuyết lấp lánh", emoji: "❄️", cost: 60, tier: "legend", who: "both", group: "Giáng sinh", src: "assets/stickers/noel-tuyet.svg" },
+    { id: "tet27-banh-chung", name: "Bánh chưng xanh", emoji: "🟩", cost: 6, tier: "easy", who: "both", group: "Tết 2027", src: "assets/stickers/tet27-banh-chung.svg" },
+    { id: "tet27-hoa-dao", name: "Hoa đào hồng", emoji: "🌸", cost: 8, tier: "easy", who: "both", group: "Tết 2027", src: "assets/stickers/tet27-hoa-dao.svg" },
+    { id: "tet27-hoa-mai", name: "Hoa mai vàng", emoji: "🌼", cost: 12, tier: "mid", who: "both", group: "Tết 2027", src: "assets/stickers/tet27-hoa-mai.svg" },
+    { id: "tet27-li-xi", name: "Bao lì xì đỏ", emoji: "🧧", cost: 14, tier: "mid", who: "both", group: "Tết 2027", src: "assets/stickers/tet27-li-xi.svg" },
+    { id: "tet27-phao-hoa", name: "Pháo hoa 2027", emoji: "🎆", cost: 24, tier: "rare", who: "both", group: "Tết 2027", src: "assets/stickers/tet27-phao-hoa.svg" },
+    { id: "tet27-lan", name: "Múa lân vui", emoji: "🦁", cost: 40, tier: "legend", who: "both", group: "Tết 2027", src: "assets/stickers/tet27-lan.svg" },
+    { id: "meo-tet", name: "Mèo đón Tết", emoji: "🐱", cost: 8, tier: "easy", who: "both", group: "Mèo", src: "assets/stickers/meo-tet.svg" },
+    { id: "meo-phi-hanh-gia", name: "Mèo phi hành gia", emoji: "🚀", cost: 16, tier: "mid", who: "both", group: "Mèo", src: "assets/stickers/meo-phi-hanh-gia.svg" },
+    { id: "meo-ngu-may", name: "Mèo ngủ trên mây", emoji: "☁️", cost: 24, tier: "rare", who: "both", group: "Mèo", src: "assets/stickers/meo-ngu-may.svg" },
+    { id: "meo-hoang-gia", name: "Mèo đội vương miện", emoji: "👑", cost: 44, tier: "legend", who: "both", group: "Mèo", src: "assets/stickers/meo-hoang-gia.svg" },
+    { id: "thu-gau-truc", name: "Gấu trúc ăn tre", emoji: "🐼", cost: 12, tier: "mid", who: "both", group: "Thú vui", src: "assets/stickers/thu-gau-truc.svg" },
+    { id: "thu-chim-canh-cut", name: "Chim cánh cụt trượt băng", emoji: "🐧", cost: 16, tier: "mid", who: "both", group: "Thú vui", src: "assets/stickers/thu-chim-canh-cut.svg" },
+    { id: "thu-cao-nho", name: "Cáo nhỏ vui vẻ", emoji: "🦊", cost: 26, tier: "rare", who: "both", group: "Thú vui", src: "assets/stickers/thu-cao-nho.svg" },
+    { id: "elsa-tet-2027", name: "Elsa đón năm mới", emoji: "❄️", cost: 32, tier: "rare", who: "mon", group: "Elsa", src: "assets/stickers/elsa-tet-2027.svg" },
+    { id: "olaf-phao-hoa", name: "Olaf xem pháo hoa", emoji: "⛄", cost: 16, tier: "mid", who: "both", group: "Olaf", src: "assets/stickers/olaf-phao-hoa.svg" },
+    { id: "uni-sao-bang", name: "Kỳ lân sao băng", emoji: "🦄", cost: 28, tier: "rare", who: "mon", group: "Kỳ lân", src: "assets/stickers/uni-sao-bang.svg" },
+    { id: "ca-ngoc-trai", name: "Tiên cá ngọc trai", emoji: "🧜‍♀️", cost: 26, tier: "rare", who: "both", group: "Nàng tiên cá", src: "assets/stickers/ca-ngoc-trai.svg" },
+    { id: "tien-hoa-dao", name: "Tiên hoa đào", emoji: "🧚", cost: 24, tier: "rare", who: "both", group: "Tiên", src: "assets/stickers/tien-hoa-dao.svg" },
+    { id: "rapunzel-den-tet", name: "Rapunzel đèn lồng", emoji: "🏮", cost: 40, tier: "legend", who: "mon", group: "Rapunzel", src: "assets/stickers/rapunzel-den-tet.svg" },
+    { id: "hero-tia-chop", name: "Siêu anh hùng tia chớp", emoji: "⚡", cost: 8, tier: "easy", who: "gin", group: "Anh hùng", src: "assets/stickers/hero-tia-chop.svg" },
+    { id: "hero-khien-sao", name: "Siêu anh hùng khiên sao", emoji: "🛡️", cost: 12, tier: "mid", who: "gin", group: "Anh hùng", src: "assets/stickers/hero-khien-sao.svg" },
+    { id: "hero-ten-lua", name: "Siêu anh hùng tên lửa", emoji: "🚀", cost: 16, tier: "mid", who: "gin", group: "Anh hùng", src: "assets/stickers/hero-ten-lua.svg" },
+    { id: "hero-pom", name: "Siêu cún Pom", emoji: "🐶", cost: 24, tier: "rare", who: "both", group: "Anh hùng", src: "assets/stickers/hero-pom.svg" },
+    { id: "hero-robot", name: "Siêu robot xanh", emoji: "🤖", cost: 40, tier: "legend", who: "gin", group: "Anh hùng", src: "assets/stickers/hero-robot.svg" },
   ];
 
   function empty() {
@@ -438,9 +462,9 @@
     var elsaAll = mine.filter(function (s) { return s.group === "Elsa"; });
     var elsaOwned = elsaAll.filter(function (s) { return data.owned.indexOf(s.id) >= 0; }).length;
     root.appendChild(el("p", { class: "lede", text: child === "mon"
-      ? "Elsa đã có " + elsaOwned + "/" + elsaAll.length + ". Mới có Giáng sinh / Noel, mèo đáng yêu, Olaf, Bạch Tuyết, hoa, tiên, nàng tiên cá và ảnh nhà mình."
-      : "Mới: Giáng sinh / Noel, mèo đáng yêu, Olaf, Bạch Tuyết, hoa, tiên, nàng tiên cá và ảnh Mon, Gin. Dùng sao tuần này để đổi." }));
-    ["Giáng sinh", "Mèo", "Olaf", "Bạch Tuyết", "Hoa", "Tiên", "Nàng tiên cá", "Ảnh Mon", "Ảnh Gin", "Rapunzel", "Kỳ lân", "Elsa", "Disney", "Anh hùng", "Xe cộ", "Khủng long", "Phiêu lưu", "Thú vui", "Pom"].forEach(function (group) {
+      ? "Elsa đã có " + elsaOwned + "/" + elsaAll.length + ". Mới có Tết 2027, mèo đáng yêu, thú vui, siêu anh hùng, Giáng sinh, Olaf, tiên và ảnh nhà mình."
+      : "Mới: Tết 2027, siêu anh hùng, mèo đáng yêu, thú vui, Giáng sinh, Olaf và ảnh Mon, Gin. Dùng sao tuần này để đổi." }));
+    ["Tết 2027", "Giáng sinh", "Mèo", "Olaf", "Bạch Tuyết", "Hoa", "Tiên", "Nàng tiên cá", "Ảnh Mon", "Ảnh Gin", "Rapunzel", "Kỳ lân", "Elsa", "Disney", "Anh hùng", "Xe cộ", "Khủng long", "Phiêu lưu", "Thú vui", "Pom"].forEach(function (group) {
       var items = mine.filter(function (s) { return s.group === group; }).slice().sort(function (a, b) {
         return a.cost - b.cost;
       });

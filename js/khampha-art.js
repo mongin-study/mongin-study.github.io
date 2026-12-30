@@ -14,7 +14,7 @@
     move: 1, jump: 1, capture: 1, lineup: 1,
     light: 1, crosswalk: 1, helmet: 1, badge: 1, helper: 1, wash: 1, thanks: 1,
     capital: 1, city: 1, tet: 1, lantern: 1, flag: 1, seasons: 1, sunrise: 1,
-    earth: 1, months: 1, ice: 1
+    earth: 1, months: 1, ice: 1, card: 1
   };
   var NAME = { king: "Vua", queen: "Hậu", rook: "Xe", bishop: "Tượng", knight: "Mã", pawn: "Tốt" };
   var DELTA = {
@@ -733,6 +733,26 @@
     return bits.join(", ");
   }
 
+
+  function drawCard(scene) {
+    var svg = ns("svg", {
+      viewBox: "0 0 320 176",
+      class: "kp-svg",
+      role: "img",
+      "aria-label": scene.sub || "Hình minh họa"
+    });
+    var bg = scene.bg || "#e0f2fe";
+    var accent = scene.accent || "#38bdf8";
+    add(svg, "rect", { x: 8, y: 8, width: 304, height: 160, rx: 24, fill: bg, stroke: accent, "stroke-width": 4 });
+    add(svg, "circle", { cx: 160, cy: scene.sub ? 78 : 88, r: 52, fill: "#ffffff", opacity: "0.92" });
+    add(svg, "circle", { cx: 160, cy: scene.sub ? 78 : 88, r: 52, fill: "none", stroke: accent, "stroke-width": 3, "stroke-dasharray": "6 5" });
+    txt(svg, 160, scene.sub ? 96 : 108, scene.emoji || "🌟", 54, { fill: INK });
+    if (scene.sub) {
+      txt(svg, 160, 152, scene.sub, 17, { fill: INK });
+    }
+    return svg;
+  }
+
   function draw(scene) {
     if (!scene || !FIGS[scene.fig]) return null;
     var svg = null;
@@ -771,6 +791,7 @@
     else if (fig === "earth") svg = drawEarth();
     else if (fig === "months") svg = drawMonths();
     else if (fig === "ice") svg = drawIce();
+    else if (fig === "card") svg = drawCard(scene);
     if (!svg) return null;
     var box = document.createElement("div");
     box.className = "scene scene-diagram";
@@ -838,6 +859,13 @@
     }
     if (fig === "badge") {
       out.kind = scene.kind === "fire" || scene.kind === "medic" ? scene.kind : "police";
+      return out;
+    }
+    if (fig === "card") {
+      out.bg = /^#[0-9a-fA-F]{3,8}$/.test(String(scene.bg || "")) ? String(scene.bg) : "#e0f2fe";
+      out.accent = /^#[0-9a-fA-F]{3,8}$/.test(String(scene.accent || "")) ? String(scene.accent) : "#38bdf8";
+      out.emoji = str(scene.emoji || "🌟", 12);
+      out.sub = str(scene.sub || "", 44);
       return out;
     }
     if (fig === "crosswalk" || fig === "helmet" || fig === "helper" || fig === "wash" || fig === "thanks" || fig === "capital" || fig === "city" || fig === "tet" || fig === "lantern" || fig === "flag" || fig === "seasons" || fig === "sunrise" || fig === "earth" || fig === "months" || fig === "ice") {

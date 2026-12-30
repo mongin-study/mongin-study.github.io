@@ -78,23 +78,28 @@ if (art.isDark(0, 0) !== true) fail.push("a1 should be dark");
 if (art.isDark(7, 0) !== false) fail.push("h1 should be light");
 
 const lessons = HV.catalog.filter((ex) => ex.track === "khampha");
-if (lessons.length !== 4) fail.push("expected 4 lessons, got " + lessons.length);
+if (lessons.length !== 10) fail.push("expected 10 lessons, got " + lessons.length);
 const ids = lessons.map((ex) => ex.id);
 ["mon-chess-board", "mon-chess-moves", "mon-life-safe", "mon-world-look"].forEach((id) => {
   if (ids.filter((x) => x === id).length !== 1) fail.push("missing id " + id);
 });
-if (HV.catalog.some((ex) => ex.child === "gin" && (ex.subject === "khampha" || /cờ vua|chess/i.test(ex.title || "")))) {
+if (HV.catalog.some((ex) => ex.child === "gin" && /cờ vua|chess/i.test(ex.title || ""))) {
   fail.push("gin got a chess lesson");
 }
+let totalQ = 0;
 lessons.forEach((ex) => {
-  if (ex.child !== "mon" || ex.subject !== "khampha") fail.push(ex.id + " wrong owner");
-  if (!ex.questions || ex.questions.length !== 10) fail.push(ex.id + " count " + (ex.questions || []).length);
-  const tier = HV.storage.monTier(ex);
-  const hard = ex.id === "mon-chess-moves" || ex.id === "mon-world-look";
-  if (hard && tier !== 2) fail.push(ex.id + " tier " + tier);
-  if (!hard && tier !== 1) fail.push(ex.id + " tier " + tier);
-  if (HV.bandOf && HV.bandOf(ex) !== (hard ? "high" : "mid")) fail.push(ex.id + " band");
-  ex.questions.forEach((raw, i) => {
+  if ((ex.child !== "mon" && ex.child !== "gin") || ex.subject !== "khampha") fail.push(ex.id + " wrong owner");
+  const qList = ex.questions || (HV.khamphaBanks && HV.khamphaBanks[ex.id]) || [];
+  if (qList.length < 10) fail.push(ex.id + " count " + qList.length);
+  totalQ += qList.length;
+  if (ex.child === "mon") {
+    const tier = HV.storage.monTier(ex);
+    const hard = ex.pay === 2;
+    if (hard && tier !== 2) fail.push(ex.id + " tier " + tier);
+    if (!hard && tier !== 1) fail.push(ex.id + " tier " + tier);
+    if (HV.bandOf && HV.bandOf(ex) !== (hard ? "high" : "mid")) fail.push(ex.id + " band");
+  }
+  qList.forEach((raw, i) => {
     const q = HV.engine.normalize(raw);
     const where = ex.id + " Q" + (i + 1);
     if (!q) { fail.push(where + " dropped"); return; }
@@ -134,4 +139,4 @@ if (fail.length) {
   console.error(fail.join("\n"));
   process.exit(1);
 }
-console.log("khampha ok", lessons.length, "lessons", lessons.reduce((n, ex) => n + ex.questions.length, 0), "questions");
+console.log("khampha ok", lessons.length, "lessons", totalQ, "questions");

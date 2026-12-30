@@ -105,6 +105,8 @@
     if (parts[0] === "tau-mau" && knownChild(parts[1])) return { name: "tau-mau", child: parts[1] };
     if (parts[0] === "ghep-cau" && knownChild(parts[1])) return { name: "ghep-cau", child: parts[1] };
     if (parts[0] === "mat-than" && knownChild(parts[1])) return { name: "mat-than", child: parts[1] };
+    if (parts[0] === "sudoku" && knownChild(parts[1])) return { name: "sudoku", child: parts[1] };
+    if (parts[0] === "ghep-tranh" && knownChild(parts[1])) return { name: "ghep-tranh", child: parts[1] };
     if (parts[0] === "play" && parts[1]) return { name: "play", id: decodeURIComponent(parts[1]) };
     if (parts[0] === "board" && knownChild(parts[1])) return { name: "board", child: parts[1] };
     if (parts[0] === "parents") return { name: "parents" };
@@ -489,6 +491,7 @@
     if (subject === "khampha" && child === "mon" && HV.sanSao) ids.push("san-sao");
     if (subject === "english" && child === "gin" && HV.tauMau) ids.push("tau-mau");
     if (subject === "english" && child === "gin" && HV.matThan) ids.push("mat-than");
+    if (subject === "english" && child === "gin" && HV.ghepTranh) ids.push("ghep-tranh");
     return ids;
   }
 
@@ -516,6 +519,7 @@
     if (subject === "khampha" && category === "chess" && child === "mon" && HV.sanSao) ids.push("san-sao");
     if (subject === "english" && category === "listen" && child === "gin" && HV.tauMau) ids.push("tau-mau");
     if (subject === "english" && category === "listen" && child === "gin" && HV.matThan) ids.push("mat-than");
+    if (subject === "english" && category === "listen" && child === "gin" && HV.ghepTranh) ids.push("ghep-tranh");
     return ids;
   }
 
@@ -615,7 +619,7 @@
     return rail;
   }
 
-  var FRESH_PLAY = { "tach-so": true, "noi-hinh": true, "cho-pom": true, "tau-mau": true, "ghep-cau": true, "mat-than": true };
+  var FRESH_PLAY = { "tach-so": true, "noi-hinh": true, "cho-pom": true, "tau-mau": true, "ghep-cau": true, "mat-than": true, "sudoku": true, "ghep-tranh": true };
 
   function tidyPlayCard(card) {
     if (!card) return null;
@@ -639,10 +643,10 @@
     var groups = child === "gin"
       ? [
         { title: "Đếm & chơi", big: true, mods: [HV.nhaSo, HV.noiSo, HV.demTranh, HV.maHinh, HV.tangram, HV.shop, HV.choPom] },
-        { title: "Nghe & hình", big: true, mods: [HV.coloring, HV.calls, HV.weather, HV.balloons, HV.tauMau, HV.matThan, HV.memory, HV.stickers] }
+        { title: "Nghe & hình", big: true, mods: [HV.coloring, HV.calls, HV.weather, HV.balloons, HV.tauMau, HV.matThan, HV.ghepTranh, HV.memory, HV.stickers] }
       ]
       : [
-        { title: "Toán & Tư duy", mods: [HV.nhaSo, HV.tachSo, HV.noiSo, HV.demTranh, HV.maHinh, HV.tangram, HV.shop, HV.mirror] },
+        { title: "Toán & Tư duy", mods: [HV.nhaSo, HV.tachSo, HV.sudoku, HV.noiSo, HV.demTranh, HV.maHinh, HV.tangram, HV.shop, HV.mirror] },
         { title: "Kể chuyện & Sáng tạo", mods: [HV.story, HV.ghepCau, HV.stickers, HV.memory] },
         { title: "Luyện nghe & Hình ảnh", mods: [HV.coloring, HV.graph, HV.noiHinh] }
       ];
@@ -728,7 +732,7 @@
 
   function practiceHome(entry) {
     if (!entry) return "#/";
-    if (entry.track === "khampha") return "#/c/mon/khampha";
+    if (entry.track === "khampha") return "#/c/" + entry.child + "/khampha";
     if (entry.track === "timo" || entry.category === "timo") return "#/c/mon/math/timo";
     if (entry.child === "mon" && subjectOf(entry) === "english" && entry.level) {
       return "#/c/mon/english/lv/" + entry.level;
@@ -806,9 +810,23 @@
 
   function viewKhamPha(child) {
     var root = el("section", { class: "category timo-hub" });
-    if (child !== "mon") {
-      root.appendChild(topbar({ title: "Cờ vua & Khám phá", back: "#/c/" + child, child: child }));
-      root.appendChild(el("p", { class: "lede", text: "Phần này là của Mon." }));
+    if (child === "gin") {
+      var ginLessons = HV.catalog.filter(function (ex) { return ex.child === "gin" && ex.track === "khampha"; });
+      var ginPlayed = ginLessons.filter(function (ex) { return freshDone(child, ex.id); }).length;
+      root.appendChild(topbar({
+        title: "Khám phá quanh bé",
+        sub: ginPlayed + "/" + ginLessons.length + " bài",
+        back: "#/c/gin",
+        child: child
+      }));
+      root.appendChild(el("p", { class: "lede", text: "Con vật, thời tiết, cơ thể, xe cộ, nghề nghiệp và an toàn quanh bé Gin. Mỗi lượt 10 câu tranh vui!" }));
+      var ginList = el("div", { class: "ex-list" });
+      var ginStats = S.allTime(child);
+      ginLessons.forEach(function (ex) {
+        var best = ginStats.byExercise[ex.id] ? ginStats.byExercise[ex.id].bestStars : 0;
+        ginList.appendChild(exerciseCard(child, ex, best));
+      });
+      root.appendChild(ginList);
       return root;
     }
     var lessons = HV.catalog.filter(function (ex) { return ex.child === "mon" && ex.track === "khampha"; });
@@ -823,10 +841,10 @@
     }));
     var pills = levelPills(child, "khampha", "all");
     if (pills) root.appendChild(pills);
-    root.appendChild(el("p", { class: "lede", text: "Làm quen bàn cờ, rồi cách đi quân. Sau đó là đời sống và thế giới. Bài nâng cao được nhân 2 sao." }));
+    root.appendChild(el("p", { class: "lede", text: "Cờ vua, thiên nhiên, cơ thể, vũ trụ, Việt Nam, thế giới và ứng xử đẹp. Bài nâng cao được nhân 2 sao." }));
     [
       { title: "Cờ vua", ids: ["mon-chess-board", "mon-chess-moves"] },
-      { title: "Khám phá", ids: ["mon-life-safe", "mon-world-look"] }
+      { title: "Khám phá tự nhiên & xã hội", ids: ["mon-nature-bio", "mon-nature-earth", "mon-society-vn", "mon-society-world", "mon-life-safe", "mon-world-look"] }
     ].forEach(function (group) {
       var mine = group.ids.map(function (id) {
         return lessons.filter(function (ex) { return ex.id === id; })[0];
@@ -1132,6 +1150,10 @@
     if (subject === "english" && category === "listen" && HV.matThan) {
       var spyLesson = HV.matThan.lesson(child);
       if (spyLesson) list.appendChild(spyLesson);
+    }
+    if (subject === "english" && category === "listen" && HV.ghepTranh) {
+      var jigsawLesson = HV.ghepTranh.lesson(child);
+      if (jigsawLesson) list.appendChild(jigsawLesson);
     }
     if (child === "mon" && HV.bandOf) {
       ["timo", "high", "mid", "basic"].forEach(function (bandId) {
@@ -1856,6 +1878,8 @@
     else if (route.name === "tau-mau" && HV.tauMau) shell.appendChild(HV.tauMau.view(route.child));
     else if (route.name === "ghep-cau" && HV.ghepCau) shell.appendChild(HV.ghepCau.view(route.child));
     else if (route.name === "mat-than" && HV.matThan) shell.appendChild(HV.matThan.view(route.child));
+    else if (route.name === "sudoku" && HV.sudoku) shell.appendChild(HV.sudoku.view(route.child));
+    else if (route.name === "ghep-tranh" && HV.ghepTranh) shell.appendChild(HV.ghepTranh.view(route.child));
     else if (route.name === "parents") shell.appendChild(viewParents());
     else shell.appendChild(viewHome());
     root.appendChild(shell);

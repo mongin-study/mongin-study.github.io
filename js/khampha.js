@@ -371,4 +371,803 @@
     subtitle: "10 câu · Nâng cao ×2 sao",
     icon: "🌏"
   }, world);
+
+  function C(emoji, sub, bg, accent) {
+    return D("card", { emoji: emoji, sub: sub || "", bg: bg || "#e0f2fe", accent: accent || "#38bdf8" });
+  }
+
+  function QG(prompt, explain, scene, options, answer, speak) {
+    return {
+      kind: "choice",
+      prompt: prompt,
+      speak: speak || prompt,
+      explain: explain,
+      scene: scene,
+      columns: 1,
+      choices: options.map(function (opt) {
+        return { text: opt.text, emoji: opt.emoji || "", correct: opt.text === answer };
+      })
+    };
+  }
+
+  /* ===== MON: 64 NEW SOCIAL & NATURE QUESTIONS (4 banks x 16) ===== */
+
+  var monNatureBio = [
+    Q(
+      "Con vật nào sống dưới nước và thở bằng mang?",
+      "Cá sống dưới nước và thở bằng mang.",
+      C("🐟", "Động vật dưới nước", "#e0f2fe", "#0284c7"),
+      ["Con cá", "Con mèo", "Con gà", "Con thỏ"],
+      "Con cá"
+    ),
+    Q(
+      "Gấu Bắc Cực sống ở nơi nào?",
+      "Gấu Bắc Cực có bộ lông dày để sống ở vùng băng tuyết lạnh giá.",
+      C("🐻‍❄️", "Môi trường sống", "#ecfeff", "#06b6d4"),
+      ["Vùng băng tuyết", "Sa mạc nóng", "Rừng rậm nhiệt đới", "Đáy đại dương"],
+      "Vùng băng tuyết"
+    ),
+    Q(
+      "Lạc đà có cái bướu trên lưng và sống nhiều ở đâu?",
+      "Lạc đà thích nghi tốt với sa mạc khô nóng.",
+      C("🐪", "Động vật sa mạc", "#fef3c7", "#d97706"),
+      ["Sa mạc", "Bắc Cực", "Dưới biển sâu", "Trên đỉnh núi tuyết"],
+      "Sa mạc"
+    ),
+    Q(
+      "Con vật nào biết bay và đẻ trứng trong tổ trên cây?",
+      "Chim có cánh để bay và thường làm tổ đẻ trứng.",
+      C("🐦", "Loài chim", "#dcfce7", "#16a34a"),
+      ["Con chim", "Con chó", "Con voi", "Con rùa biển"],
+      "Con chim"
+    ),
+    Q(
+      "Sâu bướm lớn lên sẽ biến thành con gì?",
+      "Sâu bướm hóa thành kén rồi nở ra thành con bướm xinh đẹp.",
+      C("🦋", "Vòng đời", "#fdf2f8", "#ec4899"),
+      ["Con bướm", "Con kiến", "Con cá", "Con ếch"],
+      "Con bướm"
+    ),
+    Q(
+      "Nòng nọc sống dưới nước lớn lên thành con gì?",
+      "Nòng nọc mọc chân rồi lớn lên thành con ếch.",
+      C("🐸", "Vòng đời", "#dcfce7", "#22c55e"),
+      ["Con ếch", "Con cá vàng", "Con cua", "Con vịt"],
+      "Con ếch"
+    ),
+    Q(
+      "Con ong đi hút mật hoa để làm ra gì?",
+      "Ong chăm chỉ hút mật hoa và làm ra mật ong ngọt.",
+      C("🐝", "Côn trùng có ích", "#fef9c3", "#eab308"),
+      ["Mật ong", "Sữa tươi", "Nước biển", "Cát trắng"],
+      "Mật ong"
+    ),
+    Q(
+      "Con vật nào trên cạn có chiếc cổ dài nhất?",
+      "Hươu cao cổ có chiếc cổ rất dài để ăn lá trên cao.",
+      C("🦒", "Động vật hoang dã", "#ffedd5", "#f97316"),
+      ["Hươu cao cổ", "Con thỏ", "Con mèo", "Con rùa"],
+      "Hươu cao cổ"
+    ),
+    Q(
+      "Bộ phận nào của cây hút nước từ dưới đất lên?",
+      "Rễ cây bám vào đất để giữ cây đứng vững và hút nước.",
+      C("🌱", "Các bộ phận của cây", "#dcfce7", "#15803d"),
+      ["Rễ cây", "Cánh hoa", "Quả chín", "Hạt giống"],
+      "Rễ cây"
+    ),
+    Q(
+      "Cây xanh cần gì để lớn lên khỏe mạnh?",
+      "Cây xanh cần nước, ánh nắng mặt trời, đất và không khí để phát triển.",
+      C("☀️", "Sự sống của cây", "#fefce8", "#ca8a04"),
+      ["Nước và ánh nắng", "Chỉ cần kẹo ngọt", "Chỉ cần bóng tối", "Nước đá lạnh"],
+      "Nước và ánh nắng"
+    ),
+    Q(
+      "Lá cây thường có màu gì giúp cây đón ánh nắng?",
+      "Lá cây thường có màu xanh lục nhờ chất diệp lục.",
+      C("🍃", "Lá cây", "#dcfce7", "#16a34a"),
+      ["Màu xanh lá", "Màu đen", "Màu xám", "Màu tím than"],
+      "Màu xanh lá"
+    ),
+    Q(
+      "Quả cam, quả táo mọc ra từ bộ phận nào của cây?",
+      "Hoa được thụ phấn rồi phát triển thành quả.",
+      C("🍎", "Cây ăn quả", "#fee2e2", "#ef4444"),
+      ["Từ bông hoa", "Từ viên đá", "Từ rễ đất", "Từ hạt cát"],
+      "Từ bông hoa"
+    ),
+    Q(
+      "Gấu trúc thích ăn loại cây nào nhất?",
+      "Thức ăn yêu thích của gấu trúc là lá và măng tre.",
+      C("🐼", "Thức ăn của động vật", "#f0fdf4", "#22c55e"),
+      ["Cây tre", "Xương rồng", "Rong biển", "Cỏ khô sa mạc"],
+      "Cây tre"
+    ),
+    Q(
+      "Loài cây nào có gai và sống giỏi ở sa mạc khô hạn?",
+      "Cây xương rồng tích trữ nước trong thân nên sống tốt ở sa mạc.",
+      C("🌵", "Thực vật đặc biệt", "#dcfce7", "#16a34a"),
+      ["Cây xương rồng", "Cây hoa sen", "Cây bèo tây", "Cây rong biển"],
+      "Cây xương rồng"
+    ),
+    Q(
+      "Hoa sen thường mọc ở đâu?",
+      "Hoa sen mọc dưới ao, hồ và tỏa hương thơm dịu.",
+      C("🪷", "Thực vật nước", "#fdf2f8", "#db2777"),
+      ["Dưới ao hồ", "Trên sa mạc", "Trên mái nhà", "Trên đỉnh núi băng"],
+      "Dưới ao hồ"
+    ),
+    Q(
+      "Động vật nào ăn cỏ và cho chúng ta sữa tươi?",
+      "Bò sữa ăn cỏ và cung cấp sữa tươi bổ dưỡng.",
+      C("🐄", "Động vật nuôi", "#f8fafc", "#64748b"),
+      ["Bò sữa", "Sư tử", "Cá mập", "Đại bàng"],
+      "Bò sữa"
+    )
+  ];
+
+  var monNatureEarth = [
+    Q(
+      "Khi trời có mưa và có nắng chiếu qua, trên trời thường xuất hiện gì?",
+      "Ánh nắng chiếu qua giọt mưa tạo thành cầu vồng bảy sắc.",
+      C("🌈", "Hiện tượng thời tiết", "#e0f2fe", "#38bdf8"),
+      ["Cầu vồng", "Tuyết rơi", "Sao băng", "Sương muối"],
+      "Cầu vồng"
+    ),
+    Q(
+      "Mùa nào ở miền Bắc Việt Nam thời tiết lạnh nhất?",
+      "Mùa đông thời tiết lạnh nhất, mình cần mặc áo ấm.",
+      C("❄️", "Bốn mùa", "#e0f2fe", "#0284c7"),
+      ["Mùa đông", "Mùa hè", "Mùa xuân", "Mùa thu"],
+      "Mùa đông"
+    ),
+    Q(
+      "Mùa nào cây cối đâm chồi nảy lộc và có Tết Nguyên Đán?",
+      "Mùa xuân ấm áp, hoa nở rộ và là mùa đón Tết Nguyên Đán.",
+      C("🌸", "Bốn mùa", "#fdf2f8", "#ec4899"),
+      ["Mùa xuân", "Mùa đông", "Mùa hè", "Mùa thu"],
+      "Mùa xuân"
+    ),
+    Q(
+      "Nước mưa rơi từ đâu xuống?",
+      "Hơi nước bay lên tạo thành mây, khi nặng hạt sẽ rơi xuống thành mưa.",
+      C("🌧️", "Vòng tuần hoàn nước", "#dbeafe", "#2563eb"),
+      ["Từ những đám mây", "Từ lòng đất", "Từ mặt trăng", "Từ ngọn cây"],
+      "Từ những đám mây"
+    ),
+    Q(
+      "Bộ phận nào trên cơ thể giúp chúng ta nhìn thấy mọi vật?",
+      "Đôi mắt giúp chúng ta quan sát màu sắc và hình dáng xung quanh.",
+      C("👀", "Cơ thể người", "#fef3c7", "#f59e0b"),
+      ["Đôi mắt", "Đôi tai", "Đôi bàn chân", "Cái mũi"],
+      "Đôi mắt"
+    ),
+    Q(
+      "Bộ phận nào trong ngực đập thình thịch để bơm máu đi khắp cơ thể?",
+      "Trái tim đập liên tục để bơm máu nuôi cơ thể.",
+      C("❤️", "Cơ thể người", "#fee2e2", "#ef4444"),
+      ["Trái tim", "Dạ dày", "Bàn tay", "Đôi tai"],
+      "Trái tim"
+    ),
+    Q(
+      "Bộ phận nào giúp chúng ta hít thở không khí?",
+      "Hai lá phổi giúp chúng ta hít không khí vào và thở ra.",
+      C("🫁", "Cơ thể người", "#fce7f3", "#ec4899"),
+      ["Phổi", "Xương chân", "Tóc", "Móng tay"],
+      "Phổi"
+    ),
+    Q(
+      "Chúng ta nên đánh răng ít nhất mấy lần mỗi ngày để răng sạch khỏe?",
+      "Nên đánh răng ít nhất 2 lần mỗi ngày: buổi sáng và buổi tối trước khi ngủ.",
+      C("🪥", "Giữ gìn sức khỏe", "#ecfeff", "#06b6d4"),
+      ["2 lần mỗi ngày", "1 lần mỗi tuần", "1 lần mỗi tháng", "Không cần đánh"],
+      "2 lần mỗi ngày"
+    ),
+    Q(
+      "Ngôi sao nào ở gần Trái Đất nhất, tỏa ánh sáng và hơi ấm ban ngày?",
+      "Mặt Trời là ngôi sao chiếu sáng và sưởi ấm cho Trái Đất.",
+      C("☀️", "Hệ Mặt Trời", "#fef9c3", "#eab308"),
+      ["Mặt Trời", "Mặt Trăng", "Sao Hỏa", "Sao Thổ"],
+      "Mặt Trời"
+    ),
+    Q(
+      "Vào ban đêm, vệ tinh tự nhiên nào quay quanh Trái Đất và phát sáng dịu nhẹ?",
+      "Mặt Trăng quay quanh Trái Đất và phản chiếu ánh sáng Mặt Trời.",
+      C("🌙", "Vũ trụ", "#ede9fe", "#7c3aed"),
+      ["Mặt Trăng", "Mặt Trời", "Đám mây", "Cầu vồng"],
+      "Mặt Trăng"
+    ),
+    Q(
+      "Hành tinh nào nổi tiếng có các vành đai lớn tuyệt đẹp bao quanh?",
+      "Sao Thổ có hệ thống vành đai sáng rộng rất dễ nhận ra.",
+      C("🪐", "Các hành tinh", "#fef3c7", "#d97706"),
+      ["Sao Thổ", "Trái Đất", "Sao Thủy", "Mặt Trăng"],
+      "Sao Thổ"
+    ),
+    Q(
+      "Hành tinh nào được gọi là Hành tinh Đỏ?",
+      "Sao Hỏa có bề mặt nhiều bụi sắt màu đỏ cam nên gọi là Hành tinh Đỏ.",
+      C("🔴", "Các hành tinh", "#fee2e2", "#dc2626"),
+      ["Sao Hỏa", "Trái Đất", "Sao Hải Vương", "Sao Mộc"],
+      "Sao Hỏa"
+    ),
+    Q(
+      "Khi đun nước thật sôi, nước sẽ bốc lên thành gì?",
+      "Nước sôi ở nhiệt độ cao sẽ bay hơi thành hơi nước.",
+      C("♨️", "Khoa học vui", "#f1f5f9", "#64748b"),
+      ["Hơi nước", "Viên đá", "Cát mịn", "Lá cây"],
+      "Hơi nước"
+    ),
+    Q(
+      "Nam châm hút mạnh vật làm bằng chất liệu nào?",
+      "Nam châm hút các vật làm bằng sắt hoặc thép.",
+      C("🧲", "Khoa học vui", "#fee2e2", "#ef4444"),
+      ["Sắt", "Giấy", "Gỗ", "Nhựa mềm"],
+      "Sắt"
+    ),
+    Q(
+      "Để bảo vệ Trái Đất xanh sạch, chúng ta nên làm gì?",
+      "Trồng thêm cây xanh, bỏ rác đúng chỗ và tiết kiệm điện nước giúp bảo vệ Trái Đất.",
+      C("🌍", "Bảo vệ môi trường", "#dcfce7", "#16a34a"),
+      ["Trồng cây và bỏ rác đúng nơi", "Vứt rác xuống sông", "Bẻ cành cây", "Mở vòi nước chảy mãi"],
+      "Trồng cây và bỏ rác đúng nơi"
+    ),
+    Q(
+      "Chai nhựa và giấy cũ có thể đem đi làm gì để giảm rác thải?",
+      "Phân loại chai nhựa và giấy để tái chế giúp giảm rác thải cho môi trường.",
+      C("♻️", "Tái chế", "#dcfce7", "#15803d"),
+      ["Phân loại để tái chế", "Ném ra công viên", "Vứt xuống biển", "Đốt trong phòng"],
+      "Phân loại để tái chế"
+    )
+  ];
+
+  var monSocietyVn = [
+    Q(
+      "Việt Nam có hình dáng giống chữ cái nào trên bản đồ?",
+      "Bản đồ đất nước Việt Nam có dáng cong cong giống chữ S.",
+      C("🗺️", "Địa lý Việt Nam", "#fef2f2", "#dc2626"),
+      ["Chữ S", "Chữ O", "Chữ T", "Chữ H"],
+      "Chữ S"
+    ),
+    Q(
+      "Hồ Hoàn Kiếm gắn với truyền thuyết Rùa Vàng nằm ở thành phố nào?",
+      "Hồ Hoàn Kiếm là biểu tượng nổi tiếng ở trung tâm thủ đô Hà Nội.",
+      C("🐢", "Danh thắng Việt Nam", "#dcfce7", "#16a34a"),
+      ["Hà Nội", "Cần Thơ", "Nha Trang", "Phú Quốc"],
+      "Hà Nội"
+    ),
+    Q(
+      "Vịnh Hạ Long nổi tiếng với hàng nghìn đảo đá nằm ở tỉnh nào?",
+      "Vịnh Hạ Long là di sản thiên nhiên thế giới ở tỉnh Quảng Ninh.",
+      C("⛵", "Di sản Việt Nam", "#e0f2fe", "#0284c7"),
+      ["Quảng Ninh", "Đồng Nai", "Bình Dương", "Đắk Lắk"],
+      "Quảng Ninh"
+    ),
+    Q(
+      "Trang phục truyền thống thướt tha của người Việt Nam là gì?",
+      "Áo dài là trang phục truyền thống duyên dáng của Việt Nam.",
+      C("👘", "Văn hóa Việt Nam", "#fdf2f8", "#db2777"),
+      ["Áo dài", "Áo mưa", "Áo khoác phi hành gia", "Áo bơi"],
+      "Áo dài"
+    ),
+    Q(
+      "Chiếc nón hình chóp làm từ lá cọ rất quen thuộc ở Việt Nam gọi là gì?",
+      "Nón lá giúp che nắng che mưa và là nét đẹp văn hóa Việt Nam.",
+      C("👒", "Văn hóa Việt Nam", "#fefce8", "#ca8a04"),
+      ["Nón lá", "Mũ bảo hiểm", "Mũ len", "Mũ bơi"],
+      "Nón lá"
+    ),
+    Q(
+      "Món ăn nổi tiếng của Việt Nam có bánh phở, nước dùng thơm và thịt bò gọi là gì?",
+      "Phở là món ăn truyền thống nổi tiếng của Việt Nam khắp thế giới.",
+      C("🍜", "Ẩm thực Việt Nam", "#ffedd5", "#ea580c"),
+      ["Phở", "Pizza", "Hamburger", "Sushi"],
+      "Phở"
+    ),
+    Q(
+      "Miền Nam Việt Nam thường chưng hoa gì màu vàng vào dịp Tết?",
+      "Dịp Tết, miền Bắc thường chưng hoa đào hồng, còn miền Nam chưng hoa mai vàng.",
+      C("🌼", "Tết Việt Nam", "#fef9c3", "#eab308"),
+      ["Hoa mai vàng", "Hoa tuyết", "Hoa xương rồng", "Hoa súng tím"],
+      "Hoa mai vàng"
+    ),
+    Q(
+      "Ai là người dập tắt đám cháy và cứu người khi có hỏa hoạn?",
+      "Chú lính cứu hỏa rất dũng cảm, luôn dập lửa và cứu người.",
+      C("🚒", "Nghề nghiệp", "#fee2e2", "#dc2626"),
+      ["Lính cứu hỏa", "Đầu bếp", "Họa sĩ", "Nhạc sĩ"],
+      "Lính cứu hỏa"
+    ),
+    Q(
+      "Ai là người lái máy bay đưa hành khách bay trên bầu trời?",
+      "Phi công là người điều khiển máy bay an toàn.",
+      C("✈️", "Nghề nghiệp", "#e0f2fe", "#0284c7"),
+      ["Phi công", "Nông dân", "Thợ làm bánh", "Thủ thư"],
+      "Phi công"
+    ),
+    Q(
+      "Ai là người thiết kế bản vẽ những ngôi nhà và tòa tháp đẹp?",
+      "Kiến trúc sư vẽ thiết kế nhà cửa, trường học và công trình đẹp.",
+      C("🏗️", "Nghề nghiệp", "#fef3c7", "#d97706"),
+      ["Kiến trúc sư", "Bác sĩ nha khoa", "Ngư dân", "Ca sĩ"],
+      "Kiến trúc sư"
+    ),
+    Q(
+      "Ai là người nấu những món ăn ngon trong nhà hàng?",
+      "Đầu bếp chế biến các món ăn thơm ngon và sạch sẽ.",
+      C("👨‍🍳", "Nghề nghiệp", "#ffedd5", "#f97316"),
+      ["Đầu bếp", "Phi công", "Thợ lặn", "Cảnh sát giao thông"],
+      "Đầu bếp"
+    ),
+    Q(
+      "Ai là người chăm sóc và chữa bệnh cho thú cưng như cún Pom?",
+      "Bác sĩ thú y khám và chữa bệnh cho chó, mèo và các con vật.",
+      C("🐶", "Nghề nghiệp", "#fef3c7", "#f59e0b"),
+      ["Bác sĩ thú y", "Tài xế xe buýt", "Họa sĩ", "Thợ mộc"],
+      "Bác sĩ thú y"
+    ),
+    Q(
+      "Ngồi trong ô tô, mình cần làm gì để giữ an toàn?",
+      "Ngồi trong ô tô luôn thắt dây an toàn và không thò tay ra ngoài cửa sổ.",
+      C("🚗", "An toàn giao thông", "#dbeafe", "#2563eb"),
+      ["Thắt dây an toàn", "Thò đầu ra cửa sổ", "Đứng nhảy trên ghế", "Mở cửa khi xe chạy"],
+      "Thắt dây an toàn"
+    ),
+    Q(
+      "Đèn giao thông có màu vàng báo hiệu điều gì?",
+      "Đèn vàng báo hiệu đi chậm lại và chuẩn bị dừng trước vạch.",
+      C("🚦", "An toàn giao thông", "#fef9c3", "#eab308"),
+      ["Đi chậm lại, chuẩn bị dừng", "Chạy thật nhanh", "Quay đầu ngay", "Tắt đèn xe"],
+      "Đi chậm lại, chuẩn bị dừng"
+    ),
+    Q(
+      "Khi đi bộ trên phố có vỉa hè, mình nên đi ở đâu?",
+      "Người đi bộ luôn đi trên vỉa hè để tránh xe cộ dưới lòng đường.",
+      C("🚶", "An toàn giao thông", "#dcfce7", "#16a34a"),
+      ["Đi trên vỉa hè", "Đi giữa lòng đường", "Chạy quanh ô tô", "Ngồi trên vạch kẻ"],
+      "Đi trên vỉa hè"
+    ),
+    Q(
+      "Khi bị lạc ở trung tâm thương mại, mình nên nhờ ai giúp?",
+      "Khi bị lạc, đứng yên hoặc nhờ chú bảo vệ, nhân viên mặc đồng phục giúp gọi bố mẹ.",
+      C("🛡️", "Kỹ năng an toàn", "#ede9fe", "#7c3aed"),
+      ["Chú bảo vệ mặc đồng phục", "Đi theo người lạ ra ngoài", "Chạy trốn vào góc tối", "Không nói với ai"],
+      "Chú bảo vệ mặc đồng phục"
+    )
+  ];
+
+  var monSocietyWorld = [
+    Q(
+      "Quốc kỳ Nhật Bản có hình tròn màu đỏ trên nền màu gì?",
+      "Quốc kỳ Nhật Bản có hình tròn đỏ tượng trưng Mặt Trời trên nền trắng.",
+      C("🇯🇵", "Cờ các nước", "#fef2f2", "#dc2626"),
+      ["Nền trắng", "Nền xanh lá", "Nền đen", "Nền tím"],
+      "Nền trắng"
+    ),
+    Q(
+      "Đất nước nào nổi tiếng với chuột túi Kangaroo và gấu túi Koala?",
+      "Nước Úc là quê hương của chuột túi Kangaroo và gấu túi Koala.",
+      C("🦘", "Thế giới quanh ta", "#ffedd5", "#ea580c"),
+      ["Nước Úc", "Nước Pháp", "Nước Ý", "Nước Ai Cập"],
+      "Nước Úc"
+    ),
+    Q(
+      "Tháp Eiffel nổi tiếng thế giới nằm ở thủ đô Paris của nước nào?",
+      "Tháp Eiffel là biểu tượng nổi tiếng của thủ đô Paris, nước Pháp.",
+      C("🗼", "Kỳ quan thế giới", "#e0f2fe", "#0284c7"),
+      ["Nước Pháp", "Nước Nhật", "Nước Thái Lan", "Nước Nga"],
+      "Nước Pháp"
+    ),
+    Q(
+      "Những kim tự tháp cổ đại khổng lồ nằm ở đất nước nào?",
+      "Kim tự tháp nổi tiếng nằm ở đất nước Ai Cập.",
+      C("🏜️", "Kỳ quan thế giới", "#fef3c7", "#d97706"),
+      ["Ai Cập", "Hàn Quốc", "Singapore", "Việt Nam"],
+      "Ai Cập"
+    ),
+    Q(
+      "Món pizza và mì Ý nổi tiếng có nguồn gốc từ đất nước nào?",
+      "Pizza và mì sợi Pasta là những món ăn nổi tiếng của nước Ý.",
+      C("🍕", "Ẩm thực thế giới", "#fee2e2", "#ef4444"),
+      ["Nước Ý", "Nước Anh", "Nước Úc", "Nước Na Uy"],
+      "Nước Ý"
+    ),
+    Q(
+      "Đất nước nào nổi tiếng với món sushi và hoa anh đào nở mùa xuân?",
+      "Nhật Bản nổi tiếng với hoa anh đào, núi Phú Sĩ và món sushi.",
+      C("🍣", "Văn hóa thế giới", "#fdf2f8", "#ec4899"),
+      ["Nhật Bản", "Ai Cập", "Brazil", "Canada"],
+      "Nhật Bản"
+    ),
+    Q(
+      "Châu lục nào là nơi có đất nước Việt Nam của chúng ta?",
+      "Việt Nam nằm ở khu vực Đông Nam Á, thuộc châu Á.",
+      C("🌏", "Các châu lục", "#dcfce7", "#16a34a"),
+      ["Châu Á", "Châu Âu", "Châu Phi", "Châu Nam Cực"],
+      "Châu Á"
+    ),
+    Q(
+      "Châu lục nào quanh năm phủ băng tuyết và có nhiều chim cánh cụt?",
+      "Châu Nam Cực rất lạnh, phủ đầy băng tuyết và có chim cánh cụt sinh sống.",
+      C("🐧", "Các châu lục", "#ecfeff", "#06b6d4"),
+      ["Châu Nam Cực", "Châu Phi", "Châu Á", "Châu Âu"],
+      "Châu Nam Cực"
+    ),
+    Q(
+      "Khi thấy bạn bị ngã, mình nên làm gì?",
+      "Hỏi thăm, đỡ bạn dậy hoặc gọi cô giáo, người lớn giúp đỡ là người bạn tốt bụng.",
+      C("🤝", "Ứng xử đẹp", "#fdf2f8", "#ec4899"),
+      ["Đỡ bạn dậy và hỏi thăm", "Cười chọc bạn", "Chạy bỏ đi", "Đẩy bạn thêm"],
+      "Đỡ bạn dậy và hỏi thăm"
+    ),
+    Q(
+      "Khi có nhiều người cùng chờ mua vé hoặc lấy đồ, mình nên làm gì?",
+      "Xếp hàng ngay ngắn và chờ đến lượt là phép lịch sự đẹp.",
+      C("🧍", "Phép lịch sự", "#e0f2fe", "#0284c7"),
+      ["Xếp hàng chờ đến lượt", "Chen lên đầu hàng", "Xô đẩy người trước", "La hét thật to"],
+      "Xếp hàng chờ đến lượt"
+    ),
+    Q(
+      "Khi đang cảm thấy tức giận, cách nào giúp mình bình tĩnh lại?",
+      "Hít thở sâu và đếm chậm giúp mình bình tĩnh và nói chuyện nhẹ nhàng hơn.",
+      C("😌", "Cảm xúc của em", "#ede9fe", "#7c3aed"),
+      ["Hít thở sâu để bình tĩnh", "Ném đồ chơi", "Quát mắng mọi người", "Đánh bạn"],
+      "Hít thở sâu để bình tĩnh"
+    ),
+    Q(
+      "Khi muốn mượn bút màu của bạn, mình nên làm gì trước?",
+      "Luôn hỏi phép lịch sự trước khi mượn đồ của người khác và trả lại cẩn thận.",
+      C("🖍️", "Ứng xử đẹp", "#fef9c3", "#eab308"),
+      ["Hỏi mượn bạn thật lịch sự", "Tự lấy không nói", "Giấu luôn vào cặp", "Giật từ tay bạn"],
+      "Hỏi mượn bạn thật lịch sự"
+    ),
+    Q(
+      "Trong thư viện hoặc rạp chiếu phim, chúng ta nên giữ giọng nói thế nào?",
+      "Giữ yên lặng hoặc nói thật nhỏ để không làm phiền mọi người xung quanh.",
+      C("📚", "Nơi công cộng", "#dbeafe", "#2563eb"),
+      ["Nói nhỏ, giữ trật tự", "Hét thật to", "Chạy nhảy ầm ĩ", "Bật nhạc loa lớn"],
+      "Nói nhỏ, giữ trật tự"
+    ),
+    Q(
+      "Khi hắt hơi hoặc ho, mình nên che miệng bằng gì để tránh lây vi khuẩn?",
+      "Che miệng bằng khuỷu tay áo hoặc khăn giấy rồi rửa tay sạch.",
+      C("🤧", "Giữ vệ sinh", "#dcfce7", "#16a34a"),
+      ["Khuỷu tay hoặc khăn giấy", "Không cần che", "Quay thẳng vào mặt bạn", "Lau vào ghế"],
+      "Khuỷu tay hoặc khăn giấy"
+    ),
+    Q(
+      "Gặp ông bà, thầy cô hoặc người lớn, mình nên làm gì?",
+      "Khoanh tay lễ phép chào hỏi thể hiện sự tôn trọng với người lớn.",
+      C("🙏", "Lễ phép", "#ffedd5", "#ea580c"),
+      ["Lễ phép chào hỏi", "Quay mặt đi chỗ khác", "Chạy vụt qua", "Lè lưỡi trêu"],
+      "Lễ phép chào hỏi"
+    ),
+    Q(
+      "Ra khỏi phòng không còn ai ở trong, mình nhớ làm gì để tiết kiệm điện?",
+      "Tắt đèn và quạt khi ra khỏi phòng giúp tiết kiệm điện và bảo vệ môi trường.",
+      C("💡", "Tiết kiệm năng lượng", "#fefce8", "#ca8a04"),
+      ["Tắt đèn và quạt", "Bật thêm tất cả đèn", "Mở cửa tủ lạnh", "Để tivi chạy cả ngày"],
+      "Tắt đèn và quạt"
+    )
+  ];
+
+  /* ===== GIN: 32 PICTURE-BASED SOCIAL & NATURE QUESTIONS (2 banks x 16, NO ARITHMETIC) ===== */
+
+  var ginNature = [
+    QG(
+      "Con nào kêu gâu gâu?",
+      "Cún Pom kêu gâu gâu đó!",
+      C("🐶", "Tiếng kêu con vật", "#fef3c7", "#f59e0b"),
+      [{ text: "Con chó", emoji: "🐶" }, { text: "Con mèo", emoji: "🐱" }, { text: "Con vịt", emoji: "🦆" }],
+      "Con chó"
+    ),
+    QG(
+      "Con nào kêu meo meo?",
+      "Mèo con kêu meo meo rất dễ thương!",
+      C("🐱", "Tiếng kêu con vật", "#fff1f2", "#fb7185"),
+      [{ text: "Con mèo", emoji: "🐱" }, { text: "Con bò", emoji: "🐄" }, { text: "Con gà", emoji: "🐓" }],
+      "Con mèo"
+    ),
+    QG(
+      "Con nào kêu cạp cạp và biết bơi?",
+      "Vịt kêu cạp cạp và bơi dưới ao!",
+      C("🦆", "Tiếng kêu con vật", "#e0f2fe", "#0284c7"),
+      [{ text: "Con vịt", emoji: "🦆" }, { text: "Con chó", emoji: "🐶" }, { text: "Con voi", emoji: "🐘" }],
+      "Con vịt"
+    ),
+    QG(
+      "Con nào kêu ụm bò và ăn cỏ?",
+      "Con bò kêu ụm bò và thích ăn cỏ xanh!",
+      C("🐄", "Tiếng kêu con vật", "#dcfce7", "#16a34a"),
+      [{ text: "Con bò", emoji: "🐄" }, { text: "Con cá", emoji: "🐟" }, { text: "Con chim", emoji: "🐦" }],
+      "Con bò"
+    ),
+    QG(
+      "Con nào gáy ò ó o mỗi buổi sáng?",
+      "Gà trống gáy ò ó o gọi mọi người thức dậy!",
+      C("🐓", "Buổi sáng", "#fef9c3", "#eab308"),
+      [{ text: "Gà trống", emoji: "🐓" }, { text: "Con mèo", emoji: "🐱" }, { text: "Con thỏ", emoji: "🐰" }],
+      "Gà trống"
+    ),
+    QG(
+      "Con cá sống ở đâu?",
+      "Con cá bơi lội dưới nước!",
+      C("🐟", "Nhà của con vật", "#e0f2fe", "#0284c7"),
+      [{ text: "Dưới nước", emoji: "🌊" }, { text: "Trên đám mây", emoji: "☁️" }, { text: "Trong tủ quần áo", emoji: "👕" }],
+      "Dưới nước"
+    ),
+    QG(
+      "Con chim làm tổ ở đâu?",
+      "Chim làm tổ trên cành cây cao!",
+      C("🐦", "Nhà của con vật", "#dcfce7", "#22c55e"),
+      [{ text: "Trên cây", emoji: "🌳" }, { text: "Dưới đáy biển", emoji: "🌊" }, { text: "Trong bát cơm", emoji: "🍚" }],
+      "Trên cây"
+    ),
+    QG(
+      "Con thỏ thích ăn củ gì?",
+      "Thỏ con rất thích gặm củ cà rốt!",
+      C("🐰", "Thức ăn con vật", "#ffedd5", "#f97316"),
+      [{ text: "Cà rốt", emoji: "🥕" }, { text: "Viên đá", emoji: "🪨" }, { text: "Chiếc giày", emoji: "👟" }],
+      "Cà rốt"
+    ),
+    QG(
+      "Con khỉ thích ăn quả gì?",
+      "Khỉ con rất thích ăn quả chuối vàng!",
+      C("🐒", "Thức ăn con vật", "#fef9c3", "#eab308"),
+      [{ text: "Quả chuối", emoji: "🍌" }, { text: "Cái mũ", emoji: "🧢" }, { text: "Quyển sách", emoji: "📘" }],
+      "Quả chuối"
+    ),
+    QG(
+      "Bộ phận nào giúp Gin nhìn thấy đồ chơi?",
+      "Đôi mắt giúp Gin nhìn thấy mọi thứ!",
+      C("👀", "Cơ thể bé", "#fef3c7", "#f59e0b"),
+      [{ text: "Đôi mắt", emoji: "👀" }, { text: "Đôi tai", emoji: "👂" }, { text: "Bàn chân", emoji: "🦶" }],
+      "Đôi mắt"
+    ),
+    QG(
+      "Bộ phận nào giúp Gin nghe nhạc?",
+      "Đôi tai giúp Gin lắng nghe âm thanh!",
+      C("👂", "Cơ thể bé", "#fce7f3", "#ec4899"),
+      [{ text: "Đôi tai", emoji: "👂" }, { text: "Cái mũi", emoji: "👃" }, { text: "Đầu gối", emoji: "🦵" }],
+      "Đôi tai"
+    ),
+    QG(
+      "Bộ phận nào giúp Gin ngửi mùi hoa thơm?",
+      "Cái mũi giúp Gin ngửi mùi thơm!",
+      C("👃", "Cơ thể bé", "#fdf2f8", "#db2777"),
+      [{ text: "Cái mũi", emoji: "👃" }, { text: "Đôi mắt", emoji: "👀" }, { text: "Bàn chân", emoji: "🦶" }],
+      "Cái mũi"
+    ),
+    QG(
+      "Trời mưa rồi, ra ngoài mình cần mang gì?",
+      "Trời mưa mình che ô hoặc mặc áo mưa để không bị ướt!",
+      C("🌧️", "Thời tiết", "#dbeafe", "#2563eb"),
+      [{ text: "Cái ô", emoji: "☂️" }, { text: "Kính bơi", emoji: "🥽" }, { text: "Quả bóng", emoji: "⚽" }],
+      "Cái ô"
+    ),
+    QG(
+      "Ông mặt trời chiếu sáng vào lúc nào?",
+      "Ông mặt trời chiếu sáng rực rỡ vào ban ngày!",
+      C("☀️", "Ngày và đêm", "#fef9c3", "#eab308"),
+      [{ text: "Ban ngày", emoji: "☀️" }, { text: "Ban đêm", emoji: "🌙" }, { text: "Lúc tắt đèn", emoji: "💤" }],
+      "Ban ngày"
+    ),
+    QG(
+      "Mặt trăng và ngôi sao xuất hiện khi nào?",
+      "Ban đêm có mặt trăng và nhiều ngôi sao lấp lánh!",
+      C("🌙", "Ngày và đêm", "#ede9fe", "#7c3aed"),
+      [{ text: "Ban đêm", emoji: "🌙" }, { text: "Buổi trưa", emoji: "☀️" }, { text: "Lúc trời nắng", emoji: "🌤️" }],
+      "Ban đêm"
+    ),
+    QG(
+      "Trời lạnh thì Gin mặc gì cho ấm?",
+      "Trời lạnh mình mặc áo ấm nhé!",
+      C("🧥", "Thời tiết", "#e0f2fe", "#0284c7"),
+      [{ text: "Áo khoác ấm", emoji: "🧥" }, { text: "Đồ bơi", emoji: "🩳" }, { text: "Dép lê", emoji: "🩴" }],
+      "Áo khoác ấm"
+    )
+  ];
+
+  var ginLife = [
+    QG(
+      "Xe nào màu đỏ chạy đi dập lửa?",
+      "Xe cứu hỏa màu đỏ đi dập đám cháy!",
+      C("🚒", "Xe cộ", "#fee2e2", "#ef4444"),
+      [{ text: "Xe cứu hỏa", emoji: "🚒" }, { text: "Xe đạp", emoji: "🚲" }, { text: "Thuyền buồm", emoji: "⛵" }],
+      "Xe cứu hỏa"
+    ),
+    QG(
+      "Phương tiện nào bay cao trên bầu trời?",
+      "Máy bay bay vút trên bầu trời xanh!",
+      C("✈️", "Xe cộ", "#e0f2fe", "#0284c7"),
+      [{ text: "Máy bay", emoji: "✈️" }, { text: "Xe buýt", emoji: "🚌" }, { text: "Tàu thủy", emoji: "🚢" }],
+      "Máy bay"
+    ),
+    QG(
+      "Phương tiện nào chạy trên mặt nước?",
+      "Tàu thuyền chạy trên sông và biển!",
+      C("⛵", "Xe cộ", "#cffafe", "#06b6d4"),
+      [{ text: "Tàu thuyền", emoji: "⛵" }, { text: "Ô tô", emoji: "🚗" }, { text: "Xe máy", emoji: "🛵" }],
+      "Tàu thuyền"
+    ),
+    QG(
+      "Xe nào có còi hú đưa người ốm đến bệnh viện?",
+      "Xe cấp cứu đưa người bị ốm đi gặp bác sĩ!",
+      C("🚑", "Xe cộ", "#fef2f2", "#dc2626"),
+      [{ text: "Xe cấp cứu", emoji: "🚑" }, { text: "Xe kem", emoji: "🍦" }, { text: "Xe đạp", emoji: "🚲" }],
+      "Xe cấp cứu"
+    ),
+    QG(
+      "Phương tiện nào chạy dài trên đường ray?",
+      "Tàu hỏa chạy xình xịch trên đường ray!",
+      C("🚂", "Xe cộ", "#dcfce7", "#16a34a"),
+      [{ text: "Tàu hỏa", emoji: "🚂" }, { text: "Máy bay", emoji: "✈️" }, { text: "Ca nô", emoji: "🚤" }],
+      "Tàu hỏa"
+    ),
+    QG(
+      "Xe nào của chú công an đi bắt kẻ xấu?",
+      "Xe cảnh sát giúp chú công an giữ an toàn!",
+      C("🚓", "Xe cộ", "#dbeafe", "#2563eb"),
+      [{ text: "Xe cảnh sát", emoji: "🚓" }, { text: "Xe xúc cát", emoji: "🚜" }, { text: "Xe đạp", emoji: "🚲" }],
+      "Xe cảnh sát"
+    ),
+    QG(
+      "Ai khám bệnh giúp Gin mau khỏe?",
+      "Bác sĩ khám bệnh giúp mọi người mau khỏe!",
+      C("🩺", "Nghề nghiệp", "#e0f2fe", "#0284c7"),
+      [{ text: "Bác sĩ", emoji: "👩‍⚕️" }, { text: "Chú hề", emoji: "🤡" }, { text: "Phi hành gia", emoji: "🧑‍🚀" }],
+      "Bác sĩ"
+    ),
+    QG(
+      "Ai dạy Gin hát và học ở trường?",
+      "Cô giáo dạy bé học và chơi vui ở trường!",
+      C("🏫", "Nghề nghiệp", "#fef3c7", "#f59e0b"),
+      [{ text: "Cô giáo", emoji: "👩‍🏫" }, { text: "Lính cứu hỏa", emoji: "🧑‍🚒" }, { text: "Thợ lặn", emoji: "🤿" }],
+      "Cô giáo"
+    ),
+    QG(
+      "Ai nấu những món ăn thật ngon?",
+      "Đầu bếp nấu rất nhiều món ngon!",
+      C("👨‍🍳", "Nghề nghiệp", "#ffedd5", "#f97316"),
+      [{ text: "Đầu bếp", emoji: "👨‍🍳" }, { text: "Phi công", emoji: "🧑‍✈️" }, { text: "Cảnh sát", emoji: "👮" }],
+      "Đầu bếp"
+    ),
+    QG(
+      "Ai dập tắt đám cháy bằng vòi nước lớn?",
+      "Chú lính cứu hỏa rất dũng cảm dập lửa!",
+      C("🧑‍🚒", "Nghề nghiệp", "#fee2e2", "#ef4444"),
+      [{ text: "Lính cứu hỏa", emoji: "🧑‍🚒" }, { text: "Bác sĩ", emoji: "👩‍⚕️" }, { text: "Ca sĩ", emoji: "🎤" }],
+      "Lính cứu hỏa"
+    ),
+    QG(
+      "Đèn đỏ sáng thì xe phải làm gì?",
+      "Đèn đỏ thì dừng lại để giữ an toàn!",
+      C("🔴", "An toàn", "#fee2e2", "#dc2626"),
+      [{ text: "Dừng lại", emoji: "🛑" }, { text: "Chạy thật nhanh", emoji: "💨" }, { text: "Nhắm mắt", emoji: "🙈" }],
+      "Dừng lại"
+    ),
+    QG(
+      "Đèn xanh sáng thì xe được làm gì?",
+      "Đèn xanh thì xe được đi tiếp!",
+      C("🟢", "An toàn", "#dcfce7", "#16a34a"),
+      [{ text: "Được đi", emoji: "✅" }, { text: "Ngủ quên", emoji: "😴" }, { text: "Quay lại", emoji: "↩️" }],
+      "Được đi"
+    ),
+    QG(
+      "Đi xe máy với bố mẹ, Gin đội gì trên đầu?",
+      "Đội mũ bảo hiểm giúp bảo vệ đầu thật an toàn!",
+      C("⛑️", "An toàn", "#dbeafe", "#2563eb"),
+      [{ text: "Mũ bảo hiểm", emoji: "⛑️" }, { text: "Cái gối", emoji: "🛏️" }, { text: "Chiếc tất", emoji: "🧦" }],
+      "Mũ bảo hiểm"
+    ),
+    QG(
+      "Trước khi ăn cơm, Gin nhớ làm gì?",
+      "Rửa tay bằng xà phòng sạch sẽ trước khi ăn nhé!",
+      C("🧼", "Giữ sạch", "#ecfeff", "#06b6d4"),
+      [{ text: "Rửa tay sạch", emoji: "🧼" }, { text: "Nghịch bùn", emoji: "🥾" }, { text: "Đi ngủ", emoji: "😴" }],
+      "Rửa tay sạch"
+    ),
+    QG(
+      "Ăn kẹo xong, vỏ kẹo bỏ vào đâu?",
+      "Vỏ kẹo bỏ gọn vào thùng rác nhé!",
+      C("🗑️", "Giữ sạch", "#dcfce7", "#15803d"),
+      [{ text: "Thùng rác", emoji: "🗑️" }, { text: "Trên giường", emoji: "🛏️" }, { text: "Giữa sân", emoji: "🏞️" }],
+      "Thùng rác"
+    ),
+    QG(
+      "Ổ điện có nguy hiểm không, Gin có nên sờ vào không?",
+      "Ổ điện rất nguy hiểm, tuyệt đối không sờ tay vào nhé!",
+      C("⚡", "An toàn ở nhà", "#fef3c7", "#d97706"),
+      [{ text: "Không sờ vào", emoji: "🙅" }, { text: "Chọc ngón tay vào", emoji: "👆" }, { text: "Đổ nước vào", emoji: "💧" }],
+      "Không sờ vào"
+    )
+  ];
+
+  var BANKS = {
+    "mon-nature-bio": monNatureBio,
+    "mon-nature-earth": monNatureEarth,
+    "mon-society-vn": monSocietyVn,
+    "mon-society-world": monSocietyWorld,
+    "gin-khampha-nature": ginNature,
+    "gin-khampha-life": ginLife
+  };
+
+  HV.khamphaBanks = BANKS;
+
+  HV.generators = HV.generators || {};
+  HV.generators.khamphaBank = function (cfg) {
+    var bank = BANKS[cfg && cfg.bank] || [];
+    var count = (cfg && cfg.count) || 10;
+    var U = HV.util;
+    var pool = U && U.shuffle ? U.shuffle(bank.slice()) : bank.slice();
+    return pool.slice(0, Math.min(count, pool.length));
+  };
+
+  function bankLesson(partial) {
+    HV.catalog.push({
+      id: partial.id,
+      child: partial.child,
+      subject: "khampha",
+      category: partial.category,
+      track: "khampha",
+      pay: partial.pay,
+      title: partial.title,
+      subtitle: partial.subtitle,
+      icon: partial.icon,
+      generator: "khamphaBank",
+      config: { bank: partial.id, count: 10 }
+    });
+  }
+
+  bankLesson({
+    id: "mon-nature-bio",
+    child: "mon",
+    category: "world",
+    title: "Động vật & Thực vật",
+    subtitle: "10 câu ngẫu nhiên · 16 câu tự nhiên",
+    icon: "🦋"
+  });
+  bankLesson({
+    id: "mon-nature-earth",
+    child: "mon",
+    category: "world",
+    pay: 2,
+    title: "Thời tiết, Cơ thể & Vũ trụ",
+    subtitle: "10 câu ngẫu nhiên · Nâng cao ×2 sao",
+    icon: "🪐"
+  });
+  bankLesson({
+    id: "mon-society-vn",
+    child: "mon",
+    category: "world",
+    title: "Việt Nam & Nghề nghiệp",
+    subtitle: "10 câu ngẫu nhiên · Địa lý, nghề, giao thông",
+    icon: "🇻🇳"
+  });
+  bankLesson({
+    id: "mon-society-world",
+    child: "mon",
+    category: "world",
+    pay: 2,
+    title: "Thế giới & Ứng xử",
+    subtitle: "10 câu ngẫu nhiên · Nâng cao ×2 sao",
+    icon: "🌍"
+  });
+  bankLesson({
+    id: "gin-khampha-nature",
+    child: "gin",
+    category: "world",
+    title: "Con vật & Thiên nhiên",
+    subtitle: "10 câu tranh · Tiếng kêu, cơ thể, thời tiết",
+    icon: "🐶"
+  });
+  bankLesson({
+    id: "gin-khampha-life",
+    child: "gin",
+    category: "world",
+    title: "Xe cộ, Nghề & An toàn",
+    subtitle: "10 câu tranh · Xe cộ, nghề nghiệp, an toàn",
+    icon: "🚒"
+  });
 })(globalThis.HV = globalThis.HV || {});
