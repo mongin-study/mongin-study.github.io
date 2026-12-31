@@ -336,7 +336,8 @@
     "ươc": ["ư ơ cờ ươc", 1], "uôt": ["u ô tờ uôt", 1],
     "iêc": ["i ê cờ iêc", 1], "iêt": ["i ê tờ iêt", 1],
     oan: ["o a nờ oan", 1], "iêm": ["i ê mờ iêm", 1],
-    "uân": ["u ớ nờ uân", 1], "ươm": ["ư ơ mờ ươm", 1]
+    "uân": ["u ớ nờ uân", 1], "ươm": ["ư ơ mờ ươm", 1],
+    "ât": ["ớ tờ ât", 0], "êch": ["ê chờ êch", 0]
   };
   // Near-miss rhymes used as wrong answers in the "Tiếng … có vần gì?" question,
   // so a mistake shows which sound she mixed up.
@@ -376,7 +377,8 @@
     "ươc": ["ươn", "ương", "ươi", "uôc"], "uôt": ["uôc", "uôn", "uôi", "ôt"],
     "iêc": ["iêt", "iêu", "iên", "uôc"], "iêt": ["iêc", "iên", "iêu", "uôt"],
     oan: ["oai", "oa", "an", "oăn"], "iêm": ["iên", "iêu", "iêt", "êm"],
-    "uân": ["uôn", "uyên", "ân", "oan"], "ươm": ["ươn", "ương", "ươi", "ơm"]
+    "uân": ["uôn", "uyên", "ân", "oan"], "ươm": ["ươn", "ương", "ươi", "ơm"],
+    "ât": ["at", "ăt", "ân", "ôt"], "êch": ["ich", "êt", "ach", "êm"]
   };
   // Rhymes ending in c, ch, p, t only take dấu sắc or nặng, so wrong answers
   // built from other tones would not be real words.
@@ -446,7 +448,9 @@
       ["t", "iêm", "ngang", "💉"], ["k", "iêm", "sắc", "🗡️"], ["d", "iêm", "ngang", ""], ["n", "iêm", "huyền", ""],
       ["x", "oai", "huyền", "🥭"], ["l", "oai", "huyền", ""], ["x", "uông", "sắc", ""], ["m", "uông", "sắc", ""], ["c", "uông", "sắc", ""], ["l", "uông", "sắc", ""],
       ["x", "uân", "ngang", "🌸"], ["t", "uân", "huyền", "📅"], ["kh", "uân", "ngang", ""],
-      ["b", "ươm", "sắc", "🦋"], ["g", "ươm", "ngang", "🗡️"]
+      ["b", "ươm", "sắc", "🦋"], ["g", "ươm", "ngang", "🗡️"],
+      ["t", "ât", "sắc", "🧦"], ["m", "ât", "nặng", "🍯"], ["đ", "ât", "sắc", ""], ["g", "ât", "nặng", ""], ["v", "ât", "nặng", ""],
+      ["", "êch", "sắc", "🐸"], ["l", "êch", "nặng", ""]
     ],
     ghep: [
       ["nh", "a", "huyền", "🏠"], ["ch", "o", "sắc", "🐶"], ["th", "o", "hỏi", "🐰"], ["nh", "o", "ngang", "🍇"],
@@ -495,6 +499,7 @@
     var plain = w[0] + w[1];
     var full = makeWord(w[0], w[1], w[2]);
     var rhymeHasEnd = w[1].length > 1 && RHYME_INFO[w[1]];
+    if (!w[0]) return RHYME_INFO[w[1]][0] + (w[2] !== "ngang" ? ". " + w[2] + " " + full : "");
     var say = (rhymeHasEnd ? RHYME_INFO[w[1]][0] + ". " : "") + ONSET_NAME[w[0]] + " " + w[1] + " " + plain;
     if (w[2] !== "ngang") say += " " + w[2] + " " + full;
     return say;
@@ -503,6 +508,7 @@
     var plain = w[0] + w[1];
     var full = makeWord(w[0], w[1], w[2]);
     var s = ONSET_NAME[w[0]].charAt(0).toUpperCase() + ONSET_NAME[w[0]].slice(1) + " " + w[1] + " " + plain + ".";
+    if (!w[0]) s = RHYME_INFO[w[1]][0].charAt(0).toUpperCase() + RHYME_INFO[w[1]][0].slice(1) + ".";
     if (w[2] !== "ngang") s += " Thêm dấu " + w[2] + " thành " + full + ".";
     if (w[0] === "ngh") s += " Âm ngờ viết bằng ba chữ n, g và h. Trước e, ê, i ta viết ngh.";
     else if (w[0].length === 2) s += " Âm " + ONSET_NAME[w[0]] + " viết bằng hai chữ " + w[0].charAt(0) + " và " + w[0].charAt(1) + ".";
@@ -569,7 +575,7 @@
         options: opts(full, wordDistractors(w))
       });
     }
-    var parts = w[0] + " + " + w[1] + (w[2] !== "ngang" ? " + " + w[2] : "");
+    var parts = (w[0] ? w[0] + " + " : "") + w[1] + (w[2] !== "ngang" ? " + " + w[2] : "");
     return choiceQ({
       prompt: "Đánh vần rồi chọn tiếng đúng",
       speak: spellSay(w),
