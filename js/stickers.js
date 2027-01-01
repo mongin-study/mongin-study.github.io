@@ -329,6 +329,28 @@
     { id: "vu-tru-sao-choi", name: "Sao chổi đáng yêu", emoji: "☄️", cost: 8, tier: "easy", who: "both", group: "Hành tinh", src: "assets/stickers/vu-tru-sao-choi.svg" },
     { id: "vu-tru-pom-phi-hanh-gia", name: "Pom phi hành gia", emoji: "🐶", cost: 16, tier: "mid", who: "both", group: "Hành tinh", src: "assets/stickers/vu-tru-pom-phi-hanh-gia.svg" },
     { id: "vu-tru-ten-lua-bong-tuyet", name: "Tên lửa bông tuyết của Elsa", emoji: "🚀", cost: 16, tier: "mid", who: "both", group: "Hành tinh", src: "assets/stickers/vu-tru-ten-lua-bong-tuyet.svg" },
+    { id: "sn-banh-mon", name: "Bánh sinh nhật của Mon", emoji: "🎂", cost: 16, tier: "mid", who: "both", group: "Sinh nhật", src: "assets/stickers/sn-banh-mon.svg" },
+    { id: "sn-ao-trai-tim", name: "Áo trái tim", emoji: "👕", cost: 12, tier: "mid", who: "both", group: "Sinh nhật", src: "assets/stickers/sn-ao-trai-tim.svg" },
+    { id: "thu2-vit-con", name: "Vịt con vàng", emoji: "🐥", cost: 6, tier: "easy", who: "both", group: "Bạn thú đáng yêu", src: "assets/stickers/thu2-vit-con.svg" },
+    { id: "thu2-canh-cut", name: "Chim cánh cụt vẫy tay", emoji: "🐧", cost: 8, tier: "easy", who: "both", group: "Bạn thú đáng yêu", src: "assets/stickers/thu2-canh-cut.svg" },
+    { id: "thu2-con-trau", name: "Con trâu hiền lành", emoji: "🐃", cost: 8, tier: "easy", who: "both", group: "Bạn thú đáng yêu", src: "assets/stickers/thu2-con-trau.svg" },
+    { id: "thu2-con-bo", name: "Con bò sữa", emoji: "🐄", cost: 8, tier: "easy", who: "both", group: "Bạn thú đáng yêu", src: "assets/stickers/thu2-con-bo.svg" },
+    { id: "thu2-chim-se", name: "Chim sẻ nhỏ", emoji: "🐦", cost: 6, tier: "easy", who: "both", group: "Bạn thú đáng yêu", src: "assets/stickers/thu2-chim-se.svg" },
+    { id: "thu2-chim-hoa-mi", name: "Chim họa mi", emoji: "🎶", cost: 12, tier: "mid", who: "both", group: "Bạn thú đáng yêu", src: "assets/stickers/thu2-chim-hoa-mi.svg" },
+    { id: "thu2-cu-meo", name: "Cú mèo mắt tròn", emoji: "🦉", cost: 12, tier: "mid", who: "both", group: "Bạn thú đáng yêu", src: "assets/stickers/thu2-cu-meo.svg" },
+    { id: "thu2-vet-xanh", name: "Vẹt xanh nói cười", emoji: "🦜", cost: 14, tier: "mid", who: "both", group: "Bạn thú đáng yêu", src: "assets/stickers/thu2-vet-xanh.svg" },
+    { id: "thu2-tho-trang", name: "Thỏ trắng ôm sao", emoji: "🐰", cost: 12, tier: "mid", who: "both", group: "Bạn thú đáng yêu", src: "assets/stickers/thu2-tho-trang.svg" },
+    { id: "thu2-nhim-nho", name: "Nhím nhỏ đáng yêu", emoji: "🦔", cost: 12, tier: "mid", who: "both", group: "Bạn thú đáng yêu", src: "assets/stickers/thu2-nhim-nho.svg" },
+    { id: "thu2-koala", name: "Gấu túi koala", emoji: "🐨", cost: 14, tier: "mid", who: "both", group: "Bạn thú đáng yêu", src: "assets/stickers/thu2-koala.svg" },
+    { id: "thu2-voi-con", name: "Voi con bóng bay", emoji: "🐘", cost: 14, tier: "mid", who: "both", group: "Bạn thú đáng yêu", src: "assets/stickers/thu2-voi-con.svg" },
+    { id: "thu2-rai-ca", name: "Rái cá vui vẻ", emoji: "🦦", cost: 16, tier: "mid", who: "both", group: "Bạn thú đáng yêu", src: "assets/stickers/thu2-rai-ca.svg" },
+    { id: "thu2-luoi-ngu", name: "Bạn lười ôm cành", emoji: "🦥", cost: 16, tier: "mid", who: "both", group: "Bạn thú đáng yêu", src: "assets/stickers/thu2-luoi-ngu.svg" },
+    { id: "thu2-cuu-bong", name: "Cừu bông trắng", emoji: "🐑", cost: 14, tier: "mid", who: "both", group: "Bạn thú đáng yêu", src: "assets/stickers/thu2-cuu-bong.svg" },
+    { id: "thu2-heo-hong", name: "Heo con má hồng", emoji: "🐷", cost: 12, tier: "mid", who: "both", group: "Bạn thú đáng yêu", src: "assets/stickers/thu2-heo-hong.svg" },
+    { id: "thu2-hai-cau", name: "Hải cẩu con", emoji: "🦭", cost: 24, tier: "rare", who: "both", group: "Bạn thú đáng yêu", src: "assets/stickers/thu2-hai-cau.svg" },
+    { id: "thu2-huou-cao-co", name: "Hươu cao cổ con", emoji: "🦒", cost: 24, tier: "rare", who: "both", group: "Bạn thú đáng yêu", src: "assets/stickers/thu2-huou-cao-co.svg" },
+    { id: "thu2-meo-con-hoa", name: "Mèo con đội hoa", emoji: "🌸", cost: 26, tier: "rare", who: "both", group: "Bạn thú đáng yêu", src: "assets/stickers/thu2-meo-con-hoa.svg" },
+    { id: "thu2-soc-nau", name: "Sóc nâu hạt dẻ", emoji: "🐿️", cost: 28, tier: "rare", who: "both", group: "Bạn thú đáng yêu", src: "assets/stickers/thu2-soc-nau.svg" },
   ];
 
   function empty() {
@@ -477,8 +499,8 @@
     var elsaOwned = elsaAll.filter(function (s) { return data.owned.indexOf(s.id) >= 0; }).length;
     root.appendChild(el("p", { class: "lede", text: child === "mon"
       ? "Elsa đã có " + elsaOwned + "/" + elsaAll.length + ". Mới có các hành tinh, Tết 2027, mèo đáng yêu, thú vui, siêu anh hùng, Giáng sinh, Olaf, tiên và ảnh nhà mình."
-      : "Mới: các hành tinh, Tết 2027, siêu anh hùng, mèo đáng yêu, thú vui, Giáng sinh, Olaf và ảnh Mon, Gin. Dùng sao tuần này để đổi." }));
-    ["Hành tinh", "Tết 2027", "Giáng sinh", "Mèo", "Olaf", "Bạch Tuyết", "Hoa", "Tiên", "Nàng tiên cá", "Ảnh Mon", "Ảnh Gin", "Rapunzel", "Kỳ lân", "Elsa", "Disney", "Anh hùng", "Xe cộ", "Khủng long", "Phiêu lưu", "Thú vui", "Pom"].forEach(function (group) {
+      : "Mới: bánh sinh nhật, áo trái tim, bạn thú đáng yêu, các hành tinh, Tết 2027, siêu anh hùng, mèo đáng yêu, thú vui, Giáng sinh, Olaf và ảnh Mon, Gin. Dùng sao tuần này để đổi." }));
+    ["Sinh nhật", "Bạn thú đáng yêu", "Hành tinh", "Tết 2027", "Giáng sinh", "Mèo", "Olaf", "Bạch Tuyết", "Hoa", "Tiên", "Nàng tiên cá", "Ảnh Mon", "Ảnh Gin", "Rapunzel", "Kỳ lân", "Elsa", "Disney", "Anh hùng", "Xe cộ", "Khủng long", "Phiêu lưu", "Thú vui", "Pom"].forEach(function (group) {
       var items = mine.filter(function (s) { return s.group === group; }).slice().sort(function (a, b) {
         return a.cost - b.cost;
       });

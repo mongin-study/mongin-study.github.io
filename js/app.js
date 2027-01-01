@@ -107,6 +107,9 @@
     if (parts[0] === "mat-than" && knownChild(parts[1])) return { name: "mat-than", child: parts[1] };
     if (parts[0] === "sudoku" && knownChild(parts[1])) return { name: "sudoku", child: parts[1] };
     if (parts[0] === "ghep-tranh" && knownChild(parts[1])) return { name: "ghep-tranh", child: parts[1] };
+    if (parts[0] === "vong-doi" && knownChild(parts[1])) return { name: "vong-doi", child: parts[1] };
+    if (parts[0] === "du-hanh" && knownChild(parts[1])) return { name: "du-hanh", child: parts[1] };
+    if (parts[0] === "danh-van" && knownChild(parts[1])) return { name: "danh-van", child: parts[1] };
     if (parts[0] === "play" && parts[1]) return { name: "play", id: decodeURIComponent(parts[1]) };
     if (parts[0] === "board" && knownChild(parts[1])) return { name: "board", child: parts[1] };
     if (parts[0] === "parents") return { name: "parents" };
@@ -492,6 +495,9 @@
     if (subject === "english" && child === "gin" && HV.tauMau) ids.push("tau-mau");
     if (subject === "english" && child === "gin" && HV.matThan) ids.push("mat-than");
     if (subject === "english" && child === "gin" && HV.ghepTranh) ids.push("ghep-tranh");
+    if (subject === "english" && child === "gin" && HV.duHanh) ids.push("du-hanh");
+    if (subject === "khampha" && child === "mon" && HV.vongDoi) ids.push("vong-doi");
+    if (subject === "vietnamese" && child === "mon" && HV.danhVan) ids.push("danh-van");
     return ids;
   }
 
@@ -520,6 +526,9 @@
     if (subject === "english" && category === "listen" && child === "gin" && HV.tauMau) ids.push("tau-mau");
     if (subject === "english" && category === "listen" && child === "gin" && HV.matThan) ids.push("mat-than");
     if (subject === "english" && category === "listen" && child === "gin" && HV.ghepTranh) ids.push("ghep-tranh");
+    if (subject === "english" && category === "listen" && child === "gin" && HV.duHanh) ids.push("du-hanh");
+    if (subject === "khampha" && category === "world" && child === "mon" && HV.vongDoi) ids.push("vong-doi");
+    if (subject === "vietnamese" && category === "spell" && child === "mon" && HV.danhVan) ids.push("danh-van");
     return ids;
   }
 
@@ -619,7 +628,7 @@
     return rail;
   }
 
-  var FRESH_PLAY = { "tach-so": true, "noi-hinh": true, "cho-pom": true, "tau-mau": true, "ghep-cau": true, "mat-than": true, "sudoku": true, "ghep-tranh": true };
+  var FRESH_PLAY = { "tach-so": true, "noi-hinh": true, "cho-pom": true, "tau-mau": true, "ghep-cau": true, "mat-than": true, "sudoku": true, "ghep-tranh": true, "vong-doi": true, "du-hanh": true, "danh-van": true };
 
   function tidyPlayCard(card) {
     if (!card) return null;
@@ -643,11 +652,11 @@
     var groups = child === "gin"
       ? [
         { title: "Đếm & chơi", big: true, mods: [HV.nhaSo, HV.noiSo, HV.demTranh, HV.maHinh, HV.tangram, HV.shop, HV.choPom] },
-        { title: "Nghe & hình", big: true, mods: [HV.coloring, HV.calls, HV.weather, HV.balloons, HV.tauMau, HV.matThan, HV.ghepTranh, HV.memory, HV.stickers] }
+        { title: "Nghe & hình", big: true, mods: [HV.coloring, HV.calls, HV.weather, HV.balloons, HV.tauMau, HV.matThan, HV.ghepTranh, HV.duHanh, HV.memory, HV.stickers] }
       ]
       : [
         { title: "Toán & Tư duy", mods: [HV.nhaSo, HV.tachSo, HV.sudoku, HV.noiSo, HV.demTranh, HV.maHinh, HV.tangram, HV.shop, HV.mirror] },
-        { title: "Kể chuyện & Sáng tạo", mods: [HV.story, HV.ghepCau, HV.stickers, HV.memory] },
+        { title: "Kể chuyện & Sáng tạo", mods: [HV.story, HV.ghepCau, HV.vongDoi, HV.danhVan, HV.stickers, HV.memory] },
         { title: "Luyện nghe & Hình ảnh", mods: [HV.coloring, HV.graph, HV.noiHinh] }
       ];
     var wrap = el("div", { class: "play-groups" });
@@ -1154,6 +1163,18 @@
     if (subject === "english" && category === "listen" && HV.ghepTranh) {
       var jigsawLesson = HV.ghepTranh.lesson(child);
       if (jigsawLesson) list.appendChild(jigsawLesson);
+    }
+    if (subject === "english" && category === "listen" && HV.duHanh) {
+      var dhLesson = HV.duHanh.lesson(child);
+      if (dhLesson) list.appendChild(dhLesson);
+    }
+    if (subject === "khampha" && category === "world" && HV.vongDoi) {
+      var vdLesson = HV.vongDoi.lesson(child);
+      if (vdLesson) list.appendChild(vdLesson);
+    }
+    if (subject === "vietnamese" && category === "spell" && HV.danhVan) {
+      var dvLesson = HV.danhVan.lesson(child);
+      if (dvLesson) list.appendChild(dvLesson);
     }
     if (child === "mon" && HV.bandOf) {
       ["timo", "high", "mid", "basic"].forEach(function (bandId) {
@@ -1880,6 +1901,9 @@
     else if (route.name === "mat-than" && HV.matThan) shell.appendChild(HV.matThan.view(route.child));
     else if (route.name === "sudoku" && HV.sudoku) shell.appendChild(HV.sudoku.view(route.child));
     else if (route.name === "ghep-tranh" && HV.ghepTranh) shell.appendChild(HV.ghepTranh.view(route.child));
+    else if (route.name === "vong-doi" && HV.vongDoi) shell.appendChild(HV.vongDoi.view(route.child));
+    else if (route.name === "du-hanh" && HV.duHanh) shell.appendChild(HV.duHanh.view(route.child));
+    else if (route.name === "danh-van" && HV.danhVan) shell.appendChild(HV.danhVan.view(route.child));
     else if (route.name === "parents") shell.appendChild(viewParents());
     else shell.appendChild(viewHome());
     root.appendChild(shell);
