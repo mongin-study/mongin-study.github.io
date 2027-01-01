@@ -1,4 +1,4 @@
-var CACHE = "hoc-vui-v137";
+var CACHE = "hoc-vui-v138";
 var ASSETS = [
   "./",
   "./index.html",
@@ -684,6 +684,20 @@ var ASSETS = [
   "./assets/stickers/thu-gau-truc.svg",
   "./assets/stickers/tien-hoa-dao.svg",
   "./assets/stickers/uni-sao-bang.svg",
+  "./assets/stickers/vu-tru-mat-troi.svg",
+  "./assets/stickers/vu-tru-sao-thuy.svg",
+  "./assets/stickers/vu-tru-sao-kim.svg",
+  "./assets/stickers/vu-tru-trai-dat.svg",
+  "./assets/stickers/vu-tru-sao-hoa.svg",
+  "./assets/stickers/vu-tru-sao-moc.svg",
+  "./assets/stickers/vu-tru-sao-tho.svg",
+  "./assets/stickers/vu-tru-sao-thien-vuong.svg",
+  "./assets/stickers/vu-tru-sao-hai-vuong.svg",
+  "./assets/stickers/vu-tru-mat-trang.svg",
+  "./assets/stickers/vu-tru-sao-bang.svg",
+  "./assets/stickers/vu-tru-sao-choi.svg",
+  "./assets/stickers/vu-tru-pom-phi-hanh-gia.svg",
+  "./assets/stickers/vu-tru-ten-lua-bong-tuyet.svg",
   "./assets/audio/en/34b13cac0186.mp3",
   "./assets/audio/en/4acdc8e8d094.mp3",
   "./assets/audio/en/83003110f96a.mp3",
@@ -693,6 +707,20 @@ var ASSETS = [
   "./assets/audio/en/d8ae6e65c0f3.mp3",
   "./assets/audio/en/d95055507674.mp3",
   "./assets/audio/en/fd5bfcd3c5dd.mp3",
+  "./assets/audio/5b981cb51658.mp3",
+  "./assets/audio/6cb44306b4cb.mp3",
+  "./assets/audio/8c11a6e92155.mp3",
+  "./assets/audio/22b11734fe6f.mp3",
+  "./assets/audio/01dc086cd779.mp3",
+  "./assets/audio/5ba9e7143561.mp3",
+  "./assets/audio/0b273137d474.mp3",
+  "./assets/audio/64ee5d3fc4e2.mp3",
+  "./assets/audio/cc522aa32699.mp3",
+  "./assets/audio/7eeec2d8d642.mp3",
+  "./assets/audio/039d69476b6b.mp3",
+  "./assets/audio/a3a1107f25ff.mp3",
+  "./assets/audio/0f9767a90526.mp3",
+  "./assets/audio/9cfb4ab95f1f.mp3",
 ];
 
 self.addEventListener("install", function (event) {

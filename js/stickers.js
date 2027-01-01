@@ -315,6 +315,20 @@
     { id: "hero-ten-lua", name: "Siêu anh hùng tên lửa", emoji: "🚀", cost: 16, tier: "mid", who: "gin", group: "Anh hùng", src: "assets/stickers/hero-ten-lua.svg" },
     { id: "hero-pom", name: "Siêu cún Pom", emoji: "🐶", cost: 24, tier: "rare", who: "both", group: "Anh hùng", src: "assets/stickers/hero-pom.svg" },
     { id: "hero-robot", name: "Siêu robot xanh", emoji: "🤖", cost: 40, tier: "legend", who: "gin", group: "Anh hùng", src: "assets/stickers/hero-robot.svg" },
+    { id: "vu-tru-mat-troi", name: "Mặt Trời", emoji: "☀️", cost: 6, tier: "easy", who: "both", group: "Hành tinh", src: "assets/stickers/vu-tru-mat-troi.svg" },
+    { id: "vu-tru-sao-thuy", name: "Sao Thủy", emoji: "🪐", cost: 6, tier: "easy", who: "both", group: "Hành tinh", src: "assets/stickers/vu-tru-sao-thuy.svg" },
+    { id: "vu-tru-sao-kim", name: "Sao Kim", emoji: "🪐", cost: 6, tier: "easy", who: "both", group: "Hành tinh", src: "assets/stickers/vu-tru-sao-kim.svg" },
+    { id: "vu-tru-trai-dat", name: "Trái Đất", emoji: "🌍", cost: 8, tier: "easy", who: "both", group: "Hành tinh", src: "assets/stickers/vu-tru-trai-dat.svg" },
+    { id: "vu-tru-sao-hoa", name: "Sao Hỏa", emoji: "🪐", cost: 6, tier: "easy", who: "both", group: "Hành tinh", src: "assets/stickers/vu-tru-sao-hoa.svg" },
+    { id: "vu-tru-sao-moc", name: "Sao Mộc", emoji: "🪐", cost: 12, tier: "mid", who: "both", group: "Hành tinh", src: "assets/stickers/vu-tru-sao-moc.svg" },
+    { id: "vu-tru-sao-tho", name: "Sao Thổ", emoji: "🪐", cost: 14, tier: "mid", who: "both", group: "Hành tinh", src: "assets/stickers/vu-tru-sao-tho.svg" },
+    { id: "vu-tru-sao-thien-vuong", name: "Sao Thiên Vương", emoji: "🪐", cost: 12, tier: "mid", who: "both", group: "Hành tinh", src: "assets/stickers/vu-tru-sao-thien-vuong.svg" },
+    { id: "vu-tru-sao-hai-vuong", name: "Sao Hải Vương", emoji: "🪐", cost: 12, tier: "mid", who: "both", group: "Hành tinh", src: "assets/stickers/vu-tru-sao-hai-vuong.svg" },
+    { id: "vu-tru-mat-trang", name: "Mặt Trăng", emoji: "🌙", cost: 6, tier: "easy", who: "both", group: "Hành tinh", src: "assets/stickers/vu-tru-mat-trang.svg" },
+    { id: "vu-tru-sao-bang", name: "Sao băng lấp lánh", emoji: "🌠", cost: 8, tier: "easy", who: "both", group: "Hành tinh", src: "assets/stickers/vu-tru-sao-bang.svg" },
+    { id: "vu-tru-sao-choi", name: "Sao chổi đáng yêu", emoji: "☄️", cost: 8, tier: "easy", who: "both", group: "Hành tinh", src: "assets/stickers/vu-tru-sao-choi.svg" },
+    { id: "vu-tru-pom-phi-hanh-gia", name: "Pom phi hành gia", emoji: "🐶", cost: 16, tier: "mid", who: "both", group: "Hành tinh", src: "assets/stickers/vu-tru-pom-phi-hanh-gia.svg" },
+    { id: "vu-tru-ten-lua-bong-tuyet", name: "Tên lửa bông tuyết của Elsa", emoji: "🚀", cost: 16, tier: "mid", who: "both", group: "Hành tinh", src: "assets/stickers/vu-tru-ten-lua-bong-tuyet.svg" },
   ];
 
   function empty() {
@@ -462,9 +476,9 @@
     var elsaAll = mine.filter(function (s) { return s.group === "Elsa"; });
     var elsaOwned = elsaAll.filter(function (s) { return data.owned.indexOf(s.id) >= 0; }).length;
     root.appendChild(el("p", { class: "lede", text: child === "mon"
-      ? "Elsa đã có " + elsaOwned + "/" + elsaAll.length + ". Mới có Tết 2027, mèo đáng yêu, thú vui, siêu anh hùng, Giáng sinh, Olaf, tiên và ảnh nhà mình."
-      : "Mới: Tết 2027, siêu anh hùng, mèo đáng yêu, thú vui, Giáng sinh, Olaf và ảnh Mon, Gin. Dùng sao tuần này để đổi." }));
-    ["Tết 2027", "Giáng sinh", "Mèo", "Olaf", "Bạch Tuyết", "Hoa", "Tiên", "Nàng tiên cá", "Ảnh Mon", "Ảnh Gin", "Rapunzel", "Kỳ lân", "Elsa", "Disney", "Anh hùng", "Xe cộ", "Khủng long", "Phiêu lưu", "Thú vui", "Pom"].forEach(function (group) {
+      ? "Elsa đã có " + elsaOwned + "/" + elsaAll.length + ". Mới có các hành tinh, Tết 2027, mèo đáng yêu, thú vui, siêu anh hùng, Giáng sinh, Olaf, tiên và ảnh nhà mình."
+      : "Mới: các hành tinh, Tết 2027, siêu anh hùng, mèo đáng yêu, thú vui, Giáng sinh, Olaf và ảnh Mon, Gin. Dùng sao tuần này để đổi." }));
+    ["Hành tinh", "Tết 2027", "Giáng sinh", "Mèo", "Olaf", "Bạch Tuyết", "Hoa", "Tiên", "Nàng tiên cá", "Ảnh Mon", "Ảnh Gin", "Rapunzel", "Kỳ lân", "Elsa", "Disney", "Anh hùng", "Xe cộ", "Khủng long", "Phiêu lưu", "Thú vui", "Pom"].forEach(function (group) {
       var items = mine.filter(function (s) { return s.group === group; }).slice().sort(function (a, b) {
         return a.cost - b.cost;
       });
