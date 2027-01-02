@@ -338,7 +338,8 @@
     oan: ["o a nờ oan", 1], "iêm": ["i ê mờ iêm", 1],
     "uân": ["u ớ nờ uân", 1], "ươm": ["ư ơ mờ ươm", 1],
     "ât": ["ớ tờ ât", 0], "êch": ["ê chờ êch", 0],
-    "ưu": ["ư u ưu", 0], "ươu": ["ư ơ u ươu", 1]
+    "ưu": ["ư u ưu", 0], "ươu": ["ư ơ u ươu", 1],
+    "ưt": ["ư tờ ưt", 0]
   };
   // Near-miss rhymes used as wrong answers in the "Tiếng … có vần gì?" question,
   // so a mistake shows which sound she mixed up.
@@ -380,7 +381,8 @@
     oan: ["oai", "oa", "an", "oăn"], "iêm": ["iên", "iêu", "iêt", "êm"],
     "uân": ["uôn", "uyên", "ân", "oan"], "ươm": ["ươn", "ương", "ươi", "ơm"],
     "ât": ["at", "ăt", "ân", "ôt"], "êch": ["ich", "êt", "ach", "êm"],
-    "ưu": ["ưa", "iu", "êu", "ươu"], "ươu": ["ưu", "ươi", "ưa", "iêu"]
+    "ưu": ["ưa", "iu", "êu", "ươu"], "ươu": ["ưu", "ươi", "ưa", "iêu"],
+    "ưt": ["ưc", "ut", "ưng", "ưu"]
   };
   // Rhymes ending in c, ch, p, t only take dấu sắc or nặng, so wrong answers
   // built from other tones would not be real words.
@@ -453,7 +455,8 @@
       ["b", "ươm", "sắc", "🦋"], ["g", "ươm", "ngang", "🗡️"],
       ["t", "ât", "sắc", "🧦"], ["m", "ât", "nặng", "🍯"], ["đ", "ât", "sắc", ""], ["g", "ât", "nặng", ""], ["v", "ât", "nặng", ""],
       ["", "êch", "sắc", "🐸"], ["l", "êch", "nặng", ""],
-      ["c", "ưu", "huyền", "🐑"], ["l", "ưu", "nặng", ""], ["h", "ươu", "ngang", "🦌"], ["b", "ươu", "sắc", ""]
+      ["c", "ưu", "huyền", "🐑"], ["l", "ưu", "nặng", ""], ["h", "ươu", "ngang", "🦌"], ["b", "ươu", "sắc", ""],
+      ["m", "ưt", "sắc", ""], ["n", "ưt", "sắc", ""], ["s", "ưt", "sắc", ""], ["b", "ưt", "sắc", ""], ["l", "ưt", "sắc", ""]
     ],
     ghep: [
       ["nh", "a", "huyền", "🏠"], ["ch", "o", "sắc", "🐶"], ["th", "o", "hỏi", "🐰"], ["nh", "o", "ngang", "🍇"],
